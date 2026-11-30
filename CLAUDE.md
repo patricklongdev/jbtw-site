@@ -77,7 +77,7 @@ redirects. Commit it and `worker.js` when they change.
 - `/book.asp?cid=N[&pid=M]` → that CID's sub-section page. `pid` is ignored: chapters
   that were paginated on the old site are stitched into one page (no anchors per old page),
   so every pid for a CID lands on the same page. `pid=1` ≡ bare cid.
-- Index-only CIDs (old TOC nodes, no body text; 45 of them incl. 263, 766 and 761/764/795) resolve to the
+- Index-only CIDs (old TOC nodes with no body text; 31, incl. 263, 766 and 761/764/795) resolve to the
   chapter their structural (non-pid) children belong to; sector indexes and the book roots
   (1, 6, 16, 51, 111, 184, 253, 760) → book page. CID 263 is the old "Conclusion" index node
   (children 1 and 744); the Conclusion text is CID 744 → `/conclusion/`, so 263 does too.
@@ -99,6 +99,20 @@ redirects. Commit it and `worker.js` when they change.
 - Old-domain links inside content (`http(s)://www.justicebehindthewalls.net/...`, 412 of them)
   are rewritten to new URLs by `sync-content.mjs` using the same maps (body only;
   `source_url` frontmatter keeps the original). Unmapped ones are listed in the sync output.
+
+## Scraper pipeline notes (scraper folder, not a git repo)
+Run with `/usr/local/bin/python3` (has lxml/bs4/markdownify). Post-stitch order:
+`update_resource_links.py`, `update_subsections.py` (now idempotent), then the site's `npm run build`.
+- Page classification (`lib/crawler.py`): a `book.asp` page is a TOC only if it has no body text outside
+  its links. Before this, 14 short content pages (cids 18, 25, 35, 44, 60, 68, 73, 80, 82, 107, 141, 178,
+  233, 246) were treated as TOCs and lost ~3,000 words; fixed and restored (commit 7334aa8).
+- `reclassify_toc_pages.py` re-applies the classifier to an existing `content_map.json` without
+  re-crawling; `python scraper.py --stage stitch --cid N ...` restitches only those CIDs, so the
+  post-processing of every other MDX file is not clobbered.
+- Known remaining losses (report only, see `coverage-report.md` in the scraper folder if present):
+  grey right-hand sidebar boxes and photo captions are excluded by the extractor (73 distinct, of which
+  ~14 are editorial update notes over 15 words, ~550 words); ~27 footnote paragraphs in
+  `output/footnote_pages/` are not in the MDX; Resources link descriptions are not migrated.
 
 ## Conventions
 - Case law pop-up links in chapters point at `/resources/case-law/{slug}/` (56 links, all
