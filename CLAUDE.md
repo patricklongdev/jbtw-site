@@ -54,6 +54,28 @@ Deploy: Cloudflare Workers Builds (Git integration on the `jbtw-site` Worker; no
 - Manual fallback: `npm run build && npx wrangler deploy` (replaces production; prefer
   `npx wrangler versions upload` for a preview). `wrangler.jsonc`: `main: worker.js`, assets from `dist/`.
 
+### Indexing: noindex everywhere except production
+`worker.js` adds `X-Robots-Tag: noindex, nofollow` to every response (pages, redirects, 404s) on any host
+other than `www.justicebehindthewalls.net`, so workers.dev and branch previews stay out of search.
+This needs `assets.run_worker_first: true` in `wrangler.jsonc` (static assets would otherwise be served
+without running the Worker). Consequence: every request is a Worker invocation (Workers free plan:
+100,000/day), so check traffic limits or use a paid plan at launch. Verify after cutover: header absent on
+www, present on workers.dev (`curl -I`). `site` in `astro.config.mjs` is `https://www.justicebehindthewalls.net`
+(used for absolute URLs in BreadcrumbList JSON-LD).
+
+### Launch checklist (domain move to justicebehindthewalls.net)
+Canonical production host is **https://www.justicebehindthewalls.net** (matches the old site and its inbound links).
+- [ ] **Apex → www redirect:** `justicebehindthewalls.net` → `https://www.justicebehindthewalls.net` (301, keep
+      path + query so old `book.asp?cid=` links work through both hops-free: apex redirect, then the Worker's own 301).
+      Until that exists the bare domain is "non-canonical" and gets noindex.
+- [ ] **DNS control:** confirm who controls the registrar and DNS for justicebehindthewalls.net (it is on the legacy
+      ASP host today); get access, lower TTLs ahead of the move, decide whether DNS moves to Cloudflare.
+- [ ] **Domain move:** attach `www.justicebehindthewalls.net` as a custom domain on the `jbtw-site` Worker, point DNS,
+      retire the old host. Then verify: no `X-Robots-Tag` on www, `noindex, nofollow` on workers.dev and previews;
+      spot-check old URLs (`/book.asp?cid=25`, `/01_about_00.html`, `/05_resources_pop.asp?...`) end on 200 in one hop.
+- [ ] After launch: add a sitemap / robots.txt (none yet), confirm search indexing of www, watch for 404s.
+- [ ] Merge `book-nav` in both repos before launch (see `../CLAUDE.md`).
+
 ## URL scheme
 - `/publications/justice-behind-the-walls/` contents (sector anchors `#sector-2`); `introduction/`,
   `introduction/[subsection]/`; `sector-{n}/{slug}/` (chapter page); `sector-{n}/{slug}/[subsection]/`;
@@ -97,7 +119,7 @@ sub-sections); POI Acknowledgments and Introduction (pages; no Preface page). Ba
   colon, same rule as slugs) with the chapter number alone in a fixed grid column. Book pages (both
   books, incl. contents and subject index) have no visible breadcrumb; `BaseLayout` emits BreadcrumbList
   JSON-LD instead (absolute URLs use `site` in `astro.config.mjs`). Non-book pages keep visible
-  breadcrumbs. Book body column is 68ch (`.book-content > main`); other pages stay at 72ch.
+  breadcrumbs. Book body text column is `--book-measure: 33.8em` (not the ch unit): measured on real paragraphs this gives ~72 characters per line (p10–p90 68–78); sidebar + column are one centred block (checked at 1280/1440/1920). Other pages stay at 72ch.
 - **Sidebar** (`BookSidebar.astro`, all book pages except the contents page, `data-pagefind-ignore`):
   book title, front matter, sector labels, chapters, back matter; only the current chapter is
   expanded; `aria-current="page"`, scrolls itself only as far as needed to show the current page, sticky on desktop; below

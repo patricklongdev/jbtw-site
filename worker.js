@@ -682,29 +682,43 @@ const MERGED_PATHS = {
   "/publications/prisoners-of-isolation/preface/introduction/": "/publications/prisoners-of-isolation/introduction/"
 };
 
+// Only the canonical production host may be indexed. Every other host (workers.dev, branch
+// previews, the apex before it redirects) gets X-Robots-Tag: noindex, nofollow.
+const CANONICAL_HOST = 'www.justicebehindthewalls.net';
+
 function redirect(url, dest) {
-  return Response.redirect(new URL(dest, url).toString(), 301);
+  return new Response(null, { status: 301, headers: { Location: new URL(dest, url).toString() } });
 }
 
+async function route(request, env) {
+  const url = new URL(request.url);
+  const path = url.pathname.toLowerCase();
+
+  if (path === '/book.asp') {
+    const dest = CID_MAP[url.searchParams.get('cid')];
+    if (dest) return redirect(url, dest);
+  } else if (path === '/05_resources_pop.asp') {
+    const name = (url.searchParams.get('filename') || '').split('/').pop().replace(/\.txt$/i, '').toLowerCase();
+    if (FILE_MAP[name]) return redirect(url, FILE_MAP[name]);
+  } else if (LEGACY_STATIC[path]) {
+    return redirect(url, LEGACY_STATIC[path]);
+  } else if (MERGED_PATHS[path.endsWith('/') ? path : path + '/']) {
+    return redirect(url, MERGED_PATHS[path.endsWith('/') ? path : path + '/']);
+  } else {
+    const m = path.match(/^\/resources\/(?:case_law|appendices)\/([^/]+)\.txt$/);
+    if (m && FILE_MAP[m[1]]) return redirect(url, FILE_MAP[m[1]]);
+  }
+  return env.ASSETS.fetch(request);
+}
+
+// wrangler.jsonc sets assets.run_worker_first so this runs for every request, including
+// static pages (otherwise assets are served without the Worker and no header can be added).
 export default {
   async fetch(request, env) {
-    const url = new URL(request.url);
-    const path = url.pathname.toLowerCase();
-
-    if (path === '/book.asp') {
-      const dest = CID_MAP[url.searchParams.get('cid')];
-      if (dest) return redirect(url, dest);
-    } else if (path === '/05_resources_pop.asp') {
-      const name = (url.searchParams.get('filename') || '').split('/').pop().replace(/\.txt$/i, '').toLowerCase();
-      if (FILE_MAP[name]) return redirect(url, FILE_MAP[name]);
-    } else if (LEGACY_STATIC[path]) {
-      return redirect(url, LEGACY_STATIC[path]);
-    } else if (MERGED_PATHS[path.endsWith('/') ? path : path + '/']) {
-      return redirect(url, MERGED_PATHS[path.endsWith('/') ? path : path + '/']);
-    } else {
-      const m = path.match(/^\/resources\/(?:case_law|appendices)\/([^/]+)\.txt$/);
-      if (m && FILE_MAP[m[1]]) return redirect(url, FILE_MAP[m[1]]);
-    }
-    return env.ASSETS.fetch(request);
+    const response = await route(request, env);
+    if (new URL(request.url).hostname === CANONICAL_HOST) return response;
+    const out = new Response(response.body, response);
+    out.headers.set('X-Robots-Tag', 'noindex, nofollow');
+    return out;
   },
 };

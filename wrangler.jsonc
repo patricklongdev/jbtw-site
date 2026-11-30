@@ -5,6 +5,9 @@
   "main": "worker.js",
   "assets": {
     "directory": "dist",
-    "binding": "ASSETS"
+    "binding": "ASSETS",
+    // Run the Worker for every request (not only unmatched paths) so it can add the
+    // noindex header on non-production hosts; see scripts/generate-redirects.mjs.
+    "run_worker_first": true
   }
 }

@@ -703,15 +703,18 @@ body:has(.home-intro) > main { padding-top: 2rem; }
 
 
 /* ── Book pages: left sidebar + content ─────────────────────────────── */
-/* Book pages: body column 68ch (other pages stay at 72ch); the sidebar sits to its left. */
+/* Book pages: body text column is set in em (width of the body font), not the ch unit, so a line
+   holds ~70-75 characters of average body text (measured on real paragraphs). Other pages stay at 72ch.
+   --book-measure is the text width; the 3rem is main's side padding. */
 .book-layout {
+  --book-measure: 33.8em;
   display: grid;
-  grid-template-columns: 17rem minmax(0, 68ch);
+  grid-template-columns: 17rem minmax(0, calc(var(--book-measure) + 3rem));
   column-gap: 1.5rem;
   justify-content: center;
   padding: 0 1rem;
 }
-.book-content > main { max-width: 68ch; margin-left: 0; margin-right: 0; padding-top: 2rem; }
+.book-content > main { max-width: calc(var(--book-measure) + 3rem); margin-left: 0; margin-right: 0; padding-top: 2rem; }
 
 .book-sidebar { padding-top: 2rem; font-family: system-ui, sans-serif; font-size: 0.833rem; line-height: 1.4; }
 .book-sidebar__panel {
@@ -803,7 +806,7 @@ body:has(.home-intro) > main { padding-top: 2rem; }
   .book-sidebar__backdrop { display: block; position: fixed; z-index: 1050; inset: 0; background: rgba(26,26,26,0.45); }
   .book-sidebar__close { display: block; background: none; border: 0; font-size: 1.6rem; line-height: 1; color: #333; cursor: pointer; padding: 0 0.25rem; }
   body.book-drawer-open { overflow: hidden; }
-  .book-content > main { max-width: 68ch; margin-left: auto; margin-right: auto; padding-top: 1.25rem; }
+  .book-content > main { max-width: calc(var(--book-measure) + 3rem); margin-left: auto; margin-right: auto; padding-top: 1.25rem; }
 }
 @media (prefers-reduced-motion: reduce) { .book-sidebar__panel { transition: none !important; } }
 
