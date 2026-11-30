@@ -109,15 +109,20 @@ redirects. Commit it and `worker.js` when they change.
 ## Status (as of 2026-11-30)
 Done: both books, subject indexes, 45 case law pages, appendices A–C, Arbour Report,
 gallery photos (BC Pen, Kent, Matsqui, People, Red Road), hosted PDFs + newsletter list,
-Pagefind search, breadcrumbs / prev-next / titles, all old `?cid=` redirects (every CID),
-legacy static redirects. News section dropped. CID 77 "content loss" was a false alarm
-(duplicate raw page).
+Pagefind search, breadcrumbs / prev-next / titles, redirects for every old CID and the
+legacy static + gallery photo pages, old-domain links in content rewritten (412), favicon set
+(`favicon.svg` J-only, `favicon.ico`, `apple-touch-icon.png`; `jbtw-avatar.svg` for og:image
+later). News section dropped. CID 77 "content loss" was a false alarm (duplicate raw page).
 
 Not done / needs decisions:
 - Contact form: posts to `/contact/success/`, which doesn't exist; no backend chosen.
-- Voices (Words and Art + pop-ups): not started. Gallery videos (Hanson interview + second
-  video page): not started; source files/hosting undecided.
-- Favicon: none. Needs the 80×80 J+BTW avatar mark SVG (not in repo or scraper folder).
-- About: `#site` and `#credits` sections missing.
-- Resources link categories: Government etc. still "coming soon".
+- Voices (Words and Art + pop-ups) and gallery videos: not started; held redirects listed above.
+- About: `#site` and `#credits` sections missing. Not in the scraper output; the old page
+  `/01_about_00.html` is still live and can be scraped.
+- Resources links: only Courts is populated. Government (4 links), Canadian NGOs (6), US (8),
+  International (4), Human Rights (9), Media (8) and Commercial (2) are "coming soon" or absent;
+  the raw old pages are in `output/raw_html/05_resources_01_0N.html.html` (N=1..8 in that order).
+  They are ~2000s-era links; check for link rot before importing.
+- External case links: all 19 lexum.umontreal.ca links (SCC cases) are dead (host gone) and
+  kentlaw.edu redirects to the IIT homepage; CanLII replacements are being collected.
 - Deploy mechanism unconfirmed (see Build & deploy).
