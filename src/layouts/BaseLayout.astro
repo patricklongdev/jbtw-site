@@ -10,8 +10,16 @@ interface Props {
   currentUrl?: string;
   /** Index this page's <main> in Pagefind, with this publication filter. */
   pagefindFilter?: string;
+  /** Breadcrumb trail for search engines (BreadcrumbList JSON-LD); not shown on the page. */
+  breadcrumbs?: Array<{ label: string; href?: string }>;
 }
-const { title, book, currentUrl, pagefindFilter } = Astro.props;
+const { title, book, currentUrl, pagefindFilter, breadcrumbs } = Astro.props;
+const abs = (href?: string) => new URL(href ?? Astro.url.pathname, Astro.site ?? Astro.url).href;
+const breadcrumbLd = breadcrumbs && JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: breadcrumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label, item: abs(c.href) })),
+});
 ---
 
 <!doctype html>
@@ -22,6 +30,7 @@ const { title, book, currentUrl, pagefindFilter } = Astro.props;
     <title>{title}</title>
     <link rel="stylesheet" href="/styles/global.css" />
     <Favicons />
+    {breadcrumbLd && <script type="application/ld+json" set:html={breadcrumbLd} />}
   </head>
   <body>
     <SiteNav />

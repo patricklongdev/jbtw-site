@@ -71,6 +71,16 @@ export function introRule(subTitle, chapterTitle) {
   return null;
 }
 
+/** Display only: " - " becomes an en dash. Stored titles and slugs are never changed. */
+export function displayTitle(t) {
+  return String(t ?? '').replace(/ - /g, ' \u2013 ');
+}
+
+/** Short form for the sidebar: the part before the first colon (same rule as chapter slugs). */
+export function shortTitle(t) {
+  return String(t ?? '').split(':')[0].trim();
+}
+
 // ── URLs ─────────────────────────────────────────────────────────────────────
 function chapterUrlFor(book, c) {
   const base = BOOKS[book].url;
@@ -118,6 +128,7 @@ export function buildBook(book, entries) {
       kind: isFront ? 'front' : isBack ? 'back' : 'chapter',
       sectorNumber: f.sector_number == null ? null : Number(f.sector_number),
       title: f.chapter_title,
+      shortTitle: shortTitle(f.chapter_title),
       label: number != null ? `Chapter ${number}` : isBack ? 'Conclusion' : null,
       url: chapterUrlFor(book, f),
       bodyCid: null,
@@ -131,7 +142,7 @@ export function buildBook(book, entries) {
       for (const r of list) {
         const page = {
           book, slug: r.subsection_slug, number: null, kind: 'front', sectorNumber: null,
-          title: r.subsection_title, label: null,
+          title: r.subsection_title, shortTitle: r.subsection_title, label: null,
           url: `${meta.url}${r.subsection_slug}/`,
           bodyCid: r.cid, subs: [], firstCid: r.cid,
         };
@@ -215,6 +226,6 @@ export function buildBook(book, entries) {
 /** Prev/next links around a URL in the book's reading order. */
 export function neighbours(bookStruct, url) {
   const i = bookStruct.sequence.findIndex(p => p.url === url);
-  const link = (p) => p && { title: p.label ? `${p.label} · ${p.title}` : p.title, href: p.url };
+  const link = (p) => p && { title: displayTitle(p.label ? `${p.label} · ${p.title}` : p.title), href: p.url };
   return { prev: i > 0 ? link(bookStruct.sequence[i - 1]) : null, next: i >= 0 ? link(bookStruct.sequence[i + 1]) : null };
 }

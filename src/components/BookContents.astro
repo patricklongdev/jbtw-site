@@ -1,5 +1,6 @@
 ---
 import ChapterName from './ChapterName.astro';
+import { displayTitle } from '../lib/book-structure.mjs';
 // Contents page body for either book, driven by the same structure as the sidebar.
 const { book } = Astro.props as { book: any };
 
@@ -10,7 +11,7 @@ const { book } = Astro.props as { book: any };
       <li>
         <a href={c.url}><ChapterName label={c.label} title={c.title} /></a>
         {c.subs.length > 0 && (
-          <ul class="toc-subs">{c.subs.map((s: any) => <li><a href={s.url}>{s.title}</a></li>)}</ul>
+          <ul class="toc-subs">{c.subs.map((s: any) => <li><a href={s.url}>{displayTitle(s.title)}</a></li>)}</ul>
         )}
       </li>
     ))}
@@ -24,7 +25,7 @@ const { book } = Astro.props as { book: any };
           <li>
             <a href={c.url}><ChapterName label={c.label} title={c.title} /></a>
             {c.subs.length > 0 && (
-              <ul class="toc-subs">{c.subs.map((s: any) => <li><a href={s.url}>{s.title}</a></li>)}</ul>
+              <ul class="toc-subs">{c.subs.map((s: any) => <li><a href={s.url}>{displayTitle(s.title)}</a></li>)}</ul>
             )}
           </li>
         ))}

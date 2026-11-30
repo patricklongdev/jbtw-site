@@ -3,6 +3,9 @@ import mdx from '@astrojs/mdx';
 
 export default defineConfig({
   integrations: [mdx()],
+  // Canonical origin (used for absolute URLs in BreadcrumbList JSON-LD). The production
+  // domain after cutover; staging builds still serve from workers.dev.
+  site: 'https://justicebehindthewalls.net',
   output: 'static',
   trailingSlash: 'always',
 

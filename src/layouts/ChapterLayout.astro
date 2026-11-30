@@ -1,5 +1,6 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+import { displayTitle } from '../lib/book-structure.mjs';
 
 /**
  * Layout for every book page with the left sidebar (not the book's contents page).
@@ -33,27 +34,14 @@ const crumbs: Array<{ label: string; href?: string }> = [
 ];
 const subs = chapter.subs;
 ---
-<BaseLayout title={`${pageTitle} — ${book.title}`} book={book} currentUrl={currentUrl} pagefindFilter={book.title}>
-  <header slot="before-main">
-    <nav aria-label="Breadcrumb">
-      <ol>
-        {crumbs.map((crumb, i) => (
-          <li>
-            {crumb.href ? <a href={crumb.href}>{crumb.label}</a> : crumb.label}
-            {i < crumbs.length - 1 && <span aria-hidden="true"> › </span>}
-          </li>
-        ))}
-      </ol>
-    </nav>
-  </header>
-
+<BaseLayout title={`${displayTitle(pageTitle)} — ${book.title}`} book={book} currentUrl={currentUrl} pagefindFilter={book.title} breadcrumbs={crumbs}>
   {kind === 'sub' && (
     <p class="chapter-label chapter-label--link">
-      <a href={chapter.url}>{chapterCrumbLabel}</a>
+      <a href={chapter.url}>{displayTitle(chapterCrumbLabel)}</a>
     </p>
   )}
   {kind === 'chapter' && chapter.label && <p class="chapter-label">{chapter.label}</p>}
-  <h1>{pageTitle}</h1>
+  <h1>{displayTitle(pageTitle)}</h1>
 
   <slot />
 
@@ -61,7 +49,7 @@ const subs = chapter.subs;
     <section class="in-chapter" aria-labelledby="in-chapter-h" data-hoist-before-footnotes>
       <h2 id="in-chapter-h">In this chapter</h2>
       <ul class="toc-subs toc-subs--page">
-        {subs.map((s: any) => <li><a href={s.url}>{s.title}</a></li>)}
+        {subs.map((s: any) => <li><a href={s.url}>{displayTitle(s.title)}</a></li>)}
       </ul>
     </section>
   )}

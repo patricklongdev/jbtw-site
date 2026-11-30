@@ -92,9 +92,15 @@ sub-sections); POI Acknowledgments and Introduction (pages; no Preface page). Ba
   sub-section URLs (`MERGED_PATHS` in `worker.js`) redirect straight to the chapter page.
 - **Chapter page** = label + h1 + intro text + "In this chapter" list. **Sub-section page** = linked
   "Chapter 3 · Title" label above the h1. Prev/next runs chapter page → its sub-sections → next chapter.
+- **Display rules** (display only; stored titles/slugs untouched): `displayTitle()` renders " - " as " – "
+  in h1, sidebar, contents lists and prev/next; the sidebar shows `shortTitle()` (part before the first
+  colon, same rule as slugs) with the chapter number alone in a fixed grid column. Book pages (both
+  books, incl. contents and subject index) have no visible breadcrumb; `BaseLayout` emits BreadcrumbList
+  JSON-LD instead (absolute URLs use `site` in `astro.config.mjs`). Non-book pages keep visible
+  breadcrumbs. Book body column is 68ch (`.book-content > main`); other pages stay at 72ch.
 - **Sidebar** (`BookSidebar.astro`, all book pages except the contents page, `data-pagefind-ignore`):
   book title, front matter, sector labels, chapters, back matter; only the current chapter is
-  expanded; `aria-current="page"`, scrolls itself to the current page, sticky on desktop; below
+  expanded; `aria-current="page"`, scrolls itself only as far as needed to show the current page, sticky on desktop; below
   1024px it is a "Contents" drawer (Escape closes, focus is trapped while open).
 - `sync-content.mjs` strips a leading heading/ALL-CAPS/numbered line that repeats the chapter or
   page title (including wrapped titles and headings the converter turned into ordered lists).

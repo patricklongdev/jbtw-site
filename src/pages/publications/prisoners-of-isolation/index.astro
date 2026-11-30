@@ -5,7 +5,7 @@ import BookContents from '../../../components/BookContents.astro';
 import { getBook } from '../../../lib/books';
 const { book } = await getBook('prisoners-of-isolation');
 ---
-<BaseLayout title={book.title}>
+<BaseLayout title={book.title} breadcrumbs={[{ label: 'Home', href: '/' }, { label: book.title }]}>
   <h1>{book.title}</h1>
   <BookTabs base={book.url.slice(0, -1)} />
   <BookContents book={book} />

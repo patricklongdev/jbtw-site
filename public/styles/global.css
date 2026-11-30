@@ -146,8 +146,7 @@ body > main,
 }
 
 /* ChapterLayout header (search + breadcrumb) */
-body > header,
-.book-content > header {
+body > header {
   max-width: 72ch;
   margin: 0 auto;
   padding-left: 1.5rem;
@@ -704,19 +703,17 @@ body:has(.home-intro) > main { padding-top: 2rem; }
 
 
 /* ── Book pages: left sidebar + content ─────────────────────────────── */
-/* The content column keeps its existing width (72ch); the sidebar sits to its left. */
+/* Book pages: body column 68ch (other pages stay at 72ch); the sidebar sits to its left. */
 .book-layout {
   display: grid;
-  grid-template-columns: 17rem minmax(0, 72ch);
+  grid-template-columns: 17rem minmax(0, 68ch);
   column-gap: 1.5rem;
   justify-content: center;
   padding: 0 1rem;
 }
-.book-content > main,
-.book-content > header { margin-left: 0; margin-right: 0; }
-.book-content > header { padding-left: 1.5rem; padding-right: 1.5rem; }
+.book-content > main { max-width: 68ch; margin-left: 0; margin-right: 0; padding-top: 2rem; }
 
-.book-sidebar { padding-top: 2.5rem; font-family: system-ui, sans-serif; font-size: 0.833rem; line-height: 1.4; }
+.book-sidebar { padding-top: 2rem; font-family: system-ui, sans-serif; font-size: 0.833rem; line-height: 1.4; }
 .book-sidebar__panel {
   position: sticky;
   top: 1rem;
@@ -740,9 +737,9 @@ body:has(.home-intro) > main { padding-top: 2rem; }
 .bs-list a { display: block; padding: 0.2rem 0.4rem 0.2rem 0.5rem; border-left: 3px solid transparent; text-decoration: none; }
 .bs-list a:hover { background: #eef2f7; }
 .bs-list a[aria-current="page"] { border-left-color: #1a4a7a; background: #e8eef6; font-weight: 700; color: #0d2d4f; }
-.bs-sector { margin-top: 0.9rem; }
+.bs-sector { margin-top: 1.9rem; }
 .bs-sector__label { display: block; padding: 0.15rem 0.5rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #555; }
-.bs-subs { margin: 0.1rem 0 0.4rem 1.1rem !important; border-left: 1px solid #d6dde7; }
+.bs-subs { margin: 0.1rem 0 0.4rem 2.7rem !important; border-left: 1px solid #d6dde7; }
 .bs-subs a { padding-left: 0.6rem; font-size: 0.8rem; color: #2c5d8f; }
 .bs-list > li:last-child { margin-top: 0.9rem; }
 
@@ -806,6 +803,19 @@ body:has(.home-intro) > main { padding-top: 2rem; }
   .book-sidebar__backdrop { display: block; position: fixed; z-index: 1050; inset: 0; background: rgba(26,26,26,0.45); }
   .book-sidebar__close { display: block; background: none; border: 0; font-size: 1.6rem; line-height: 1; color: #333; cursor: pointer; padding: 0 0.25rem; }
   body.book-drawer-open { overflow: hidden; }
-  .book-content > main, .book-content > header { max-width: 72ch; margin-left: auto; margin-right: auto; }
+  .book-content > main { max-width: 68ch; margin-left: auto; margin-right: auto; padding-top: 1.25rem; }
 }
 @media (prefers-reduced-motion: reduce) { .book-sidebar__panel { transition: none !important; } }
+
+/* Sidebar chapter rows: the number sits in a narrow fixed column and wrapped titles
+   line up under the title text, not under the number. */
+.bs-list a.bs-link { display: grid; grid-template-columns: 1.4rem minmax(0, 1fr); column-gap: 0.5rem; align-items: baseline; }
+.bs-num { text-align: right; font-weight: 600; color: #666; font-variant-numeric: tabular-nums; }
+.bs-link[aria-current="page"] .bs-num { color: #345; }
+.bs-title { min-width: 0; }
+.bs-title--full { grid-column: 1 / -1; }
+.bs-kicker { display: block; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #666; }
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+}
