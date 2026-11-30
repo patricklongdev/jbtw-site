@@ -7,6 +7,8 @@ import { readdir, readFile, writeFile, mkdir } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { buildRedirectMaps, resolveOldUrl } from './lib/redirect-maps.mjs';
+
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const SOURCE = join(__dirname, '../../output/mdx');
 const DEST = join(__dirname, '../src/content/chapters');
@@ -17,6 +19,25 @@ const files = await readdir(SOURCE).catch(() => {
   console.warn('sync-content: output/mdx/ not found — skipping');
   process.exit(0);
 });
+
+// Old-domain links in content are rewritten with the SAME maps the redirect
+// Worker uses (scripts/lib/redirect-maps.mjs): one source of truth.
+const redirectMaps = await buildRedirectMaps({
+  mdxDir: SOURCE,
+  caseLawDir: join(__dirname, '../../output/case-law-data'),
+});
+const OLD_DOMAIN_RE = /https?:\/\/(?:www\.)?justicebehindthewalls\.net(\/[^\s)<>"'\]]*)?/gi;
+const linkStats = { rewritten: 0, unmapped: [] };
+let currentFile = '';
+
+function rewriteOldDomainLinks(body) {
+  return body.replace(OLD_DOMAIN_RE, (match, pathAndQuery) => {
+    const dest = resolveOldUrl(pathAndQuery ?? '/', redirectMaps);
+    if (dest) { linkStats.rewritten++; return dest; }
+    linkStats.unmapped.push({ file: currentFile, url: match });
+    return match;
+  });
+}
 
 const HTML_TAGS = new Set([
   'a','abbr','address','area','article','aside','audio','b','base','bdi','bdo',
@@ -129,7 +150,8 @@ function sanitizeMdx(content) {
   const [, frontmatter, body] = fmMatch;
 
   const subsectionSlug = extractSubsectionSlug(frontmatter);
-  const bodyStripped = stripMatchingHeadings(body, subsectionSlug);
+  // Body only: frontmatter `source_url` keeps pointing at the original page.
+  const bodyStripped = stripMatchingHeadings(rewriteOldDomainLinks(body), subsectionSlug);
   const bodyCleaned = stripTopCapsFragments(bodyStripped);
   const bodyDeduped = deduplicateParagraphs(bodyCleaned);
 
@@ -151,11 +173,14 @@ let copied = 0;
 for (const file of files) {
   if (!file.endsWith('.mdx')) continue;
   const raw = await readFile(join(SOURCE, file), 'utf8');
+  currentFile = file;
   await writeFile(join(DEST, file), sanitizeMdx(raw), 'utf8');
   copied++;
 }
 
 console.log(`sync-content: ${copied} MDX files → src/content/chapters/`);
+console.log(`sync-content: ${linkStats.rewritten} old-domain links rewritten, ${linkStats.unmapped.length} unmapped`);
+for (const u of linkStats.unmapped) console.warn(`  unmapped: ${u.file}  ${u.url}`);
 
 // Sync case-law JSON data files (lightweight data collection, avoids MDX compile overhead)
 const CASE_LAW_SOURCE = join(__dirname, '../../output/case-law-data');
