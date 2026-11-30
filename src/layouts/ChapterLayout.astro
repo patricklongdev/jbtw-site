@@ -1,5 +1,6 @@
 ---
 import SiteNav from '../components/SiteNav.astro';
+import Favicons from '../components/Favicons.astro';
 type NavLink = { title: string; href: string };
 
 interface Props {
@@ -70,6 +71,7 @@ const pageTitle = subsection_title
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{pageTitle}</title>
     <link rel="stylesheet" href="/styles/global.css" />
+    <Favicons />
   </head>
   <body>
     <SiteNav />
