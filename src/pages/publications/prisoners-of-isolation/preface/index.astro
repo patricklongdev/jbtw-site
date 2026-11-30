@@ -1,8 +1,0 @@
----
-import ChapterLayout from '../../../../layouts/ChapterLayout.astro';
-import { getBook, neighbours } from '../../../../lib/books';
-const { book } = await getBook('prisoners-of-isolation');
-const chapter = book.chapters.find((c: any) => c.isPrefacePage);
-const { prev, next } = neighbours(book, chapter.url);
----
-<ChapterLayout book={book} chapter={chapter} kind="chapter" prev={prev} next={next} />

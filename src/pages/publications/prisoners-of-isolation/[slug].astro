@@ -5,7 +5,7 @@ import { getBook, neighbours } from '../../../lib/books';
 
 export async function getStaticPaths() {
   const { book } = await getBook('prisoners-of-isolation');
-  return book.chapters.filter((c: any) => c.kind === 'chapter').map((c: any) => ({
+  return book.chapters.map((c: any) => ({
     params: { slug: c.slug }, props: { chapterUrl: c.url },
   }));
 }

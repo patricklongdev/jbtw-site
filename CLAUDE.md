@@ -42,30 +42,41 @@ Edit content in `../jbtw-scraper/output/mdx/` (or the converters), not in `src/c
 `npm run build` = `sync-content.mjs` → `generate-redirects.mjs` → `astro build`
 (4 GB heap) → `pagefind --site dist`. `dist/` is git-ignored. Build leaves tracked
 files unchanged except `worker.js` when redirect inputs change (commit it).
-Deploy: **pushes to `main` auto-deploy** through Cloudflare Workers Builds (Git integration on the
-`jbtw-site` Worker; there is no GitHub Action). Confirmed 2026-11-30: `ae08262` was pushed at
-18:39:57Z, GitHub showed a passing "Workers Builds: jbtw-site" check, and `wrangler deployments
-list` showed a deployment at 18:40:52Z. Check with `npx wrangler deployments list` (the latest
-entry's time vs the push time) or `gh api repos/patricklongdev/jbtw-site/commits/main/check-runs`.
-Manual fallback: `npm run build && npx wrangler deploy` (`wrangler.jsonc`: `main: worker.js`,
-assets from `dist/`). Staging URL: https://jbtw-site.patrickdavidlong.workers.dev/
+Deploy: Cloudflare Workers Builds (Git integration on the `jbtw-site` Worker; no GitHub Action).
+- **Pushes to `main` deploy production** (https://jbtw-site.patrickdavidlong.workers.dev/).
+- **Pushes to any other branch create a preview URL and do not touch production**:
+  `https://<branch>-jbtw-site.patrickdavidlong.workers.dev` (the build's check run on the commit
+  also prints a per-version preview URL). Branch `book-nav` → `https://book-nav-jbtw-site.patrickdavidlong.workers.dev`.
+- Confirmed 2026-11-30: `ae08262` pushed 18:39:57Z → passing "Workers Builds: jbtw-site" check →
+  deployment 18:40:52Z; a `book-nav` push produced a preview version while production stayed put.
+  Check with `npx wrangler deployments list` (production) / `npx wrangler versions list` (previews) or
+  `gh api repos/patricklongdev/jbtw-site/commits/<branch>/check-runs`.
+- Manual fallback: `npm run build && npx wrangler deploy` (replaces production; prefer
+  `npx wrangler versions upload` for a preview). `wrangler.jsonc`: `main: worker.js`, assets from `dist/`.
 
 ## URL scheme
-- `/publications/justice-behind-the-walls/` book TOC; `introduction/`, `introduction/[subsection]/`;
-  `sector-{n}/chapter-{slug}/` (chapter TOC, or the content itself when the chapter has one
-  sub-section); `sector-{n}/chapter-{slug}/[subsection]/`; `conclusion/`; `subject-index/`
-- `/publications/prisoners-of-isolation/` same pattern without sectors: `preface/`,
-  `chapter-{slug}/`, `chapter-{slug}/[subsection]/`, `subject-index/`
+- `/publications/justice-behind-the-walls/` contents (sector anchors `#sector-2`); `introduction/`,
+  `introduction/[subsection]/`; `sector-{n}/{slug}/` (chapter page); `sector-{n}/{slug}/[subsection]/`;
+  `conclusion/`; `subject-index/`
+- `/publications/prisoners-of-isolation/` contents; `acknowledgments/`, `introduction/` (front matter
+  pages; there is no Preface text, only a nav label in the old site); `{slug}/` (chapter page);
+  `{slug}/[subsection]/`; `subject-index/`
+- No `chapter-` prefix. **Chapter slugs come from the chapter title** (the part before the first colon,
+  e.g. `mccann-v-the-queen`), never from a merged page's title. Slugs are stored, not derived at build
+  time: `jbtw-scraper/slugs.json` (written into frontmatter `chapter_slug` / `subsection_slug` by
+  `update_subsections.py`, never re-derived), so fixing a title typo does not move a URL.
 - `/resources/` → `case-law/{slug}/` (45), `appendices/appendix-{a,b,c}/`,
   `arbour-report/{slug}/`, `west-coast-newsletter/`; PDFs under `/resources/jailhouse_informants/`,
   `/resources/model_code/`, `/resources/west_coast/` (same paths as the old site)
 - `/about/`, `/gallery/`, `/contact/`, search overlay in nav (Pagefind)
-- JBTW is Section → Chapter → Sub-section; POI is Chapter → Sub-section.
+- JBTW is Sector → Chapter → Sub-section; POI is Chapter → Sub-section.
+- `scripts/data/legacy-urls.json` records every chapter/sub-section URL from before the slug change
+  (one-shot `scripts/gen-legacy-urls.mjs`); the Worker 301s each to its current URL.
 
 ## Book structure (branch `book-nav`)
 Model: Book → Sector (JBTW only, a label "Sector N" with an anchor on the contents page, no page) →
 Chapter → Sub-sections (zero or more). Front matter: JBTW Introduction (a chapter with
-sub-sections); POI Preface (a page), Acknowledgments, Introduction. Back matter: Conclusion
+sub-sections); POI Acknowledgments and Introduction (pages; no Preface page). Back matter: Conclusion
 (label "Conclusion" + title), subject index. Sector 6 entries are unnumbered chapters.
 - **One source of truth:** `src/lib/book-structure.mjs` (pure) builds the whole structure from
   frontmatter. `src/lib/books.ts` feeds it from the content collection for pages, the sidebar,

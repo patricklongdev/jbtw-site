@@ -77,10 +77,9 @@ function chapterUrlFor(book, c) {
   if (book === 'justice-behind-the-walls') {
     if (c.chapter_slug === 'introduction') return `${base}introduction/`;
     if (c.chapter_slug === 'conclusion') return `${base}conclusion/`;
-    return `${base}sector-${c.sector_number}/chapter-${c.chapter_slug}/`;
+    return `${base}sector-${c.sector_number}/${c.chapter_slug}/`;
   }
-  if (c.chapter_slug === 'preface') return `${base}preface/`;
-  return `${base}chapter-${c.chapter_slug}/`;
+  return `${base}${c.chapter_slug}/`;
 }
 
 /**
@@ -126,16 +125,19 @@ export function buildBook(book, entries) {
       firstCid: Math.min(...list.map(r => r.cid)),
     };
 
-    // POI Preface: a page of its own; Acknowledgments and Introduction are
-    // sibling front-matter pages (URLs stay /preface/<slug>/).
+    // POI front matter: there is no Preface text (only a nav label in the old site), so
+    // Acknowledgments and Introduction are pages of their own at /<slug>/.
     if (book === 'prisoners-of-isolation' && slug === 'preface') {
-      ch.isPrefacePage = true;
-      ch.pages = list.map(r => ({
-        cid: r.cid, slug: r.subsection_slug, title: r.subsection_title,
-        url: `${ch.url}${r.subsection_slug}/`,
-      }));
-      for (const p of ch.pages) urlByCid.set(p.cid, p.url);
-      chapters.push(ch);
+      for (const r of list) {
+        const page = {
+          book, slug: r.subsection_slug, number: null, kind: 'front', sectorNumber: null,
+          title: r.subsection_title, label: null,
+          url: `${meta.url}${r.subsection_slug}/`,
+          bodyCid: r.cid, subs: [], firstCid: r.cid,
+        };
+        urlByCid.set(r.cid, page.url);
+        chapters.push(page);
+      }
       continue;
     }
 
@@ -172,7 +174,7 @@ export function buildBook(book, entries) {
   }
 
   const byOrder = (a, b) => (a.number ?? Infinity) - (b.number ?? Infinity) || a.firstCid - b.firstCid;
-  const front = chapters.filter(c => c.kind === 'front').sort(byOrder);
+  const front = chapters.filter(c => c.kind === 'front').sort(byOrder);   // by first cid: Acknowledgments, Introduction
   const back = chapters.filter(c => c.kind === 'back').sort(byOrder);
   const main = chapters.filter(c => c.kind === 'chapter');
 
@@ -192,11 +194,6 @@ export function buildBook(book, entries) {
   // reading order: every page, chapter page first, then its sub-sections
   const sequence = [];
   const pushChapter = (c) => {
-    if (c.isPrefacePage) {
-      sequence.push({ url: c.url, title: c.title, label: null });
-      for (const p of c.pages) sequence.push({ url: p.url, title: p.title, label: null });
-      return;
-    }
     sequence.push({ url: c.url, title: c.title, label: c.label });
     for (const s of c.subs) sequence.push({ url: s.url, title: s.title, label: null });
   };
@@ -211,7 +208,6 @@ export function buildBook(book, entries) {
   for (const c of all) {
     if (c.bodyCid != null) infoByCid.set(c.bodyCid, { url: c.url, title: c.title });
     for (const s of c.subs) infoByCid.set(s.cid, { url: s.url, title: s.title });
-    for (const p of c.pages ?? []) infoByCid.set(p.cid, { url: p.url, title: p.title });
   }
   return { ...meta, front, sectors, back, subjectIndex, chapters: all, sequence, urlByCid, infoByCid, merged };
 }

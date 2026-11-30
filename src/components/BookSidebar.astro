@@ -7,8 +7,7 @@ const { book, currentUrl } = Astro.props;
 const isCurrent = (url: string) => url === currentUrl;
 // A chapter is "current" when we are on its page or on one of its sub-sections
 const chapterIsCurrent = (c: any) =>
-  c.url === currentUrl || (c.subs ?? []).some((s: any) => s.url === currentUrl) ||
-  (c.pages ?? []).some((p: any) => p.url === currentUrl);
+  c.url === currentUrl || (c.subs ?? []).some((s: any) => s.url === currentUrl);
 ---
 <aside class="book-sidebar" data-pagefind-ignore>
   <button type="button" class="book-sidebar__toggle" aria-expanded="false" aria-controls="book-sidebar-panel">
@@ -23,26 +22,18 @@ const chapterIsCurrent = (c: any) =>
     </div>
     <nav aria-label={`${book.title} contents`}>
       <ul class="bs-list">
-        {book.front.flatMap((c: any) => c.isPrefacePage
-          ? [
-              <li><a href={c.url} aria-current={isCurrent(c.url) ? 'page' : undefined}>{c.title}</a></li>,
-              ...c.pages.map((p: any) => (
-                <li><a href={p.url} aria-current={isCurrent(p.url) ? 'page' : undefined}>{p.title}</a></li>
-              )),
-            ]
-          : [
-              <li>
-                <a href={c.url} aria-current={isCurrent(c.url) ? 'page' : undefined}><ChapterName label={c.label} title={c.title} /></a>
-                {chapterIsCurrent(c) && c.subs.length > 0 && (
-                  <ul class="bs-subs">
-                    {c.subs.map((s: any) => (
-                      <li><a href={s.url} aria-current={isCurrent(s.url) ? 'page' : undefined}>{s.title}</a></li>
-                    ))}
-                  </ul>
-                )}
-              </li>,
-            ]
-        )}
+        {book.front.map((c: any) => (
+          <li>
+            <a href={c.url} aria-current={isCurrent(c.url) ? 'page' : undefined}><ChapterName label={c.label} title={c.title} /></a>
+            {chapterIsCurrent(c) && c.subs.length > 0 && (
+              <ul class="bs-subs">
+                {c.subs.map((s: any) => (
+                  <li><a href={s.url} aria-current={isCurrent(s.url) ? 'page' : undefined}>{s.title}</a></li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
 
         {book.sectors.map((sector: any) => {
           const chapters = sector.chapters.map((c: any) => (

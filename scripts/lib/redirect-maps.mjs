@@ -17,6 +17,7 @@ import { existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildBook, BOOKS } from '../../src/lib/book-structure.mjs';
+import { readFileSync } from 'node:fs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const CONTENT_MAP = join(__dirname, '../../../jbtw-scraper/output/content_map.json');
@@ -71,6 +72,7 @@ const NAV_CIDS = {
   '184': '/publications/justice-behind-the-walls/',
   '253': '/publications/justice-behind-the-walls/',
   '760': '/publications/prisoners-of-isolation/',
+  '761': '/publications/prisoners-of-isolation/', // old "Preface" index: no Preface text exists
 };
 
 function extractField(fm, field) {
@@ -137,7 +139,7 @@ export async function buildRedirectMaps({ mdxDir, caseLawDir }) {
   // URLs come from the same structure module the pages use (src/lib/book-structure.mjs)
   const cidMap = { ...NAV_CIDS };
   const chapterByCid = new Map();   // cid → chapter-page URL
-  const mergedPaths = {};           // removed sub-section URL → chapter URL
+  const mergedPaths = {};           // every previous chapter / sub-section URL → current URL
   const merged = [];
   for (const slug of Object.keys(BOOKS)) {
     const book = buildBook(slug, entries);
@@ -147,10 +149,21 @@ export async function buildRedirectMaps({ mdxDir, caseLawDir }) {
         if (cid != null) chapterByCid.set(String(cid), c.url);
       }
     }
-    for (const m of book.merged) {
-      merged.push(m);
-      if (m.oldUrl) mergedPaths[m.oldUrl.toLowerCase()] = m.chapterUrl;
-    }
+    for (const m of book.merged) merged.push(m);
+  }
+
+  // Every URL a chapter or sub-section had before the slug change (recorded in
+  // scripts/data/legacy-urls.json) → its current URL, in one hop. The old
+  // "Preface" index page now goes to the book's contents page.
+  const legacy = JSON.parse(readFileSync(join(__dirname, '../data/legacy-urls.json'), 'utf8'));
+  const POI = BOOKS['prisoners-of-isolation'].url;
+  for (const [oldUrl, cid] of Object.entries(legacy.chapters)) {
+    const target = oldUrl === `${POI}preface/` ? POI : chapterByCid.get(String(cid));
+    if (target && target !== oldUrl) mergedPaths[oldUrl.toLowerCase()] = target;
+  }
+  for (const [oldUrl, cid] of Object.entries(legacy.pages)) {
+    const target = cidMap[cid];
+    if (target && target !== oldUrl) mergedPaths[oldUrl.toLowerCase()] = target;
   }
 
   // Index-only CIDs: old TOC nodes with no body text. Redirect to the chapter

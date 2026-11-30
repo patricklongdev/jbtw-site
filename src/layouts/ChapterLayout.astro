@@ -5,12 +5,11 @@ import BaseLayout from './BaseLayout.astro';
  * Layout for every book page with the left sidebar (not the book's contents page).
  *   kind="chapter"  chapter page: label + h1 title, intro body (slot), "In this chapter" list
  *   kind="sub"      sub-section page: linked "Chapter 3 · Title" label above the h1
- *   kind="page"     a standalone front-matter page (POI Acknowledgments / Introduction)
  */
 interface Props {
   book: any;
   chapter: any;
-  kind: 'chapter' | 'sub' | 'page';
+  kind: 'chapter' | 'sub';
   sub?: { title: string; url: string };
   prev?: { title: string; href: string } | null;
   next?: { title: string; href: string } | null;
@@ -30,11 +29,9 @@ const crumbs: Array<{ label: string; href?: string }> = [
   ...sectorCrumb,
   ...(kind === 'chapter'
     ? [{ label: chapterCrumbLabel }]
-    : kind === 'sub'
-      ? [{ label: chapterCrumbLabel, href: chapter.url }, { label: sub!.title }]
-      : [{ label: sub!.title }]),
+    : [{ label: chapterCrumbLabel, href: chapter.url }, { label: sub!.title }]),
 ];
-const subs = chapter.isPrefacePage ? chapter.pages : chapter.subs;
+const subs = chapter.subs;
 ---
 <BaseLayout title={`${pageTitle} — ${book.title}`} book={book} currentUrl={currentUrl} pagefindFilter={book.title}>
   <header slot="before-main">
@@ -62,7 +59,7 @@ const subs = chapter.isPrefacePage ? chapter.pages : chapter.subs;
 
   {kind === 'chapter' && subs.length > 0 && (
     <section class="in-chapter" aria-labelledby="in-chapter-h" data-hoist-before-footnotes>
-      <h2 id="in-chapter-h">{chapter.isPrefacePage ? 'In this section' : 'In this chapter'}</h2>
+      <h2 id="in-chapter-h">In this chapter</h2>
       <ul class="toc-subs toc-subs--page">
         {subs.map((s: any) => <li><a href={s.url}>{s.title}</a></li>)}
       </ul>
