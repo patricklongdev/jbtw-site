@@ -10,13 +10,13 @@ import { fileURLToPath } from 'node:url';
 import { buildRedirectMaps, resolveOldUrl } from './lib/redirect-maps.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const SOURCE = join(__dirname, '../../output/mdx');
+const SOURCE = join(__dirname, '../../jbtw-scraper/output/mdx');
 const DEST = join(__dirname, '../src/content/chapters');
 
 await mkdir(DEST, { recursive: true });
 
 const files = await readdir(SOURCE).catch(() => {
-  console.warn('sync-content: output/mdx/ not found — skipping');
+  console.warn('sync-content: jbtw-scraper/output/mdx/ not found — skipping');
   process.exit(0);
 });
 
@@ -24,7 +24,7 @@ const files = await readdir(SOURCE).catch(() => {
 // Worker uses (scripts/lib/redirect-maps.mjs): one source of truth.
 const redirectMaps = await buildRedirectMaps({
   mdxDir: SOURCE,
-  caseLawDir: join(__dirname, '../../output/case-law-data'),
+  caseLawDir: join(__dirname, '../../jbtw-scraper/output/case-law-data'),
 });
 const OLD_DOMAIN_RE = /https?:\/\/(?:www\.)?justicebehindthewalls\.net(\/[^\s)<>"'\]]*)?/gi;
 const linkStats = { rewritten: 0, unmapped: [] };
@@ -183,7 +183,7 @@ console.log(`sync-content: ${linkStats.rewritten} old-domain links rewritten, ${
 for (const u of linkStats.unmapped) console.warn(`  unmapped: ${u.file}  ${u.url}`);
 
 // Sync case-law JSON data files (lightweight data collection, avoids MDX compile overhead)
-const CASE_LAW_SOURCE = join(__dirname, '../../output/case-law-data');
+const CASE_LAW_SOURCE = join(__dirname, '../../jbtw-scraper/output/case-law-data');
 const CASE_LAW_DEST = join(__dirname, '../src/content/case-law');
 await mkdir(CASE_LAW_DEST, { recursive: true });
 
@@ -198,7 +198,7 @@ for (const file of caseFiles) {
 console.log(`sync-content: ${caseCopied} case-law JSON files → src/content/case-law/`);
 
 // Sync appendix JSON data files
-const APPENDIX_SOURCE = join(__dirname, '../../output/appendix-data');
+const APPENDIX_SOURCE = join(__dirname, '../../jbtw-scraper/output/appendix-data');
 const APPENDIX_DEST = join(__dirname, '../src/content/appendices');
 await mkdir(APPENDIX_DEST, { recursive: true });
 
@@ -213,7 +213,7 @@ for (const file of appendixFiles) {
 console.log(`sync-content: ${appendixCopied} appendix JSON files → src/content/appendices/`);
 
 // Sync Arbour Report JSON data files
-const ARBOUR_SOURCE = join(__dirname, '../../output/arbour-data');
+const ARBOUR_SOURCE = join(__dirname, '../../jbtw-scraper/output/arbour-data');
 const ARBOUR_DEST = join(__dirname, '../src/content/arbour-report');
 await mkdir(ARBOUR_DEST, { recursive: true });
 

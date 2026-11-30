@@ -18,7 +18,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const CONTENT_MAP = join(__dirname, '../../../output/content_map.json');
+const CONTENT_MAP = join(__dirname, '../../../jbtw-scraper/output/content_map.json');
 const CHILDREN_JSON = join(__dirname, '../data/cid-children.json');
 export const PUBLIC_DIR = join(__dirname, '../../public');
 
