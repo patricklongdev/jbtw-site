@@ -69,12 +69,15 @@ fields and get no route. `<title>` and `<h1>` use `subsection_title`. Footnotes 
 `[^n]`; sync-content sanitises bare `<` / `{`.
 
 ## Redirect strategy (all in generated `worker.js`, real 301s)
-Source of truth is `scripts/generate-redirects.mjs`; add new mappings there, not in
-`astro.config.mjs`.
+The maps live in `scripts/lib/redirect-maps.mjs`, shared by `generate-redirects.mjs` (Worker)
+and `sync-content.mjs` (content link rewrite). Add new mappings there, not in `astro.config.mjs`.
+`scripts/data/cid-children.json` caches the old index pages' child links (refreshed from
+`output/content_map.json` when present) so a git checkout without `output/` builds the same
+redirects. Commit it and `worker.js` when they change.
 - `/book.asp?cid=N[&pid=M]` → that CID's sub-section page. `pid` is ignored: chapters
   that were paginated on the old site are stitched into one page (no anchors per old page),
   so every pid for a CID lands on the same page. `pid=1` ≡ bare cid.
-- Index-only CIDs (old TOC nodes, no body text; 42 of them incl. 263 and 766) resolve to the
+- Index-only CIDs (old TOC nodes, no body text; 45 of them incl. 263, 766 and 761/764/795) resolve to the
   chapter their structural (non-pid) children belong to; sector indexes and the book roots
   (1, 6, 16, 51, 111, 184, 253, 760) → book page. CID 263 is the old "Conclusion" index node
   (children 1 and 744); the Conclusion text is CID 744 → `/conclusion/`, so 263 does too.
@@ -83,12 +86,19 @@ Source of truth is `scripts/generate-redirects.mjs`; add new mappings there, not
 - Legacy static pages (`/01_about_00.html`, `/05_resources_*.html`, `/07_contact_00.asp`,
   `/news.asp` → `/`, Arbour Report path, publication pop-up blurbs) → `LEGACY_STATIC`.
 - Lookups are case-insensitive. Unmatched requests fall through to static assets/404.
-- **Not yet mapped** (target pages don't exist): `/03_voices_*.html` (Voices) and
-  `/04_gallery_*.html` sub-pages (only `04_gallery_00.html` is known — the other
-  filenames were never scraped; videos too).
-- Known gap: chapter bodies still link to `http://www.justicebehindthewalls.net/book.asp?cid=N`
-  (hundreds of internal cross-references). They work via the redirect once the domain
-  points here, but should be rewritten to new URLs at sync time.
+- Gallery photo pages: `/04_gallery_01_01.html`…`_05` → `/gallery/#bc_pen|kent|matsqui|people|red_road`.
+- **HELD — no redirect yet** (target pages don't exist; map when built, in `LEGACY_STATIC`
+  in `scripts/lib/redirect-maps.mjs`):
+  - `/04_gallery_video_01_01.html` — Hanson interview (video)
+  - `/04_gallery_video_01_02.html` — second video page
+  - `/03_voices_00.html` — Voices index
+  - `/03_voices_01_01_00.html` — Churchill speech
+  - `/03_voices_01_02_00.html` — Harpine poem
+  - `/03_voices_01_03_00.html` — Gallant poems
+  - `/03_voices_02_01.html` — Aboriginal murals
+- Old-domain links inside content (`http(s)://www.justicebehindthewalls.net/...`, 412 of them)
+  are rewritten to new URLs by `sync-content.mjs` using the same maps (body only;
+  `source_url` frontmatter keeps the original). Unmapped ones are listed in the sync output.
 
 ## Conventions
 - Case law pop-up links in chapters point at `/resources/case-law/{slug}/` (56 links, all

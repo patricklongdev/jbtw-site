@@ -38,6 +38,11 @@ export const LEGACY_STATIC = {
   '/02_publication_00_01.html': '/publications/justice-behind-the-walls/', // pop-up blurb
   '/02_publication_00_02.html': '/publications/prisoners-of-isolation/',   // pop-up blurb
   '/04_gallery_00.html':        '/gallery/',
+  '/04_gallery_01_01.html':     '/gallery/#bc_pen',    // BC Penitentiary
+  '/04_gallery_01_02.html':     '/gallery/#kent',      // Kent Institution
+  '/04_gallery_01_03.html':     '/gallery/#matsqui',   // Matsqui Institution
+  '/04_gallery_01_04.html':     '/gallery/#people',    // People
+  '/04_gallery_01_05.html':     '/gallery/#red_road',  // The Red Road
   '/05_resources_00.html':      '/resources/',
   '/05_resources_01_01.html':   '/resources/', // link categories 1–8: one Links section now
   '/05_resources_01_02.html':   '/resources/',
