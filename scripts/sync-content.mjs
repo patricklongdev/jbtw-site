@@ -8,6 +8,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { buildRedirectMaps, resolveOldUrl } from './lib/redirect-maps.mjs';
+import { normTitle, similarity } from '../src/lib/book-structure.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const SOURCE = join(__dirname, '../../jbtw-scraper/output/mdx');
@@ -95,6 +96,66 @@ function stripMatchingHeadings(body, subsectionSlug) {
   return result;
 }
 
+
+// The page template renders "Chapter N" + the title as a label and an <h1>, so any
+// heading at the very top of a body that just repeats the chapter / page title is
+// redundant. Strips leading lines that are a markdown heading, an ALL-CAPS line, or
+// an ordered-list item (e.g. "7. The Case for ..." was a heading parsed as a list)
+// AND match the chapter title, "Chapter N", "N. title" or the page title (exactly,
+// as a truncation, or near-identically). Stops at the first line that isn't one.
+function frontmatterField(fm, key) {
+  const m = fm.match(new RegExp(`^${key}:\\s*(?:'((?:[^']|'')*)'|"((?:[^"\\\\]|\\\\.)*)"|(.+?))\\s*$`, 'm'));
+  if (!m) return '';
+  const v = m[1] !== undefined ? m[1].replace(/''/g, "'") : m[2] !== undefined ? m[2].replace(/\\"/g, '"') : m[3];
+  return v === 'null' ? '' : v;
+}
+
+function stripLeadingTitleBlock(body, frontmatter) {
+  const chTitle = frontmatterField(frontmatter, 'chapter_title');
+  const num = frontmatterField(frontmatter, 'chapter_number');
+  const subTitle = frontmatterField(frontmatter, 'subsection_title');
+  const cands = [
+    chTitle, subTitle,
+    num && `Chapter ${num} ${chTitle}`, num && `${num} ${chTitle}`, num && `Chapter ${num}`,
+    num && `Chapter ${num} ${subTitle}`,
+  ].filter(Boolean).map(normTitle).filter(Boolean);
+  if (!cands.length) return body;
+
+  const matches = (t) => {
+    const n = normTitle(t);
+    if (!n) return false;
+    const toks = n.split(' ');
+    return cands.some(c => {
+      if (c === n || (n.length >= 5 && c.startsWith(n)) || similarity(c, n) >= 0.85) return true;
+      // a wrapped heading whose words all appear in the title (tolerates typos elsewhere in it)
+      const ct = new Set(c.split(' '));
+      return toks.length >= 3 && toks.filter(w => ct.has(w)).length / toks.length >= 0.85;
+    });
+  };
+
+  const lines = body.split('\n');
+  let i = 0;
+  let acc = '';          // text of the title lines removed so far (a wrapped title spans lines)
+  let adjacent = false;  // no blank line since the last removed line
+  while (i < lines.length) {
+    const t = lines[i].trim();
+    if (!t) { adjacent = false; i++; continue; }
+    const heading = /^#{1,6}\s+\S/.test(t);
+    const ordered = /^\d+\.\s+\S/.test(t);
+    const caps = /[A-Z]/.test(t) && !/[a-z]/.test(t) && t.length >= 3;
+    const text = t.replace(/^#{1,6}\s+/, '').replace(/^\d+\.\s+/, '');
+    if (heading || ordered || caps) {
+      if (!(matches(text) || matches(t.replace(/^#{1,6}\s+/, '')))) break;
+    } else if (acc && adjacent && text.split(/\s+/).length <= 12 && matches(`${acc} ${text}`)) {
+      // plain continuation of a wrapped title ("...Entrenchment" / "of Prisoner's Rights")
+    } else break;
+    acc = `${acc} ${text}`.trim();
+    adjacent = true;
+    lines.splice(i, 1);
+  }
+  return lines.join('\n').replace(/^\s*\n/, '');
+}
+
 function stripTopCapsFragments(body) {
   // Some scraped pages have bare ALL-CAPS title/navigation lines at the very
   // top of the body (chapter titles, breadcrumb echoes) that aren't wrapped in
@@ -151,7 +212,7 @@ function sanitizeMdx(content) {
 
   const subsectionSlug = extractSubsectionSlug(frontmatter);
   // Body only: frontmatter `source_url` keeps pointing at the original page.
-  const bodyStripped = stripMatchingHeadings(rewriteOldDomainLinks(body), subsectionSlug);
+  const bodyStripped = stripMatchingHeadings(stripLeadingTitleBlock(rewriteOldDomainLinks(body), frontmatter), subsectionSlug);
   const bodyCleaned = stripTopCapsFragments(bodyStripped);
   const bodyDeduped = deduplicateParagraphs(bodyCleaned);
 

@@ -1,0 +1,224 @@
+/**
+ * Single source of truth for book structure: Book → Sector (JBTW only) →
+ * Chapter → Sub-sections. Pure functions, no Astro imports, so the same code
+ * drives the pages, the sidebar, the contents pages, prev/next AND the
+ * redirect Worker (scripts/lib/redirect-maps.mjs).
+ *
+ * Input: one record per content MDX file (see `normalizeEntry` in books.ts and
+ * `readEntries` in redirect-maps.mjs):
+ *   { cid, book, sector_number, chapter_number, chapter_title, chapter_slug,
+ *     subsection_slug, subsection_title, subsection_number }
+ *
+ * Intro merging: if a chapter's first sub-section is the chapter's intro page
+ * (same title once normalised, the part of the title before the subtitle, a
+ * prefix of it, or a near-identical spelling) it is merged into the chapter
+ * page, and a chapter with a single sub-section is just that page. Merged
+ * sub-sections are listed in `merged` so their old URLs can redirect.
+ */
+
+export const BOOKS = {
+  'justice-behind-the-walls': {
+    slug: 'justice-behind-the-walls',
+    title: 'Justice Behind the Walls',
+    url: '/publications/justice-behind-the-walls/',
+    hasSectors: true,
+  },
+  'prisoners-of-isolation': {
+    slug: 'prisoners-of-isolation',
+    title: 'Prisoners of Isolation',
+    url: '/publications/prisoners-of-isolation/',
+    hasSectors: false,
+  },
+};
+
+// ── title normalisation / matching (formatting only; never rewrites titles) ──
+export function normTitle(s) {
+  return String(s ?? '')
+    .toLowerCase()
+    .replace(/&/g, ' and ')
+    .replace(/[^a-z0-9 ]+/g, ' ')
+    .replace(/\b(the|a|an)\b/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function similarity(a, b) {
+  if (a === b) return 1;
+  if (!a || !b) return 0;
+  const m = a.length, n = b.length;
+  let prev = Array.from({ length: n + 1 }, (_, j) => j);
+  for (let i = 1; i <= m; i++) {
+    const cur = [i];
+    for (let j = 1; j <= n; j++) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    }
+    prev = cur;
+  }
+  return 1 - prev[n] / Math.max(m, n);
+}
+
+/** Why `subTitle` is the intro page of a chapter called `chapterTitle` (or null). */
+export function introRule(subTitle, chapterTitle) {
+  const a = normTitle(subTitle), b = normTitle(chapterTitle);
+  if (!a || !b) return null;
+  if (a === b) return 'same title';
+  const head = normTitle(String(chapterTitle).split(/\s*(?::|--|—|–)\s*/)[0]);
+  if (a === head) return 'title before the subtitle';
+  const tail = normTitle(String(chapterTitle).split(/\s*(?::|--|—|–)\s*/).slice(1).join(' '));
+  if (tail && a === tail) return 'the subtitle of the chapter title';
+  if (a.length >= 12 && (b.startsWith(a) || a.startsWith(b))) return 'prefix of the chapter title';
+  if (similarity(a, b) >= 0.85) return 'near-identical title (spelling variant)';
+  return null;
+}
+
+// ── URLs ─────────────────────────────────────────────────────────────────────
+function chapterUrlFor(book, c) {
+  const base = BOOKS[book].url;
+  if (book === 'justice-behind-the-walls') {
+    if (c.chapter_slug === 'introduction') return `${base}introduction/`;
+    if (c.chapter_slug === 'conclusion') return `${base}conclusion/`;
+    return `${base}sector-${c.sector_number}/chapter-${c.chapter_slug}/`;
+  }
+  if (c.chapter_slug === 'preface') return `${base}preface/`;
+  return `${base}chapter-${c.chapter_slug}/`;
+}
+
+/**
+ * Build the structure of one book.
+ * @param {string} book  slug
+ * @param {Array<object>} entries  normalised records for ALL books (filtered here)
+ */
+export function buildBook(book, entries) {
+  const meta = BOOKS[book];
+  const recs = entries
+    .filter(e => e.book === book && e.chapter_slug && e.subsection_slug)
+    .map(e => ({ ...e, cid: Number(e.cid), subsection_number: Number(e.subsection_number) || 0 }));
+
+  // group by chapter
+  const groups = new Map();
+  for (const r of recs) {
+    const key = `${r.sector_number ?? ''}|${r.chapter_slug}`;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(r);
+  }
+
+  const merged = [];            // sub-sections folded into their chapter page
+  const urlByCid = new Map();   // every cid → final URL (no redirect chains)
+  const chapters = [];
+
+  for (const list of groups.values()) {
+    list.sort((a, b) => a.subsection_number - b.subsection_number || a.cid - b.cid);
+    const f = list[0];
+    const slug = f.chapter_slug;
+    const number = f.chapter_number == null || f.chapter_number === '' || Number.isNaN(Number(f.chapter_number))
+      ? null : Number(f.chapter_number);
+    const isFront = (book === 'justice-behind-the-walls' && slug === 'introduction') || (book === 'prisoners-of-isolation' && slug === 'preface');
+    const isBack = book === 'justice-behind-the-walls' && slug === 'conclusion';
+    const ch = {
+      book, slug, number,
+      kind: isFront ? 'front' : isBack ? 'back' : 'chapter',
+      sectorNumber: f.sector_number == null ? null : Number(f.sector_number),
+      title: f.chapter_title,
+      label: number != null ? `Chapter ${number}` : isBack ? 'Conclusion' : null,
+      url: chapterUrlFor(book, f),
+      bodyCid: null,
+      subs: [],
+      firstCid: Math.min(...list.map(r => r.cid)),
+    };
+
+    // POI Preface: a page of its own; Acknowledgments and Introduction are
+    // sibling front-matter pages (URLs stay /preface/<slug>/).
+    if (book === 'prisoners-of-isolation' && slug === 'preface') {
+      ch.isPrefacePage = true;
+      ch.pages = list.map(r => ({
+        cid: r.cid, slug: r.subsection_slug, title: r.subsection_title,
+        url: `${ch.url}${r.subsection_slug}/`,
+      }));
+      for (const p of ch.pages) urlByCid.set(p.cid, p.url);
+      chapters.push(ch);
+      continue;
+    }
+
+    let subs = list;
+    let intro = null;
+    let rule = null;
+    if (list.length === 1) {
+      intro = list[0]; rule = 'only page of the chapter';
+    } else if (!isFront) {
+      // Normally the first page; a few POI intro pages (cids 807-809) were
+      // scraped late and so sort last by cid, hence the whole list is searched.
+      for (const r of list) {
+        const rl = introRule(r.subsection_title, ch.title);
+        if (rl) { intro = r; rule = r === list[0] ? rl : `${rl}; filed last on the old site`; break; }
+      }
+    }
+    if (intro) {
+      ch.bodyCid = intro.cid;
+      subs = list.filter(r => r !== intro);
+      urlByCid.set(intro.cid, ch.url);
+      merged.push({
+        cid: intro.cid, rule, book, sectorNumber: ch.sectorNumber,
+        chapterLabel: ch.label, chapterTitle: ch.title,
+        subTitle: intro.subsection_title, chapterUrl: ch.url,
+        oldUrl: list.length === 1 ? null : `${ch.url}${intro.subsection_slug}/`,
+      });
+    }
+    ch.subs = subs.map(r => {
+      const url = `${ch.url}${r.subsection_slug}/`;
+      urlByCid.set(r.cid, url);
+      return { cid: r.cid, slug: r.subsection_slug, title: r.subsection_title, url, number: r.subsection_number };
+    });
+    chapters.push(ch);
+  }
+
+  const byOrder = (a, b) => (a.number ?? Infinity) - (b.number ?? Infinity) || a.firstCid - b.firstCid;
+  const front = chapters.filter(c => c.kind === 'front').sort(byOrder);
+  const back = chapters.filter(c => c.kind === 'back').sort(byOrder);
+  const main = chapters.filter(c => c.kind === 'chapter');
+
+  let sectors = [];
+  if (meta.hasSectors) {
+    const nums = [...new Set(main.map(c => c.sectorNumber))].filter(n => n != null).sort((a, b) => a - b);
+    sectors = nums.map(n => ({
+      number: n, label: `Sector ${n}`, anchor: `sector-${n}`,
+      chapters: main.filter(c => c.sectorNumber === n).sort(byOrder),
+    }));
+  } else {
+    sectors = [{ number: null, label: null, anchor: null, chapters: main.sort(byOrder) }];
+  }
+
+  const subjectIndex = { kind: 'link', title: 'Subject index', url: `${meta.url}subject-index/` };
+
+  // reading order: every page, chapter page first, then its sub-sections
+  const sequence = [];
+  const pushChapter = (c) => {
+    if (c.isPrefacePage) {
+      sequence.push({ url: c.url, title: c.title, label: null });
+      for (const p of c.pages) sequence.push({ url: p.url, title: p.title, label: null });
+      return;
+    }
+    sequence.push({ url: c.url, title: c.title, label: c.label });
+    for (const s of c.subs) sequence.push({ url: s.url, title: s.title, label: null });
+  };
+  front.forEach(pushChapter);
+  sectors.forEach(s => s.chapters.forEach(pushChapter));
+  back.forEach(pushChapter);
+
+  const all = [...front, ...sectors.flatMap(s => s.chapters), ...back];
+
+  // cid → { url, title } for index/contents-style links (merged intros link to their chapter)
+  const infoByCid = new Map();
+  for (const c of all) {
+    if (c.bodyCid != null) infoByCid.set(c.bodyCid, { url: c.url, title: c.title });
+    for (const s of c.subs) infoByCid.set(s.cid, { url: s.url, title: s.title });
+    for (const p of c.pages ?? []) infoByCid.set(p.cid, { url: p.url, title: p.title });
+  }
+  return { ...meta, front, sectors, back, subjectIndex, chapters: all, sequence, urlByCid, infoByCid, merged };
+}
+
+/** Prev/next links around a URL in the book's reading order. */
+export function neighbours(bookStruct, url) {
+  const i = bookStruct.sequence.findIndex(p => p.url === url);
+  const link = (p) => p && { title: p.label ? `${p.label} · ${p.title}` : p.title, href: p.url };
+  return { prev: i > 0 ? link(bookStruct.sequence[i - 1]) : null, next: i >= 0 ? link(bookStruct.sequence[i + 1]) : null };
+}

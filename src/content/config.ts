@@ -10,6 +10,7 @@ const chapters = defineCollection({
     sector_number: z.number().nullable().optional(),
     chapter: z.string().nullable().optional(),
     chapter_number: z.union([z.number(), z.string()]).nullable().optional(),
+    chapter_title: z.string().nullable().optional(),
     chapter_slug: z.string().nullable().optional(),
     subsection_number: z.number().optional(),
     subsection_slug: z.string().optional(),
