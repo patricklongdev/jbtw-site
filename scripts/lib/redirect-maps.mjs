@@ -16,6 +16,7 @@ import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { buildBook, BOOKS } from '../../src/lib/book-structure.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const CONTENT_MAP = join(__dirname, '../../../jbtw-scraper/output/content_map.json');
@@ -102,7 +103,8 @@ async function loadChildren() {
   }
 }
 
-export async function buildRedirectMaps({ mdxDir, caseLawDir }) {
+/** One normalised record per content MDX file (same shape src/lib/books.ts builds). */
+export async function readEntries(mdxDir) {
   const files = await readdir(mdxDir).catch(() => []);
   const entries = [];
   const allCids = [];
@@ -113,52 +115,43 @@ export async function buildRedirectMaps({ mdxDir, caseLawDir }) {
     const fm = fmMatch[1];
     const cid = fm.match(/^cid:\s*(\d+)/m)?.[1];
     if (cid) allCids.push(cid);
-    const book = extractField(fm, 'book');
-    const sectorNum = fm.match(/^sector_number:\s*(\d+)/m)?.[1];
-    const chapterSlug = extractField(fm, 'chapter_slug');
-    const subsectionSlug = extractField(fm, 'subsection_slug');
-    if (!cid || !book || !chapterSlug || !subsectionSlug) continue;
-    entries.push({ cid, book, sectorNum, chapterSlug, subsectionSlug });
+    const chapter = extractField(fm, 'chapter');
+    entries.push({
+      cid,
+      book: extractField(fm, 'book'),
+      sector_number: fm.match(/^sector_number:\s*(\d+)/m)?.[1] ?? null,
+      chapter_number: fm.match(/^chapter_number:\s*(\d+)/m)?.[1] ?? null,
+      chapter_title: extractField(fm, 'chapter_title') || chapter.replace(/^Chapter\s+\d+\s*[:.\-]?\s*/, ''),
+      chapter_slug: extractField(fm, 'chapter_slug'),
+      subsection_slug: extractField(fm, 'subsection_slug'),
+      subsection_title: extractField(fm, 'subsection_title'),
+      subsection_number: fm.match(/^subsection_number:\s*(\d+)/m)?.[1] ?? 0,
+    });
   }
+  return { entries, allCids };
+}
 
-  // Count subsections per chapter to distinguish single vs. multi-subsection URLs
-  const chapterSubcounts = new Map();
-  for (const e of entries) {
-    const key = `${e.book}::${e.chapterSlug}`;
-    chapterSubcounts.set(key, (chapterSubcounts.get(key) ?? 0) + 1);
-  }
+export async function buildRedirectMaps({ mdxDir, caseLawDir }) {
+  const { entries, allCids } = await readEntries(mdxDir);
 
-  function buildUrl(e) {
-    const isSingle = (chapterSubcounts.get(`${e.book}::${e.chapterSlug}`) ?? 1) === 1;
-    if (e.book === 'justice-behind-the-walls') {
-      const base = '/publications/justice-behind-the-walls';
-      if (e.chapterSlug === 'introduction') return `${base}/introduction/${e.subsectionSlug}/`;
-      if (e.chapterSlug === 'conclusion')   return `${base}/conclusion/`;
-      if (isSingle) return `${base}/sector-${e.sectorNum}/chapter-${e.chapterSlug}/`;
-      return `${base}/sector-${e.sectorNum}/chapter-${e.chapterSlug}/${e.subsectionSlug}/`;
-    }
-    const base = '/publications/prisoners-of-isolation';
-    if (e.chapterSlug === 'preface') return `${base}/preface/${e.subsectionSlug}/`;
-    if (isSingle) return `${base}/chapter-${e.chapterSlug}/`;
-    return `${base}/chapter-${e.chapterSlug}/${e.subsectionSlug}/`;
-  }
-
-  // Chapter-level URL (the chapter page is always a valid landing page).
-  function buildChapterUrl(e) {
-    if (e.book === 'justice-behind-the-walls') {
-      const base = '/publications/justice-behind-the-walls';
-      if (e.chapterSlug === 'introduction') return `${base}/introduction/`;
-      if (e.chapterSlug === 'conclusion')   return `${base}/conclusion/`;
-      return `${base}/sector-${e.sectorNum}/chapter-${e.chapterSlug}/`;
-    }
-    const base = '/publications/prisoners-of-isolation';
-    if (e.chapterSlug === 'preface') return `${base}/preface/`;
-    return `${base}/chapter-${e.chapterSlug}/`;
-  }
-
+  // URLs come from the same structure module the pages use (src/lib/book-structure.mjs)
   const cidMap = { ...NAV_CIDS };
-  for (const e of entries) cidMap[e.cid] = buildUrl(e);
-  const chapterByCid = new Map(entries.map(e => [e.cid, buildChapterUrl(e)]));
+  const chapterByCid = new Map();   // cid → chapter-page URL
+  const mergedPaths = {};           // removed sub-section URL → chapter URL
+  const merged = [];
+  for (const slug of Object.keys(BOOKS)) {
+    const book = buildBook(slug, entries);
+    for (const [cid, url] of book.urlByCid) cidMap[cid] = url;
+    for (const c of book.chapters) {
+      for (const cid of [c.bodyCid, ...c.subs.map(x => x.cid), ...(c.pages ?? []).map(x => x.cid)]) {
+        if (cid != null) chapterByCid.set(String(cid), c.url);
+      }
+    }
+    for (const m of book.merged) {
+      merged.push(m);
+      if (m.oldUrl) mergedPaths[m.oldUrl.toLowerCase()] = m.chapterUrl;
+    }
+  }
 
   // Index-only CIDs: old TOC nodes with no body text. Redirect to the chapter
   // that most of the page's structural children belong to, resolved in passes
@@ -207,7 +200,7 @@ export async function buildRedirectMaps({ mdxDir, caseLawDir }) {
   }
   for (const x of ['a', 'b', 'c']) fileMap[`appendix_${x}`] = `/resources/appendices/appendix-${x}/`;
 
-  return { cidMap, fileMap, legacyStatic: LEGACY_STATIC, indexOnly };
+  return { cidMap, fileMap, legacyStatic: LEGACY_STATIC, indexOnly, mergedPaths, merged };
 }
 
 /**

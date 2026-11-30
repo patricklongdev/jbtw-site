@@ -11,14 +11,14 @@ site). Live build: https://jbtw-site.patrickdavidlong.workers.dev/
 
 ## Folder layout
 This repo is `jbtw/jbtw-site/`. Its sibling `../jbtw-scraper/` holds the Python scraper and its
-output (see `../CLAUDE.md`); the `jbtw/` root is NOT a git repo, only `jbtw-site/` is. Quote paths
+output (see `../CLAUDE.md`); the `jbtw/` root is not a git repo; `jbtw-site` and `jbtw-scraper` each are (private repo `patricklongdev/jbtw-scraper`). Quote paths
 if you copy them from older notes: the root used to be called `jbtw_scraper 7` (with a space).
 A `~/Downloads/jbtw_scraper_v7_diag.tar.gz` diagnostic archive holds older scraper scripts only.
 
 ```
 jbtw/
   CLAUDE.md              how the two subfolders connect
-  jbtw-scraper/          Python scraper + converters (not a git repo)
+  jbtw-scraper/          Python scraper + converters (separate git repo)
     scraper.py, lib/, convert_*.py, update_*.py, dedupe_pages.py, requirements.txt
     output/mdx/            canonical scraped content (cid_NNNN.mdx, 299 files)
     output/content_map.json  scraped site graph (used by generate-redirects.mjs)
@@ -42,9 +42,13 @@ Edit content in `../jbtw-scraper/output/mdx/` (or the converters), not in `src/c
 `npm run build` = `sync-content.mjs` → `generate-redirects.mjs` → `astro build`
 (4 GB heap) → `pagefind --site dist`. `dist/` is git-ignored. Build leaves tracked
 files unchanged except `worker.js` when redirect inputs change (commit it).
-Deploy: Cloudflare Workers assets (`wrangler.jsonc`). Whether pushing to `main`
-auto-deploys or `wrangler deploy` is run manually is **unconfirmed** — check the
-Cloudflare dashboard.
+Deploy: **pushes to `main` auto-deploy** through Cloudflare Workers Builds (Git integration on the
+`jbtw-site` Worker; there is no GitHub Action). Confirmed 2026-11-30: `ae08262` was pushed at
+18:39:57Z, GitHub showed a passing "Workers Builds: jbtw-site" check, and `wrangler deployments
+list` showed a deployment at 18:40:52Z. Check with `npx wrangler deployments list` (the latest
+entry's time vs the push time) or `gh api repos/patricklongdev/jbtw-site/commits/main/check-runs`.
+Manual fallback: `npm run build && npx wrangler deploy` (`wrangler.jsonc`: `main: worker.js`,
+assets from `dist/`). Staging URL: https://jbtw-site.patrickdavidlong.workers.dev/
 
 ## URL scheme
 - `/publications/justice-behind-the-walls/` book TOC; `introduction/`, `introduction/[subsection]/`;
@@ -58,13 +62,39 @@ Cloudflare dashboard.
 - `/about/`, `/gallery/`, `/contact/`, search overlay in nav (Pagefind)
 - JBTW is Section → Chapter → Sub-section; POI is Chapter → Sub-section.
 
+## Book structure (branch `book-nav`)
+Model: Book → Sector (JBTW only, a label "Sector N" with an anchor on the contents page, no page) →
+Chapter → Sub-sections (zero or more). Front matter: JBTW Introduction (a chapter with
+sub-sections); POI Preface (a page), Acknowledgments, Introduction. Back matter: Conclusion
+(label "Conclusion" + title), subject index. Sector 6 entries are unnumbered chapters.
+- **One source of truth:** `src/lib/book-structure.mjs` (pure) builds the whole structure from
+  frontmatter. `src/lib/books.ts` feeds it from the content collection for pages, the sidebar,
+  contents pages, prev/next and subject index; `scripts/lib/redirect-maps.mjs` feeds it from the MDX
+  files for the Worker. Change structure rules there only.
+- Frontmatter has `chapter_number` (null if unnumbered) and `chapter_title` as separate fields
+  (set by the scraper's `update_subsections.py`; formatting only, typos are never fixed).
+  Rendered as a small "Chapter 3" label above an h1 title (`ChapterName.astro`, `.ch-num`).
+- **Intro merging:** a chapter's intro page (same title once normalised, the title before its
+  subtitle, a prefix/subtitle of it, or a near-identical spelling; a chapter with a single page is
+  just that page) is merged into the chapter page and is not a sub-section. 34 merges; the list is
+  printed by `buildBook(...).merged` and was reported with the branch. Old `?cid=` URLs and the old
+  sub-section URLs (`MERGED_PATHS` in `worker.js`) redirect straight to the chapter page.
+- **Chapter page** = label + h1 + intro text + "In this chapter" list. **Sub-section page** = linked
+  "Chapter 3 · Title" label above the h1. Prev/next runs chapter page → its sub-sections → next chapter.
+- **Sidebar** (`BookSidebar.astro`, all book pages except the contents page, `data-pagefind-ignore`):
+  book title, front matter, sector labels, chapters, back matter; only the current chapter is
+  expanded; `aria-current="page"`, scrolls itself to the current page, sticky on desktop; below
+  1024px it is a "Contents" drawer (Escape closes, focus is trapped while open).
+- `sync-content.mjs` strips a leading heading/ALL-CAPS/numbered line that repeats the chapter or
+  page title (including wrapped titles and headings the converter turned into ordered lists).
+
 ## Frontmatter (jbtw-scraper/output/mdx → src/content/chapters)
 `cid, title, book (justice-behind-the-walls | prisoners-of-isolation), sector,
 sector_number, chapter, chapter_number, chapter_slug, subsection_number,
 subsection_slug, subsection_title, breadcrumb (old site strings, unused), source_url,
 page_count, has_footnotes`. Special `chapter_slug`s: `introduction`, `conclusion`
 (JBTW), `preface` (POI). `type: "toc"` files (old index pages) have no book/chapter
-fields and get no route. `<title>` and `<h1>` use `subsection_title`. Footnotes are
+fields and get no route. `<title>` and `<h1>` use `subsection_title` (or `chapter_title` on chapter pages). Footnotes are
 `[^n]`; sync-content sanitises bare `<` / `{`.
 
 ## Redirect strategy (all in generated `worker.js`, real 301s)
@@ -99,7 +129,7 @@ redirects. Commit it and `worker.js` when they change.
   are rewritten to new URLs by `sync-content.mjs` using the same maps (body only;
   `source_url` frontmatter keeps the original). Unmapped ones are listed in the sync output.
 
-## Scraper pipeline notes (`../jbtw-scraper/`, not a git repo)
+## Scraper pipeline notes (`../jbtw-scraper/`, separate git repo)
 Run from `../jbtw-scraper/` with `/usr/local/bin/python3` (has lxml/bs4/markdownify; deps in its `requirements.txt`, no venv). Post-stitch order:
 `update_resource_links.py`, `update_subsections.py` (now idempotent), then the site's `npm run build`.
 - Page classification (`lib/crawler.py`): a `book.asp` page is a TOC only if it has no body text outside
@@ -138,4 +168,3 @@ Not done / needs decisions:
   They are ~2000s-era links; check for link rot before importing.
 - External case links: all 19 lexum.umontreal.ca links (SCC cases) are dead (host gone) and
   kentlaw.edu redirects to the IIT homepage; CanLII replacements are being collected.
-- Deploy mechanism unconfirmed (see Build & deploy).

@@ -1,0 +1,122 @@
+---
+import ChapterName from './ChapterName.astro';
+
+interface Props { book: any; currentUrl: string }
+const { book, currentUrl } = Astro.props;
+
+const isCurrent = (url: string) => url === currentUrl;
+// A chapter is "current" when we are on its page or on one of its sub-sections
+const chapterIsCurrent = (c: any) =>
+  c.url === currentUrl || (c.subs ?? []).some((s: any) => s.url === currentUrl) ||
+  (c.pages ?? []).some((p: any) => p.url === currentUrl);
+---
+<aside class="book-sidebar" data-pagefind-ignore>
+  <button type="button" class="book-sidebar__toggle" aria-expanded="false" aria-controls="book-sidebar-panel">
+    <span aria-hidden="true" class="book-sidebar__burger"><span></span><span></span><span></span></span>
+    Contents
+  </button>
+  <div class="book-sidebar__backdrop" hidden></div>
+  <div class="book-sidebar__panel" id="book-sidebar-panel" role="dialog" aria-label={`${book.title} contents`}>
+    <div class="book-sidebar__head">
+      <a class="book-sidebar__title" href={book.url}>{book.title}</a>
+      <button type="button" class="book-sidebar__close" aria-label="Close contents">×</button>
+    </div>
+    <nav aria-label={`${book.title} contents`}>
+      <ul class="bs-list">
+        {book.front.flatMap((c: any) => c.isPrefacePage
+          ? [
+              <li><a href={c.url} aria-current={isCurrent(c.url) ? 'page' : undefined}>{c.title}</a></li>,
+              ...c.pages.map((p: any) => (
+                <li><a href={p.url} aria-current={isCurrent(p.url) ? 'page' : undefined}>{p.title}</a></li>
+              )),
+            ]
+          : [
+              <li>
+                <a href={c.url} aria-current={isCurrent(c.url) ? 'page' : undefined}><ChapterName label={c.label} title={c.title} /></a>
+                {chapterIsCurrent(c) && c.subs.length > 0 && (
+                  <ul class="bs-subs">
+                    {c.subs.map((s: any) => (
+                      <li><a href={s.url} aria-current={isCurrent(s.url) ? 'page' : undefined}>{s.title}</a></li>
+                    ))}
+                  </ul>
+                )}
+              </li>,
+            ]
+        )}
+
+        {book.sectors.map((sector: any) => {
+          const chapters = sector.chapters.map((c: any) => (
+            <li>
+              <a href={c.url} aria-current={isCurrent(c.url) ? 'page' : undefined}><ChapterName label={c.label} title={c.title} /></a>
+              {chapterIsCurrent(c) && c.subs.length > 0 && (
+                <ul class="bs-subs">
+                  {c.subs.map((s: any) => (
+                    <li><a href={s.url} aria-current={isCurrent(s.url) ? 'page' : undefined}>{s.title}</a></li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ));
+          return sector.label
+            ? <li class="bs-sector"><span class="bs-sector__label">{sector.label}</span><ul class="bs-chapters">{chapters}</ul></li>
+            : chapters;
+        })}
+
+        {book.back.map((c: any) => (
+          <li><a href={c.url} aria-current={isCurrent(c.url) ? 'page' : undefined}><ChapterName label={c.label} title={c.title} /></a></li>
+        ))}
+        <li><a href={book.subjectIndex.url} aria-current={isCurrent(book.subjectIndex.url) ? 'page' : undefined}>{book.subjectIndex.title}</a></li>
+      </ul>
+    </nav>
+  </div>
+</aside>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.book-sidebar');
+  if (root) {
+    const toggle = root.querySelector<HTMLButtonElement>('.book-sidebar__toggle')!;
+    const panel = root.querySelector<HTMLElement>('.book-sidebar__panel')!;
+    const backdrop = root.querySelector<HTMLElement>('.book-sidebar__backdrop')!;
+    const closeBtn = root.querySelector<HTMLButtonElement>('.book-sidebar__close')!;
+    const wide = window.matchMedia('(min-width: 1024px)');
+
+    // Keep the current page visible inside the sidebar's own scroll area
+    // (scrolls the panel only, never the page).
+    function revealCurrent() {
+      const cur = panel.querySelector<HTMLElement>('[aria-current="page"]');
+      const scroller = wide.matches ? panel : panel;
+      if (!cur) return;
+      const top = cur.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
+      scroller.scrollTop = Math.max(0, top - scroller.clientHeight / 2 + cur.clientHeight / 2);
+    }
+    revealCurrent();
+
+    function setOpen(open: boolean, returnFocus = true) {
+      root!.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      backdrop.hidden = !open;
+      document.body.classList.toggle('book-drawer-open', open);
+      if (open) {
+        revealCurrent();
+        (panel.querySelector<HTMLElement>('[aria-current="page"]') ?? panel.querySelector<HTMLElement>('a'))?.focus({ preventScroll: true });
+      } else if (returnFocus) {
+        toggle.focus();
+      }
+    }
+    toggle.addEventListener('click', () => setOpen(!root.classList.contains('is-open')));
+    closeBtn.addEventListener('click', () => setOpen(false));
+    backdrop.addEventListener('click', () => setOpen(false));
+    document.addEventListener('keydown', (e) => {
+      if (!root.classList.contains('is-open')) return;
+      if (e.key === 'Escape') { e.preventDefault(); setOpen(false); return; }
+      if (e.key === 'Tab') {            // keep focus inside the open drawer
+        const f = [...panel.querySelectorAll<HTMLElement>('a[href], button')].filter(el => el.offsetParent !== null);
+        if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+    wide.addEventListener('change', () => { if (wide.matches) setOpen(false, false); revealCurrent(); });
+  }
+</script>

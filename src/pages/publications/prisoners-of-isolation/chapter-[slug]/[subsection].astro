@@ -1,57 +1,21 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import ChapterLayout from '../../../../layouts/ChapterLayout.astro';
+import { getBook, neighbours } from '../../../../lib/books';
 
 export async function getStaticPaths() {
-  const allChapters = await getCollection('chapters');
-
-  type Entry = typeof allChapters[number];
-
-  function sortKey(c: Entry): [number, number] {
-    const chapOrder = c.data.chapter_slug === 'preface' ? 0 : (Number(c.data.chapter_number) || 0);
-    return [chapOrder, c.data.subsection_number ?? 0];
-  }
-
-  function navLink(c: Entry) {
-    const label = c.data.subsection_title ?? c.data.title;
-    const slug = c.data.chapter_slug;
-    const href = slug === 'preface'
-      ? `/publications/prisoners-of-isolation/preface/${c.data.subsection_slug}/`
-      : `/publications/prisoners-of-isolation/chapter-${slug}/${c.data.subsection_slug}/`;
-    return { title: label, href };
-  }
-
-  // Full book-wide sequence (preface → chapters 1-7)
-  const poiAll = allChapters
-    .filter(c => c.data.book === 'prisoners-of-isolation' && c.data.subsection_slug != null)
-    .sort((a, b) => {
-      const [ca, ua] = sortKey(a);
-      const [cb, ub] = sortKey(b);
-      return ca !== cb ? ca - cb : ua - ub;
-    });
-
-  return poiAll
-    .filter(c => c.data.chapter_slug !== 'preface' && c.data.chapter_slug != null)
-    .map(c => {
-      const i = poiAll.indexOf(c);
-      return {
-        params: {
-          slug:       c.data.chapter_slug!,
-          subsection: c.data.subsection_slug!,
-        },
-        props: {
-          chapter: c,
-          prev: i > 0 ? navLink(poiAll[i - 1]) : null,
-          next: i < poiAll.length - 1 ? navLink(poiAll[i + 1]) : null,
-        },
-      };
-    });
+  const { book } = await getBook('prisoners-of-isolation');
+  return book.chapters.filter((c: any) => c.kind === 'chapter').flatMap((c: any) => c.subs.map((sub: any) => ({
+    params: { slug: c.slug, subsection: sub.slug }, props: { chapterUrl: c.url, cid: sub.cid },
+  })));
 }
-
-const { chapter, prev, next } = Astro.props;
-const { Content } = await render(chapter);
+const { chapterUrl, cid } = Astro.props;
+const { book, byCid } = await getBook('prisoners-of-isolation');
+const chapter = book.chapters.find((c: any) => c.url === chapterUrl);
+const sub = chapter.subs.find((s: any) => s.cid === cid);
+const { Content } = await render(byCid.get(cid));
+const { prev, next } = neighbours(book, sub.url);
 ---
-
-<ChapterLayout frontmatter={chapter.data} prev={prev} next={next}>
+<ChapterLayout book={book} chapter={chapter} kind="sub" sub={sub} prev={prev} next={next}>
   <Content />
 </ChapterLayout>

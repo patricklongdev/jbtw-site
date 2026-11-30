@@ -1,60 +1,20 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import ChapterLayout from '../../../../layouts/ChapterLayout.astro';
+import { getBook, neighbours } from '../../../../lib/books';
 
 export async function getStaticPaths() {
-  const allChapters = await getCollection('chapters');
-
-  type Entry = typeof allChapters[number];
-
-  function sortKey(c: Entry): [number, number, number] {
-    const slug = c.data.chapter_slug;
-    const sectorOrder = slug === 'introduction' ? 0 : slug === 'conclusion' ? 999 : (c.data.sector_number ?? 500);
-    return [sectorOrder, Number(c.data.chapter_number) || 0, c.data.subsection_number ?? 0];
-  }
-
-  function navLink(c: Entry) {
-    const label = c.data.subsection_title ?? c.data.title;
-    const slug = c.data.chapter_slug;
-    let href: string;
-    if (slug === 'introduction') {
-      href = `/publications/justice-behind-the-walls/introduction/${c.data.subsection_slug}/`;
-    } else if (slug === 'conclusion') {
-      href = '/publications/justice-behind-the-walls/conclusion/';
-    } else {
-      href = `/publications/justice-behind-the-walls/sector-${c.data.sector_number}/chapter-${slug}/${c.data.subsection_slug}/`;
-    }
-    return { title: label, href };
-  }
-
-  // Full book-wide sequence (introduction → sectors 1-6 → conclusion)
-  const jbtwAll = allChapters
-    .filter(c => c.data.book === 'justice-behind-the-walls' && c.data.subsection_slug != null)
-    .sort((a, b) => {
-      const [sa, ca, ua] = sortKey(a);
-      const [sb, cb, ub] = sortKey(b);
-      return sa !== sb ? sa - sb : ca !== cb ? ca - cb : ua - ub;
-    });
-
-  return jbtwAll
-    .filter(c => c.data.chapter_slug === 'introduction')
-    .map(c => {
-      const i = jbtwAll.indexOf(c);
-      return {
-        params: { subsection: c.data.subsection_slug! },
-        props: {
-          chapter: c,
-          prev: i > 0 ? navLink(jbtwAll[i - 1]) : null,
-          next: i < jbtwAll.length - 1 ? navLink(jbtwAll[i + 1]) : null,
-        },
-      };
-    });
+  const { book } = await getBook('justice-behind-the-walls');
+  const chapter = book.chapters.find((c: any) => c.slug === 'introduction');
+  return chapter.subs.map((s: any) => ({ params: { subsection: s.slug }, props: { cid: s.cid } }));
 }
-
-const { chapter, prev, next } = Astro.props;
-const { Content } = await render(chapter);
+const { cid } = Astro.props;
+const { book, byCid } = await getBook('justice-behind-the-walls');
+const chapter = book.chapters.find((c: any) => c.slug === 'introduction');
+const sub = chapter.subs.find((s: any) => s.cid === cid);
+const { Content } = await render(byCid.get(cid));
+const { prev, next } = neighbours(book, sub.url);
 ---
-
-<ChapterLayout frontmatter={chapter.data} prev={prev} next={next}>
+<ChapterLayout book={book} chapter={chapter} kind="sub" sub={sub} prev={prev} next={next}>
   <Content />
 </ChapterLayout>

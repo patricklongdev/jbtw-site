@@ -135,7 +135,8 @@ body {
 }
 
 /* ── Page layout ────────────────────────────────────────────────────── */
-body > main {
+body > main,
+.book-content > main {
   max-width: 72ch;
   margin: 0 auto;
   padding-left: 1.5rem;
@@ -145,7 +146,8 @@ body > main {
 }
 
 /* ChapterLayout header (search + breadcrumb) */
-body > header {
+body > header,
+.book-content > header {
   max-width: 72ch;
   margin: 0 auto;
   padding-left: 1.5rem;
@@ -699,3 +701,111 @@ body:has(.home-intro) > main { padding-top: 2rem; }
   border-color: #1a4a7a;
   color: #fff;
 }
+
+
+/* ── Book pages: left sidebar + content ─────────────────────────────── */
+/* The content column keeps its existing width (72ch); the sidebar sits to its left. */
+.book-layout {
+  display: grid;
+  grid-template-columns: 17rem minmax(0, 72ch);
+  column-gap: 1.5rem;
+  justify-content: center;
+  padding: 0 1rem;
+}
+.book-content > main,
+.book-content > header { margin-left: 0; margin-right: 0; }
+.book-content > header { padding-left: 1.5rem; padding-right: 1.5rem; }
+
+.book-sidebar { padding-top: 2.5rem; font-family: system-ui, sans-serif; font-size: 0.833rem; line-height: 1.4; }
+.book-sidebar__panel {
+  position: sticky;
+  top: 1rem;
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 0.5rem;
+}
+.book-sidebar__toggle, .book-sidebar__close, .book-sidebar__backdrop { display: none; }
+.book-sidebar__head {
+  position: sticky; top: 0; z-index: 1; background: #fafaf8;
+  display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; padding: 0 0 0.6rem; margin-bottom: 0.25rem;
+  border-bottom: 1px solid #e3e6ea;
+}
+.book-sidebar__title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.05rem; font-weight: 700; line-height: 1.25; text-decoration: none;
+}
+.bs-list, .bs-list ul { list-style: none; padding: 0; margin: 0; }
+.bs-list > li, .bs-chapters > li { margin: 0; }
+.bs-list a { display: block; padding: 0.2rem 0.4rem 0.2rem 0.5rem; border-left: 3px solid transparent; text-decoration: none; }
+.bs-list a:hover { background: #eef2f7; }
+.bs-list a[aria-current="page"] { border-left-color: #1a4a7a; background: #e8eef6; font-weight: 700; color: #0d2d4f; }
+.bs-sector { margin-top: 0.9rem; }
+.bs-sector__label { display: block; padding: 0.15rem 0.5rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #555; }
+.bs-subs { margin: 0.1rem 0 0.4rem 1.1rem !important; border-left: 1px solid #d6dde7; }
+.bs-subs a { padding-left: 0.6rem; font-size: 0.8rem; color: #2c5d8f; }
+.bs-list > li:last-child { margin-top: 0.9rem; }
+
+/* one link colour in the sidebar and contents lists (no visited purple) */
+.book-sidebar a, .book-sidebar a:visited,
+.toc a, .toc a:visited, .toc-subs a, .toc-subs a:visited,
+.in-chapter a, .in-chapter a:visited { color: #1a4a7a; }
+.book-sidebar a:hover, .toc a:hover, .toc-subs a:hover, .in-chapter a:hover { color: #0d2d4f; }
+
+/* "Chapter 3" label + title, the same everywhere */
+.ch-num {
+  font-family: system-ui, sans-serif;
+  font-size: 0.78em; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
+  color: #666; margin-right: 0.25rem; white-space: nowrap;
+}
+.bs-list a[aria-current="page"] .ch-num { color: #345; }
+.chapter-label {
+  font-family: system-ui, sans-serif;
+  font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  color: #666; margin-bottom: 0.15rem;
+}
+.chapter-label--link a, .chapter-label--link a:visited { color: #1a4a7a; text-decoration: none; }
+.chapter-label--link a:hover { text-decoration: underline; }
+.chapter-label + h1, .chapter-label--link + h1 { margin-top: 0; }
+
+/* Contents pages: unnumbered lists (titles carry their own numbers) */
+.toc, .toc-subs { list-style: none; padding: 0; }
+.toc > li { margin: 0 0 0.6rem; font-weight: 600; }
+.toc > li > a { font-weight: 600; text-decoration: none; }
+.toc > li > a:hover { text-decoration: underline; }
+.toc-subs { margin: 0.25rem 0 0.5rem 1.25rem; font-size: 0.89rem; font-weight: 400; }
+.toc-subs > li { margin: 0 0 0.15rem; }
+.toc-subs a { font-weight: 400; color: #1a4a7a; }
+.toc--front, .toc--back { margin: 1.5rem 0; }
+.toc-sector { margin-top: 2rem; }
+.toc-sector h2 { margin-top: 0; scroll-margin-top: 1rem; }
+.in-chapter { margin-top: 2.5rem; }
+.in-chapter h2 { margin-top: 0; }
+.toc-subs--page { margin-left: 0; font-size: 1rem; }
+
+/* Below 1024px: sidebar becomes a "Contents" drawer */
+@media (max-width: 1023px) {
+  .book-layout { display: block; padding: 0; }
+  .book-sidebar { padding: 0.75rem 1.5rem 0; font-size: 0.9rem; }
+  .book-sidebar__toggle {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font: inherit; font-weight: 600; color: #1a4a7a;
+    background: #fff; border: 1px solid #c9d3df; border-radius: 4px; padding: 0.45rem 0.8rem; cursor: pointer;
+  }
+  .book-sidebar__burger { display: inline-flex; flex-direction: column; gap: 3px; }
+  .book-sidebar__burger span { display: block; width: 16px; height: 2px; background: currentColor; }
+  .book-sidebar__panel {
+    position: fixed; z-index: 1100; top: 0; bottom: 0; left: 0;
+    width: min(22rem, 88vw); max-height: none; padding: 0 1rem 2rem;
+    background: #fafaf8; box-shadow: 4px 0 24px rgba(0,0,0,0.2);
+    transform: translateX(-102%); visibility: hidden;
+    transition: transform 0.2s ease, visibility 0s linear 0.2s;
+  }
+  .book-sidebar__head { padding-top: 1rem; }
+  .book-sidebar.is-open .book-sidebar__panel { transform: none; visibility: visible; transition: transform 0.2s ease; }
+  .book-sidebar__backdrop { display: block; position: fixed; z-index: 1050; inset: 0; background: rgba(26,26,26,0.45); }
+  .book-sidebar__close { display: block; background: none; border: 0; font-size: 1.6rem; line-height: 1; color: #333; cursor: pointer; padding: 0 0.25rem; }
+  body.book-drawer-open { overflow: hidden; }
+  .book-content > main, .book-content > header { max-width: 72ch; margin-left: auto; margin-right: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .book-sidebar__panel { transition: none !important; } }

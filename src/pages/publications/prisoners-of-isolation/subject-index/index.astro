@@ -1,39 +1,15 @@
 ---
-import { getCollection } from 'astro:content';
+import { getBook } from '../../../../lib/books';
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import BookTabs from '../../../../components/BookTabs.astro';
 import indexDataRaw from '../../../../data/index-poi.json';
 
 const indexData = indexDataRaw as { term: string; refs: { href: string }[] }[];
 
-const allChapters = await getCollection('chapters');
-const poiChapters = allChapters.filter(c => c.data.book === 'prisoners-of-isolation');
-
-// Count subsections per chapter
-const chapterSubcounts = new Map<string, number>();
-for (const c of poiChapters) {
-  if (!c.data.chapter_slug || !c.data.subsection_slug) continue;
-  chapterSubcounts.set(c.data.chapter_slug, (chapterSubcounts.get(c.data.chapter_slug) ?? 0) + 1);
-}
-
-function buildUrl(c: typeof poiChapters[number]): string {
-  const base = '/publications/prisoners-of-isolation';
-  const { chapter_slug: cs, subsection_slug: ss } = c.data;
-  if (cs === 'preface') return `${base}/preface/${ss}/`;
-  const isSingle = (chapterSubcounts.get(cs!) ?? 1) === 1;
-  if (isSingle) return `${base}/chapter-${cs}/`;
-  return `${base}/chapter-${cs}/${ss}/`;
-}
-
-// CID → {url, title}
+const { book } = await getBook('prisoners-of-isolation');
+// cid → link target, from the same structure as the sidebar and contents pages
 const cidMap = new Map<string, { url: string; title: string }>();
-for (const c of poiChapters) {
-  if (!c.data.cid) continue;
-  cidMap.set(String(c.data.cid), {
-    url: buildUrl(c),
-    title: c.data.subsection_title || c.data.title || '',
-  });
-}
+for (const [cid, info] of book.infoByCid) cidMap.set(String(cid), info as { url: string; title: string });
 
 function extractCid(href: string): string | null {
   return href.match(/[?&]cid=(\d+)/)?.[1] ?? null;
@@ -69,7 +45,7 @@ for (const e of processedTerms) {
 const letters = [...grouped.keys()].sort();
 ---
 
-<BaseLayout title="Subject Index — Prisoners of Isolation">
+<BaseLayout title="Subject Index — Prisoners of Isolation" book={book} currentUrl={book.subjectIndex.url}>
   <div class="index-page">
     <h1>Prisoners of Isolation</h1>
     <BookTabs base="/publications/prisoners-of-isolation" />

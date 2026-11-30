@@ -1,21 +1,12 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import ChapterLayout from '../../../../layouts/ChapterLayout.astro';
-
-const all = await getCollection('chapters');
-const subsections = all
-  .filter(c =>
-    c.data.book === 'justice-behind-the-walls' &&
-    c.data.chapter_slug === 'conclusion' &&
-    c.data.subsection_slug != null
-  )
-  .sort((a, b) => (a.data.subsection_number ?? 0) - (b.data.subsection_number ?? 0));
-
-// There is only one Conclusion sub-section — render it directly
-const chapter = subsections[0];
-const { Content } = await render(chapter);
+import { getBook, neighbours } from '../../../../lib/books';
+const { book, byCid } = await getBook('justice-behind-the-walls');
+const chapter = book.chapters.find((c: any) => c.slug === 'conclusion');
+const { Content } = await render(byCid.get(chapter.bodyCid));
+const { prev, next } = neighbours(book, chapter.url);
 ---
-
-<ChapterLayout frontmatter={chapter.data}>
+<ChapterLayout book={book} chapter={chapter} kind="chapter" prev={prev} next={next}>
   <Content />
 </ChapterLayout>

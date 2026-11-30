@@ -1,101 +1,21 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import ChapterLayout from '../../../../layouts/ChapterLayout.astro';
-import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import { getBook, neighbours } from '../../../../lib/books';
 
 export async function getStaticPaths() {
-  const allChapters = await getCollection('chapters');
-
-  type Entry = typeof allChapters[number];
-
-  function sortKey(c: Entry): [number, number, number] {
-    const slug = c.data.chapter_slug;
-    const sectorOrder = slug === 'introduction' ? 0 : slug === 'conclusion' ? 999 : (c.data.sector_number ?? 500);
-    return [sectorOrder, Number(c.data.chapter_number) || 0, c.data.subsection_number ?? 0];
-  }
-
-  function navLink(c: Entry) {
-    const label = c.data.subsection_title ?? c.data.title;
-    const slug = c.data.chapter_slug;
-    let href: string;
-    if (slug === 'introduction') {
-      href = `/publications/justice-behind-the-walls/introduction/${c.data.subsection_slug}/`;
-    } else if (slug === 'conclusion') {
-      href = '/publications/justice-behind-the-walls/conclusion/';
-    } else {
-      href = `/publications/justice-behind-the-walls/sector-${c.data.sector_number}/chapter-${slug}/${c.data.subsection_slug}/`;
-    }
-    return { title: label, href };
-  }
-
-  // Full book-wide sequence (introduction → sectors 1-6 → conclusion)
-  const jbtwAll = allChapters
-    .filter(c => c.data.book === 'justice-behind-the-walls' && c.data.subsection_slug != null)
-    .sort((a, b) => {
-      const [sa, ca, ua] = sortKey(a);
-      const [sb, cb, ub] = sortKey(b);
-      return sa !== sb ? sa - sb : ca !== cb ? ca - cb : ua - ub;
-    });
-
-  const byChapter = new Map<string, { sector: string; slug: string; subsections: typeof allChapters }>();
-  for (const c of allChapters) {
-    if (
-      c.data.book !== 'justice-behind-the-walls' ||
-      c.data.sector_number == null ||
-      !c.data.chapter_slug ||
-      !c.data.subsection_slug
-    ) continue;
-    const key = `${c.data.sector_number}-${c.data.chapter_slug}`;
-    if (!byChapter.has(key)) {
-      byChapter.set(key, { sector: String(c.data.sector_number), slug: c.data.chapter_slug, subsections: [] });
-    }
-    byChapter.get(key)!.subsections.push(c);
-  }
-
-  return [...byChapter.values()].map(({ sector, slug, subsections }) => {
-    subsections.sort((a, b) => (a.data.subsection_number ?? 0) - (b.data.subsection_number ?? 0));
-    const first = subsections[0];
-
-    // For single-sub-section chapters, compute prev/next from the global sequence
-    let prev = null, next = null;
-    if (subsections.length === 1) {
-      const i = jbtwAll.indexOf(first);
-      prev = i > 0 ? navLink(jbtwAll[i - 1]) : null;
-      next = i < jbtwAll.length - 1 ? navLink(jbtwAll[i + 1]) : null;
-    }
-
-    return {
-      params: { sector, slug },
-      props: { subsections, prev, next },
-    };
-  });
+  const { book } = await getBook('justice-behind-the-walls');
+  return book.sectors.flatMap((s: any) => s.chapters.map((c: any) => ({
+    params: { sector: String(s.number), slug: c.slug },
+    props: { chapterUrl: c.url },
+  })));
 }
-
-const { subsections, prev, next } = Astro.props;
-const first = subsections[0];
-const chapterTitle = first.data.chapter ?? first.data.title;
-
-let singleContent: Awaited<ReturnType<typeof render>> | null = null;
-if (subsections.length === 1) {
-  singleContent = await render(first);
-}
+const { chapterUrl } = Astro.props;
+const { book, byCid } = await getBook('justice-behind-the-walls');
+const chapter = book.chapters.find((c: any) => c.url === chapterUrl);
+const body = chapter.bodyCid != null ? await render(byCid.get(chapter.bodyCid)) : null;
+const { prev, next } = neighbours(book, chapter.url);
 ---
-
-{singleContent ? (
-  <ChapterLayout frontmatter={first.data} prev={prev} next={next}>
-    <singleContent.Content />
-  </ChapterLayout>
-) : (
-  <BaseLayout title={chapterTitle}>
-    <h1>{chapterTitle}</h1>
-    <ol>
-      {subsections.map(s => (
-        <li>
-          <a href={`/publications/justice-behind-the-walls/sector-${first.data.sector_number}/chapter-${first.data.chapter_slug}/${s.data.subsection_slug}/`}>
-            {s.data.subsection_title}
-          </a>
-        </li>
-      ))}
-    </ol>
-  </BaseLayout>
-)}
+<ChapterLayout book={book} chapter={chapter} kind="chapter" prev={prev} next={next}>
+  {body && <body.Content />}
+</ChapterLayout>

@@ -1,11 +1,17 @@
 ---
 import SiteNav from '../components/SiteNav.astro';
 import Favicons from '../components/Favicons.astro';
+import BookSidebar from '../components/BookSidebar.astro';
 
 interface Props {
   title: string;
+  /** Book structure (see lib/books.ts); when given the left sidebar is shown. */
+  book?: any;
+  currentUrl?: string;
+  /** Index this page's <main> in Pagefind, with this publication filter. */
+  pagefindFilter?: string;
 }
-const { title } = Astro.props;
+const { title, book, currentUrl, pagefindFilter } = Astro.props;
 ---
 
 <!doctype html>
@@ -26,10 +32,24 @@ const { title } = Astro.props;
       </div>
     </div>
 
-    <slot name="before-main" />
-    <main>
-      <slot />
-    </main>
+    {book ? (
+      <div class="book-layout">
+        <BookSidebar book={book} currentUrl={currentUrl ?? Astro.url.pathname} />
+        <div class="book-content">
+          <slot name="before-main" />
+          <main data-pagefind-body={pagefindFilter ? '' : undefined} data-pagefind-filter={pagefindFilter ? `publication:${pagefindFilter}` : undefined}>
+            <slot />
+          </main>
+        </div>
+      </div>
+    ) : (
+      <>
+        <slot name="before-main" />
+        <main>
+          <slot />
+        </main>
+      </>
+    )}
     <script>
       const searchOverlay = document.getElementById('search-overlay');
       const searchToggle  = document.getElementById('search-toggle');

@@ -1,26 +1,8 @@
 ---
-import { getCollection } from 'astro:content';
-import BaseLayout from '../../../../layouts/BaseLayout.astro';
-
-const all = await getCollection('chapters');
-const subsections = all
-  .filter(c =>
-    c.data.book === 'prisoners-of-isolation' &&
-    c.data.chapter_slug === 'preface' &&
-    c.data.subsection_slug != null
-  )
-  .sort((a, b) => (a.data.subsection_number ?? 0) - (b.data.subsection_number ?? 0));
+import ChapterLayout from '../../../../layouts/ChapterLayout.astro';
+import { getBook, neighbours } from '../../../../lib/books';
+const { book } = await getBook('prisoners-of-isolation');
+const chapter = book.chapters.find((c: any) => c.isPrefacePage);
+const { prev, next } = neighbours(book, chapter.url);
 ---
-
-<BaseLayout title="Preface — Prisoners of Isolation">
-  <h1>Preface</h1>
-  <ol>
-    {subsections.map(s => (
-      <li>
-        <a href={`/publications/prisoners-of-isolation/preface/${s.data.subsection_slug}/`}>
-          {s.data.subsection_title}
-        </a>
-      </li>
-    ))}
-  </ol>
-</BaseLayout>
+<ChapterLayout book={book} chapter={chapter} kind="chapter" prev={prev} next={next} />

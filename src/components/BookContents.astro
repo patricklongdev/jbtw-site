@@ -1,0 +1,44 @@
+---
+import ChapterName from './ChapterName.astro';
+// Contents page body for either book, driven by the same structure as the sidebar.
+const { book } = Astro.props as { book: any };
+
+function item(c: any) { return c; }
+---
+<div class="book-contents">
+  <ul class="toc toc--front">
+    {book.front.flatMap((c: any) => c.isPrefacePage
+      ? [<li><a href={c.url}>{c.title}</a></li>, ...c.pages.map((p: any) => <li><a href={p.url}>{p.title}</a></li>)]
+      : [
+          <li>
+            <a href={c.url}><ChapterName label={c.label} title={c.title} /></a>
+            {c.subs.length > 0 && (
+              <ul class="toc-subs">{c.subs.map((s: any) => <li><a href={s.url}>{s.title}</a></li>)}</ul>
+            )}
+          </li>,
+        ]
+    )}
+  </ul>
+
+  {book.sectors.map((sector: any) => (
+    <section id={sector.anchor ?? undefined} class="toc-sector">
+      {sector.label && <h2>{sector.label}</h2>}
+      <ul class="toc">
+        {sector.chapters.map((c: any) => (
+          <li>
+            <a href={c.url}><ChapterName label={c.label} title={c.title} /></a>
+            {c.subs.length > 0 && (
+              <ul class="toc-subs">{c.subs.map((s: any) => <li><a href={s.url}>{s.title}</a></li>)}</ul>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <ul class="toc toc--back">
+    {book.back.map((c: any) => (
+      <li><a href={c.url}><ChapterName label={c.label} title={c.title} /></a></li>
+    ))}
+  </ul>
+</div>
