@@ -74,7 +74,7 @@ Canonical production host is **https://www.justicebehindthewalls.net** (matches 
       retire the old host. Then verify: no `X-Robots-Tag` on www, `noindex, nofollow` on workers.dev and previews;
       spot-check old URLs (`/book.asp?cid=25`, `/01_about_00.html`, `/05_resources_pop.asp?...`) end on 200 in one hop.
 - [ ] After launch: add a sitemap / robots.txt (none yet), confirm search indexing of www, watch for 404s.
-- [ ] Merge `book-nav` in both repos before launch (see `../CLAUDE.md`).
+- [x] `book-nav` merged to `main` in both repos (2026-12-01).
 
 ## URL scheme
 - `/publications/justice-behind-the-walls/` contents (sector anchors `#sector-2`); `introduction/`,
@@ -96,7 +96,7 @@ Canonical production host is **https://www.justicebehindthewalls.net** (matches 
   prefix; the Worker 301s old chapter and sub-section URLs in one hop). `scripts/data/legacy-urls.json` records every chapter/sub-section URL from before the slug change
   (one-shot `scripts/gen-legacy-urls.mjs`); the Worker 301s each to its current URL.
 
-## Book structure (branch `book-nav`)
+## Book structure
 Model: Book → Sector (JBTW only, a label "Sector N" with an anchor on the contents page, no page) →
 Chapter → Sub-sections (zero or more). Front matter: JBTW Introduction (a chapter with
 sub-sections); POI Acknowledgments and Introduction (pages; no Preface page). Back matter: Conclusion
@@ -189,13 +189,25 @@ Run from `../jbtw-scraper/` with `/usr/local/bin/python3` (has lxml/bs4/markdown
 - External links use `rel="external"`. Logo: `public/jbtw-logo.svg` (navy bar,
   JUSTICE #1E3A5F, BEHIND THE WALLS #4A6FA5). Git committer: Patrick Long.
 
-## Status (as of 2026-11-30)
-Done: both books, subject indexes, 45 case law pages, appendices A–C, Arbour Report,
-gallery photos (BC Pen, Kent, Matsqui, People, Red Road), hosted PDFs + newsletter list,
-Pagefind search, breadcrumbs / prev-next / titles, redirects for every old CID and the
-legacy static + gallery photo pages, old-domain links in content rewritten (412), favicon set
-(`favicon.svg` J-only, `favicon.ico`, `apple-touch-icon.png`; `jbtw-avatar.svg` for og:image
-later). News section dropped. CID 77 "content loss" was a false alarm (duplicate raw page).
+## Status (as of 2026-12-01)
+Production (workers.dev staging) is on `main` with the new book structure and navigation (merged from
+`book-nav` 2026-12-01; branch deleted).
+
+Done:
+- Both books with subject indexes, 45 case law pages, appendices A–C, Arbour Report, gallery photos, hosted
+  PDFs + newsletter list, Pagefind search, favicon set, redirects for every old URL (903+ URLs, one hop each),
+  old-domain links in content rewritten, News dropped.
+- **Book structure:** Book → Sector (JBTW labels only) → Chapter → Sub-sections, driven by one module
+  (`src/lib/book-structure.mjs`). 34 intro/single pages merged into chapter pages; chapter pages show
+  label + title + intro text + "In this chapter"; sub-section pages link back to their chapter. Prev/next follows
+  reading order. Chapter number and title are separate fields; stored URL slugs (`slugs.json`), no `chapter-`
+  prefix; POI has no Preface page (Acknowledgments and Introduction are front-matter pages).
+- **Navigation:** quiet left sidebar anchored to the viewport edge at ≥1024px (current chapter expanded,
+  short titles, number column, `aria-current`, sticky, Pagefind-ignored); "<Book> · Contents" drawer below
+  1024px; no visible breadcrumbs on book pages (JSON-LD kept); em-based ~72-character text measure; display
+  dashes (— / –); one link colour in lists.
+- **Indexing:** `X-Robots-Tag: noindex, nofollow` on every host except `www.justicebehindthewalls.net`
+  (confirmed on workers.dev); `site` = the www host. See the launch checklist above.
 
 Not done / needs decisions:
 - Contact form: posts to `/contact/success/`, which doesn't exist; no backend chosen.
@@ -206,5 +218,9 @@ Not done / needs decisions:
   International (4), Human Rights (9), Media (8) and Commercial (2) are "coming soon" or absent;
   the raw old pages are in `../jbtw-scraper/output/raw_html/05_resources_01_0N.html.html` (N=1..8 in that order).
   They are ~2000s-era links; check for link rot before importing.
-- External case links: all 19 lexum.umontreal.ca links (SCC cases) are dead (host gone) and
-  kentlaw.edu redirects to the IIT homepage; CanLII replacements are being collected.
+- External case links: all 19 lexum.umontreal.ca links (SCC cases) are dead (host gone) and kentlaw.edu
+  redirects to the IIT homepage; CanLII replacements partly identified (not applied).
+- Known remaining content losses (report only): grey sidebar boxes/photo captions (~550 words of editorial
+  notes) and ~27 footnote paragraphs; see `../jbtw-scraper/coverage-report.md`.
+- Launch: domain move, apex→www redirect, DNS control (checklist above); Workers free-plan request limit with
+  `run_worker_first`.
