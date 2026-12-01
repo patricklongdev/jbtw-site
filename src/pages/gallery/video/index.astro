@@ -3,10 +3,10 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 
 // Durations of the web MP4s (seconds), from ffprobe.
 const clips = [
-  { n: 1, file: 'hansen_interview_01', secs: 390 },
-  { n: 2, file: 'hansen_interview_02', secs: 310 },
-  { n: 3, file: 'hansen_interview_03', secs: 441 },
-  { n: 4, file: 'hansen_interview_04', secs: 295 },
+  { n: 1, file: 'hanson_interview_01', secs: 390 },
+  { n: 2, file: 'hanson_interview_02', secs: 310 },
+  { n: 3, file: 'hanson_interview_03', secs: 441 },
+  { n: 4, file: 'hanson_interview_04', secs: 295 },
 ];
 const mmss = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 ---
