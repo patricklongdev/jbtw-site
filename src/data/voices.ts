@@ -15,8 +15,8 @@ export const voices: VoicePage[] = [
     caption: 'Speech by Winston Churchill, 1910',
     images: [
       { src: '/voices/words/win1.jpg', alt: 'Title page of The Parliamentary Debates (Official Report), House of Commons, sixth volume of session 1910' },
-      { src: '/voices/words/win2.jpg', alt: 'Page of Hansard, House of Commons, 20 July 1910: Supply (Report), Home Office — Churchill’s speech on prison reform' },
-      { src: '/voices/words/win3.jpg', alt: 'Page of Hansard, House of Commons, 20 July 1910: Churchill’s speech on the treatment of crime and criminals, with the division list' },
+      { src: '/voices/words/win2.jpg', alt: 'Page from the same volume: “His Majesty’s Government — Principal Officers of State”, Right Hon. H. H. Asquith’s administration, listing the Cabinet (Home Department: Rt. Hon. Winston S. Churchill)' },
+      { src: '/voices/words/win3.jpg', alt: 'Hansard, House of Commons, 20 July 1910, Supply (Report), Home Office, pages 1353–1354: the end of Churchill’s speech on the treatment of crime and criminals, followed by the division list' },
     ],
   },
   {
