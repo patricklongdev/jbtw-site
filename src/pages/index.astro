@@ -5,6 +5,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 const books = [
   {
     year: '2002',
+    publisher: 'Douglas & McIntyre',
     title: 'Justice behind the Walls',
     url: '/publications/justice-behind-the-walls/',
     start: '/publications/justice-behind-the-walls/introduction/',
@@ -12,9 +13,10 @@ const books = [
   },
   {
     year: '1983',
+    publisher: 'University of Toronto Press',
     title: 'Prisoners of Isolation: Solitary Confinement in Canada',
     url: '/publications/prisoners-of-isolation/',
-    start: '/publications/prisoners-of-isolation/acknowledgments/',
+    start: '/publications/prisoners-of-isolation/introduction/',
     text: 'First published in 1983, Prisoners of Isolation charts the history of the Penitentiary as an institution of punishment, the role of solitary confinement as the centre-piece of penitentiary discipline, first in Europe, then in America, and the influence of this history on the Canadian penitentiary.',
   },
 ];
@@ -35,14 +37,14 @@ const books = [
 
   <section class="home-intro">
     <p class="chapter-label">About this site</p>
-    <p>This site is dedicated to the protection and advancement of human rights in Canadian prisons and to promote a culture of respect for the Rule of Law behind prison walls. The prison, seen as the most powerful weapon in our armory against those who would hurt us, is the part of the criminal justice system that is the least accessible to our gaze and the least amenable to public accountability. Justice behind the Walls seeks to open up an electronic window on the prison world, to provide both those involved in the criminal justice system and those in whose name it is invoked, with a greater understanding of the realities of the contemporary prison.</p>
+    <p>The prison, seen as the most powerful weapon in our armory against those who would hurt us, is the part of the criminal justice system that is the least accessible to our gaze and the least amenable to public accountability. Justice behind the Walls seeks to open up an electronic window on the prison world, to provide both those involved in the criminal justice system and those in whose name it is invoked, with a greater understanding of the realities of the contemporary prison.</p>
     <p class="home-more"><a href="/about/">More about the project →</a></p>
   </section>
 
   <section class="home-teasers" aria-label="The books" data-pagefind-ignore>
     {books.map(b => (
       <article class="home-teaser">
-        <p class="chapter-label">Book · {b.year}</p>
+        <p class="chapter-label">Book · {b.year}<span class="home-teaser__pub"> · {b.publisher}</span></p>
         <h2 class="home-teaser__title"><a href={b.url}>{b.title}</a></h2>
         <p class="home-teaser__text">{b.text}</p>
         <p class="home-teaser__links"><a href={b.url}>Contents</a> <span aria-hidden="true">·</span> <a href={b.start}>Start reading</a></p>
