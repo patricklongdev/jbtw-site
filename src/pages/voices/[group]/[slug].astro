@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { voices } from '../../../data/voices';
+
+export function getStaticPaths() {
+  return voices.map(v => ({ params: { group: v.group, slug: v.slug }, props: { v } }));
+}
+const { v } = Astro.props;
+const groupLabel = v.group === 'words' ? 'Words' : 'Art';
+---
+
+<BaseLayout title={`${v.heading} — Justice Behind the Walls`} search={{ source: 'Site pages', context: `Voices · ${groupLabel}` }}>
+  <nav aria-label="Breadcrumb" data-pagefind-ignore>
+    <ol>
+      <li><a href="/">Home</a> <span aria-hidden="true"> › </span></li>
+      <li><a href="/voices/">Voices</a> <span aria-hidden="true"> › </span></li>
+      <li>{v.title}</li>
+    </ol>
+  </nav>
+  <p class="chapter-label">{groupLabel}</p>
+  <h1>{v.heading}</h1>
+  <p class="voice-caption">{v.caption}</p>
+  <div class={v.grid ? 'voice-grid' : 'voice-pages'}>
+    {v.images.map(img => <img src={img.src} alt={img.alt} loading="lazy" />)}
+  </div>
+  <p class="video-back" data-pagefind-ignore><a href="/voices/">← Back to Voices</a></p>
+</BaseLayout>

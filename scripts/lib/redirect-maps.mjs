@@ -26,12 +26,6 @@ export const PUBLIC_DIR = join(__dirname, '../../public');
 
 // Legacy static pages → new equivalents (keys lower-cased, path only).
 //
-// HELD — no redirect yet, target pages don't exist (see CLAUDE.md):
-//   /03_voices_00.html             Voices index
-//   /03_voices_01_01_00.html       Churchill speech
-//   /03_voices_01_02_00.html       Harpine poem
-//   /03_voices_01_03_00.html       Gallant poems
-//   /03_voices_02_01.html          Aboriginal murals
 export const LEGACY_STATIC = {
   '/01_about_00.html':          '/about/',
   '/02_publications_00.html':   '/publications/',
@@ -48,6 +42,15 @@ export const LEGACY_STATIC = {
   '/04_gallery_video_01_03.html': '/gallery/video/#part-2',
   '/04_gallery_video_01_04.html': '/gallery/video/#part-3',
   '/04_gallery_video_01_05.html': '/gallery/video/#part-4',
+  '/03_voices_00.html':         '/voices/',
+  '/03_voices_01_01_00.html':   '/voices/words/churchill/',   // pop-up pages; 01/02 = further pages of the same speech
+  '/03_voices_01_01_01.html':   '/voices/words/churchill/',
+  '/03_voices_01_01_02.html':   '/voices/words/churchill/',
+  '/03_voices_01_02_00.html':   '/voices/words/harpine/',
+  '/03_voices_01_03_00.html':   '/voices/words/gallant/',
+  '/03_voices_01_03_01.html':   '/voices/words/gallant/',
+  '/03_voices_01_03_02.html':   '/voices/words/gallant/',
+  '/03_voices_02_01.html':      '/voices/art/aboriginal-murals/',
   '/05_resources_00.html':      '/resources/',
   '/05_resources_01_01.html':   '/resources/', // link categories 1–8: one Links section now
   '/05_resources_01_02.html':   '/resources/',

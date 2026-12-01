@@ -926,3 +926,14 @@ body:has(.home-intro) > main { padding-top: 2rem; }
 .video-clip video { display: block; width: 640px; max-width: 100%; height: auto; aspect-ratio: 4 / 3; background: #000; }
 .video-list { margin: 1.75rem 0 1.5rem; }
 .video-back { font-family: system-ui, sans-serif; font-size: 0.875rem; }
+
+/* ── Voices ─────────────────────────────────────────────────────────── */
+.voices-group { margin: 1.75rem 0; }
+.voices-group ul { list-style: none; padding: 0; }
+.voices-group li { padding: 0.35rem 0; border-bottom: 1px solid var(--bs-rule); }
+.voice-caption { color: var(--bs-ink); }
+/* the scans are small (about 300-400px wide): shown at their own size, never stretched */
+.voice-pages { display: flex; flex-direction: column; gap: 1.25rem; align-items: flex-start; margin: 1.5rem 0; }
+.voice-pages img { max-width: 100%; height: auto; border: 1px solid var(--bs-rule); }
+.voice-grid { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1.5rem 0; }
+.voice-grid img { max-width: 100%; height: auto; border: 1px solid var(--bs-rule); }

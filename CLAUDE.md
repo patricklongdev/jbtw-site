@@ -187,15 +187,10 @@ redirects. Commit it and `worker.js` when they change.
   `/news.asp` → `/`, Arbour Report path, publication pop-up blurbs) → `LEGACY_STATIC`.
 - Lookups are case-insensitive. Unmatched requests fall through to static assets/404.
 - Gallery photo pages: `/04_gallery_01_01.html`…`_05` → `/gallery/#bc_pen|kent|matsqui|people|red_road`.
-- **HELD — no redirect yet** (target pages don't exist; map when built, in `LEGACY_STATIC`
-  in `scripts/lib/redirect-maps.mjs`):
-  - `/04_gallery_video_01_01.html` — Hanson interview (video)
-  - `/04_gallery_video_01_02.html` — second video page
-  - `/03_voices_00.html` — Voices index
-  - `/03_voices_01_01_00.html` — Churchill speech
-  - `/03_voices_01_02_00.html` — Harpine poem
-  - `/03_voices_01_03_00.html` — Gallant poems
-  - `/03_voices_02_01.html` — Aboriginal murals
+- Gallery video: `/04_gallery_video_01_01.html` → `/gallery/video/`; `_02`…`_05` (Parts 01–04) → `/gallery/video/#part-1…4`.
+- Voices: `/03_voices_00.html` → `/voices/`; Churchill (`03_voices_01_01_00/01/02`) → `/voices/words/churchill/`,
+  Harpine → `/voices/words/harpine/`, Gallant (`03_voices_01_03_00/01/02`) → `/voices/words/gallant/`,
+  murals `03_voices_02_01.html` → `/voices/art/aboriginal-murals/`. Voices content is scanned images (alt text and captions only are searchable).
 - Old-domain links inside content (`http(s)://www.justicebehindthewalls.net/...`, 412 of them)
   are rewritten to new URLs by `sync-content.mjs` using the same maps (body only;
   `source_url` frontmatter keeps the original). Unmapped ones are listed in the sync output.
@@ -242,9 +237,6 @@ Done:
 
 Not done / needs decisions:
 - Contact form: posts to `/contact/success/`, which doesn't exist; no backend chosen.
-- Voices (Words and Art + pop-ups) and gallery videos: not started; held redirects listed above.
-- About: `#site` and `#credits` sections missing. Not in the scraper output; the old page
-  `/01_about_00.html` is still live and can be scraped.
 - Resources links: only Courts is populated. Government (4 links), Canadian NGOs (6), US (8),
   International (4), Human Rights (9), Media (8) and Commercial (2) are "coming soon" or absent;
   the raw old pages are in `../jbtw-scraper/output/raw_html/05_resources_01_0N.html.html` (N=1..8 in that order).
