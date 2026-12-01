@@ -908,3 +908,16 @@ body:has(.home-intro) > main { padding-top: 2rem; }
   .bs-list a, .bs-subs a { font-size: 0.9rem; }
 }
 @media (prefers-reduced-motion: reduce) { .book-sidebar__panel { transition: none !important; } }
+
+/* Editorial notes (old site's grey side box): hairline navy rule, small caps label, smaller serif, no box */
+.aside-note {
+  border-left: 1px solid var(--bs-navy);
+  margin: 1.5rem 0; padding: 0.1rem 0 0.1rem 1.1rem;
+  font-family: Georgia, 'Times New Roman', serif; font-size: 0.9em; line-height: 1.55; color: var(--ink);
+}
+.aside-note__label {
+  font: 600 0.68rem/1.2 system-ui, -apple-system, sans-serif; letter-spacing: 0.09em; text-transform: uppercase;
+  color: var(--bs-mute); margin: 0 0 0.35rem;
+}
+.aside-note__body p { margin-bottom: 0.6rem; }
+.aside-note__body p:last-child { margin-bottom: 0; }

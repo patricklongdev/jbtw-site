@@ -1,0 +1,8 @@
+---
+// Editorial note from the old site's grey side box. MDX <AsideNote label="NOTE"> maps here (see sync-content.mjs).
+const { label = 'NOTE' } = Astro.props;
+---
+<aside class="aside-note">
+  <p class="aside-note__label" aria-hidden="true">{label}</p>
+  <div class="aside-note__body"><slot /></div>
+</aside>

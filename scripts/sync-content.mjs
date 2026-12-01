@@ -228,6 +228,12 @@ function sanitizeMdx(content) {
     .replace(/<a href="#fnref-(\d+)"/g, '<a href="#fnref-$1" data-pagefind-ignore')
     .replace(/<sup id="fnref-(\d+)">/g, '<sup id="fnref-$1" data-pagefind-ignore>');
 
+  // Editorial notes: MDX does not remap literal lowercase JSX tags, so the scraper's
+  // <aside data-label="X"> becomes <AsideNote label="X"> (mapped to Aside.astro via Content components).
+  sanitized = sanitized
+    .replace(/<aside data-label="([^"]*)">/g, '<AsideNote label="$1">')
+    .replace(/<\/aside>/g, '</AsideNote>');
+
   // Escape bare { and } — MDX treats these as JS expression delimiters.
   // This content never uses JS expressions so all braces are OCR artifacts.
   sanitized = sanitized.replace(/\{/g, '&#123;').replace(/\}/g, '&#125;');
