@@ -618,11 +618,6 @@ body:has(.home-intro) > main { padding-top: 2rem; }
 .arbour-section h4 { font-size: 0.944rem; font-weight: 700; font-style: italic; margin-top: 1.5rem; }
 
 /* ── Coming soon label ──────────────────────────────────────────────── */
-.coming-soon {
-  font-family: system-ui, sans-serif;
-  font-size: 0.778rem;
-  color: #999;
-}
 
 /* ── Subject index ──────────────────────────────────────────────────── */
 .index-page { max-width: 72ch; margin: 0 auto; padding: 0 0 4rem; }
