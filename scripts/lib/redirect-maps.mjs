@@ -27,8 +27,6 @@ export const PUBLIC_DIR = join(__dirname, '../../public');
 // Legacy static pages → new equivalents (keys lower-cased, path only).
 //
 // HELD — no redirect yet, target pages don't exist (see CLAUDE.md):
-//   /04_gallery_video_01_01.html   Hanson interview (video)
-//   /04_gallery_video_01_02.html   second video page
 //   /03_voices_00.html             Voices index
 //   /03_voices_01_01_00.html       Churchill speech
 //   /03_voices_01_02_00.html       Harpine poem
@@ -45,6 +43,11 @@ export const LEGACY_STATIC = {
   '/04_gallery_01_03.html':     '/gallery/#matsqui',   // Matsqui Institution
   '/04_gallery_01_04.html':     '/gallery/#people',    // People
   '/04_gallery_01_05.html':     '/gallery/#red_road',  // The Red Road
+  '/04_gallery_video_01_01.html': '/gallery/video/',          // Hanson interview: index
+  '/04_gallery_video_01_02.html': '/gallery/video/#part-1',   // Parts 01-04 were one page each
+  '/04_gallery_video_01_03.html': '/gallery/video/#part-2',
+  '/04_gallery_video_01_04.html': '/gallery/video/#part-3',
+  '/04_gallery_video_01_05.html': '/gallery/video/#part-4',
   '/05_resources_00.html':      '/resources/',
   '/05_resources_01_01.html':   '/resources/', // link categories 1–8: one Links section now
   '/05_resources_01_02.html':   '/resources/',

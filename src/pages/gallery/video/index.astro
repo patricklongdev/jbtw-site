@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+// Durations of the web MP4s (seconds), from ffprobe.
+const clips = [
+  { n: 1, file: 'hansen_interview_01', secs: 390 },
+  { n: 2, file: 'hansen_interview_02', secs: 310 },
+  { n: 3, file: 'hansen_interview_03', secs: 441 },
+  { n: 4, file: 'hansen_interview_04', secs: 295 },
+];
+const mmss = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+---
+
+<BaseLayout title="Greg Hanson Interview — Justice Behind the Walls" search={{ source: 'Site pages', context: 'Gallery · Video' }}>
+  <nav aria-label="Breadcrumb" data-pagefind-ignore>
+    <ol>
+      <li><a href="/">Home</a> <span aria-hidden="true"> › </span></li>
+      <li><a href="/gallery/">Gallery</a> <span aria-hidden="true"> › </span></li>
+      <li>Video</li>
+    </ol>
+  </nav>
+  <p class="chapter-label">Video</p>
+  <h1>Greg Hanson Interview</h1>
+
+  <p>This wide ranging videoed interview with Greg Hanson on prison life and prisoners’ rights took place at Matsqui Institution in the Fall of 2002. Mr Hanson’s experiences with prison justice at both Matsqui and Kent are the subject of
+    <a href="/publications/justice-behind-the-walls/sector-2/operation-big-scoop/">Sector 2, Chapter 3</a> and
+    <a href="/publications/justice-behind-the-walls/sector-5/the-power-to-search-and-the-protection-of-privacy/">Sector 5, Chapter 4</a>.</p>
+
+  <div class="video-list">
+    {clips.map(c => (
+      <section class="video-clip" id={`part-${c.n}`}>
+        <p class="chapter-label">Part {String(c.n).padStart(2, '0')} <span class="video-clip__len">· {mmss(c.secs)}</span></p>
+        <video controls preload="none" poster={`/gallery/video/${c.file}-poster.jpg`} width="640" height="480" title={`Greg Hanson Interview: Part ${String(c.n).padStart(2, '0')}`}>
+          <source src={`/gallery/video/${c.file}.mp4`} type="video/mp4" />
+          <a href={`/gallery/video/${c.file}.mp4`}>Download Part {String(c.n).padStart(2, '0')} (MP4)</a>
+        </video>
+      </section>
+    ))}
+  </div>
+
+  <p class="video-back" data-pagefind-ignore><a href="/gallery/">← Back to the Gallery</a></p>
+</BaseLayout>
