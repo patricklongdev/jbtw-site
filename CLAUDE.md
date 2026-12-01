@@ -243,7 +243,7 @@ Not done / needs decisions:
   They are ~2000s-era links; check for link rot before importing.
 - External case links: all 19 lexum.umontreal.ca links (SCC cases) are dead (host gone) and kentlaw.edu
   redirects to the IIT homepage; CanLII replacements partly identified (not applied).
-- Known remaining content losses (report only): grey sidebar boxes/photo captions (~550 words of editorial
-  notes) and ~27 footnote paragraphs; see `../jbtw-scraper/coverage-report.md`.
+- Restored in the `content` batch: sidebar editorial notes (9, as `<aside>` → `Aside.astro`) and all dropped PoI footnotes
+  (see `../jbtw-scraper/restore_orphan_footnotes.py`). Photo captions and the photos themselves are still not carried over.
 - Launch: domain move, apex→www redirect, DNS control (checklist above); Workers free-plan request limit with
   `run_worker_first`.
