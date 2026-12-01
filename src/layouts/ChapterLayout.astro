@@ -47,7 +47,7 @@ const subs = chapter.subs;
 
   {kind === 'chapter' && subs.length > 0 && (
     <section class="in-chapter" aria-labelledby="in-chapter-h" data-hoist-before-footnotes>
-      <h2 id="in-chapter-h">In this chapter</h2>
+      <p class="chapter-label in-chapter__label" id="in-chapter-h">In this chapter</p>
       <ul class="toc-subs toc-subs--page">
         {subs.map((s: any) => <li><a href={s.url}>{displayTitle(s.title)}</a></li>)}
       </ul>

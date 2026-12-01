@@ -71,9 +71,12 @@ export function introRule(subTitle, chapterTitle) {
   return null;
 }
 
-/** Display only: " - " becomes an en dash. Stored titles and slugs are never changed. */
+/**
+ * Display only (stored titles and slugs are never changed): " -- " or "--" becomes a spaced em dash
+ * " — " (as in the body text) and " - " becomes a spaced en dash " – ".
+ */
 export function displayTitle(t) {
-  return String(t ?? '').replace(/ - /g, ' \u2013 ');
+  return String(t ?? '').replace(/\s*--\s*/g, ' \u2014 ').replace(/ - /g, ' \u2013 ');
 }
 
 /** Short form for the sidebar: the part before the first colon (same rule as chapter slugs). */

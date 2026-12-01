@@ -92,7 +92,8 @@ Canonical production host is **https://www.justicebehindthewalls.net** (matches 
   `/resources/model_code/`, `/resources/west_coast/` (same paths as the old site)
 - `/about/`, `/gallery/`, `/contact/`, search overlay in nav (Pagefind)
 - JBTW is Sector → Chapter → Sub-section; POI is Chapter → Sub-section.
-- `scripts/data/legacy-urls.json` records every chapter/sub-section URL from before the slug change
+- `scripts/data/slug-renames.json` lists chapter slugs renamed after URLs were published (old prefix → new
+  prefix; the Worker 301s old chapter and sub-section URLs in one hop). `scripts/data/legacy-urls.json` records every chapter/sub-section URL from before the slug change
   (one-shot `scripts/gen-legacy-urls.mjs`); the Worker 301s each to its current URL.
 
 ## Book structure (branch `book-nav`)
@@ -114,15 +115,15 @@ sub-sections); POI Acknowledgments and Introduction (pages; no Preface page). Ba
   sub-section URLs (`MERGED_PATHS` in `worker.js`) redirect straight to the chapter page.
 - **Chapter page** = label + h1 + intro text + "In this chapter" list. **Sub-section page** = linked
   "Chapter 3 · Title" label above the h1. Prev/next runs chapter page → its sub-sections → next chapter.
-- **Display rules** (display only; stored titles/slugs untouched): `displayTitle()` renders " - " as " – "
-  in h1, sidebar, contents lists and prev/next; the sidebar shows `shortTitle()` (part before the first
+- **Display rules** (display only; stored titles/slugs untouched): `displayTitle()` renders " -- " / "--" as a
+  spaced em dash " — " and " - " as a spaced en dash " – " in h1, sidebar, contents lists, "In this chapter" and prev/next; the sidebar shows `shortTitle()` (part before the first
   colon, same rule as slugs) with the chapter number alone in a fixed grid column. Book pages (both
   books, incl. contents and subject index) have no visible breadcrumb; `BaseLayout` emits BreadcrumbList
   JSON-LD instead (absolute URLs use `site` in `astro.config.mjs`). Non-book pages keep visible
   breadcrumbs. Book body text column is `--book-measure: 33.8em` (not the ch unit): measured on real paragraphs this gives ~72 characters per line (p10–p90 68–78); sidebar + column are one centred block (checked at 1280/1440/1920). Other pages stay at 72ch.
 - **Sidebar** (`BookSidebar.astro`, all book pages except the contents page, `data-pagefind-ignore`):
   book title, front matter, sector labels, chapters, back matter; only the current chapter is
-  expanded; `aria-current="page"`, scrolls itself only as far as needed to show the current page, sticky on desktop; below
+  expanded; `aria-current="page"`, scrolls itself only as far as needed to show the current page, at ≥1024px it is anchored to the left viewport edge (16.5rem, hairline right border, sticky, height = viewport minus the visible header via `--hdr`, inner padding aligned with the logo inset); below
   1024px it is a "Contents" drawer (Escape closes, focus is trapped while open).
 - `sync-content.mjs` strips a leading heading/ALL-CAPS/numbered line that repeats the chapter or
   page title (including wrapped titles and headings the converter turned into ordered lists).

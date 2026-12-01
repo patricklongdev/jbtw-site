@@ -166,6 +166,15 @@ export async function buildRedirectMaps({ mdxDir, caseLawDir }) {
     if (target && target !== oldUrl) mergedPaths[oldUrl.toLowerCase()] = target;
   }
 
+  // Chapter slugs renamed after URLs were published (scripts/data/slug-renames.json): the old
+  // chapter URL and each of its sub-section URLs → the new one, in one hop.
+  const renames = JSON.parse(readFileSync(join(__dirname, '../data/slug-renames.json'), 'utf8'));
+  for (const { from, to } of renames) {
+    for (const url of new Set([...chapterByCid.values(), ...Object.values(cidMap)])) {
+      if (url.startsWith(to)) mergedPaths[(from + url.slice(to.length)).toLowerCase()] = url;
+    }
+  }
+
   // Index-only CIDs: old TOC nodes with no body text. Redirect to the chapter
   // that most of the page's structural children belong to, resolved in passes
   // (a sub-section index lists its chapter index as a child, which may itself

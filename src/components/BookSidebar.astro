@@ -24,7 +24,7 @@ const chapterIsCurrent = (c: any) =>
       <ul class="bs-list">
         {book.front.map((c: any) => (
           <li>
-            <a class="bs-link" href={c.url} aria-current={isCurrent(c.url) ? 'page' : undefined}>
+            <a class:list={['bs-link', { 'bs-parent': chapterIsCurrent(c) && !isCurrent(c.url) }]} href={c.url} aria-current={isCurrent(c.url) ? 'page' : undefined}>
               {c.number != null ? (
                 <>
                   <span class="bs-num"><span class="visually-hidden">Chapter </span>{c.number}</span>
@@ -50,7 +50,7 @@ const chapterIsCurrent = (c: any) =>
         {book.sectors.map((sector: any) => {
           const chapters = sector.chapters.map((c: any) => (
             <li>
-              <a class="bs-link" href={c.url} aria-current={isCurrent(c.url) ? 'page' : undefined}>
+              <a class:list={['bs-link', { 'bs-parent': chapterIsCurrent(c) && !isCurrent(c.url) }]} href={c.url} aria-current={isCurrent(c.url) ? 'page' : undefined}>
                 {c.number != null ? (
                   <>
                     <span class="bs-num"><span class="visually-hidden">Chapter </span>{c.number}</span>
@@ -79,7 +79,7 @@ const chapterIsCurrent = (c: any) =>
 
         {book.back.map((c: any) => (
           <li>
-            <a class="bs-link" href={c.url} aria-current={isCurrent(c.url) ? 'page' : undefined}>
+            <a class:list={['bs-link', { 'bs-parent': chapterIsCurrent(c) && !isCurrent(c.url) }]} href={c.url} aria-current={isCurrent(c.url) ? 'page' : undefined}>
               {c.number != null ? (
                 <>
                   <span class="bs-num"><span class="visually-hidden">Chapter </span>{c.number}</span>
@@ -131,6 +131,19 @@ const chapterIsCurrent = (c: any) =>
       else if (bottom > panel.scrollTop + panel.clientHeight) panel.scrollTop = bottom - panel.clientHeight + 24;
     }
     revealCurrent();
+
+    // Desktop: the sidebar is as tall as the viewport minus the part of the header still on screen.
+    const header = document.querySelector<HTMLElement>('.site-nav');
+    function syncHeader() {
+      const b = header ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
+      panel.style.setProperty('--hdr', `${b}px`);
+    }
+    syncHeader();
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(() => { syncHeader(); ticking = false; }); }
+    }, { passive: true });
+    window.addEventListener('resize', syncHeader);
 
     function setOpen(open: boolean, returnFocus = true) {
       root!.classList.toggle('is-open', open);
