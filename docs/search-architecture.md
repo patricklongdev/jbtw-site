@@ -58,7 +58,7 @@ Pagefind only indexes pages that contain `data-pagefind-body` once any page does
 | Case law | `<article>` in `resources/case-law/[slug]` | Case law | Case law |
 | Appendices | `<article>` in `resources/appendices/[slug]` | Appendices & reports | Appendix A/B/C |
 | Arbour Report sections | `<article>` in `resources/arbour-report/[slug]` | Appendices & reports | Arbour Report |
-| About, Resources, newsletter, Gallery | `<main>` via `search` prop | Site pages | About / Resources / Gallery |
+| About, Resources, newsletter, Gallery section pages | `<main>` via `search` prop | Site pages | About / Resources / Gallery (the `/gallery/` index is not indexed) |
 
 **Not indexed (no attribute):** both books' contents pages, both subject indexes, the home page, contact,
 the case-law and Arbour index pages. Subject indexes would swamp results with term lists.

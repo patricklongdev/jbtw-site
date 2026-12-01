@@ -186,7 +186,7 @@ redirects. Commit it and `worker.js` when they change.
 - Legacy static pages (`/01_about_00.html`, `/05_resources_*.html`, `/07_contact_00.asp`,
   `/news.asp` → `/`, Arbour Report path, publication pop-up blurbs) → `LEGACY_STATIC`.
 - Lookups are case-insensitive. Unmatched requests fall through to static assets/404.
-- Gallery photo pages: `/04_gallery_01_01.html`…`_05` → `/gallery/#bc_pen|kent|matsqui|people|red_road`.
+- Gallery photo pages: `/04_gallery_01_01.html`…`_05` → `/gallery/bc-penitentiary/|kent/|matsqui/|people/|red-road/` (one page per section; `/gallery/` is an index, and a small script there sends the old `#bc_pen`… hashes to the section pages).
 - Gallery video: `/04_gallery_video_01_01.html` → `/gallery/video/`; `_02`…`_05` (Parts 01–04) → `/gallery/video/#part-1…4`.
 - Voices: `/03_voices_00.html` → `/voices/`; Churchill (`03_voices_01_01_00/01/02`) → `/voices/words/churchill/`,
   Harpine → `/voices/words/harpine/`, Gallant (`03_voices_01_03_00/01/02`) → `/voices/words/gallant/`,

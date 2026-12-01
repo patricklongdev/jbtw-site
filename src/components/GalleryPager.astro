@@ -1,0 +1,11 @@
+---
+import { neighbours } from '../lib/gallery';
+const { current } = Astro.props;
+const { prev, next } = neighbours(current);
+---
+{(prev || next) && (
+  <nav aria-label="Sub-section navigation" class="gallery-pager" data-pagefind-ignore>
+    {prev && <a href={prev.url} rel="prev">← {prev.title}</a>}
+    {next && <a href={next.url} rel="next">{next.title} →</a>}
+  </nav>
+)}

@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import GalleryNav from '../../../components/GalleryNav.astro';
+import GalleryPager from '../../../components/GalleryPager.astro';
 
 // Durations of the web MP4s (seconds), from ffprobe.
 const clips = [
@@ -12,15 +14,8 @@ const mmss = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, 
 ---
 
 <BaseLayout title="Greg Hanson Interview — Justice Behind the Walls" search={{ source: 'Site pages', context: 'Gallery · Video' }}>
-  <nav aria-label="Breadcrumb" data-pagefind-ignore>
-    <ol>
-      <li><a href="/">Home</a> <span aria-hidden="true"> › </span></li>
-      <li><a href="/gallery/">Gallery</a> <span aria-hidden="true"> › </span></li>
-      <li>Video</li>
-    </ol>
-  </nav>
-  <p class="chapter-label">Video</p>
   <h1>Greg Hanson Interview</h1>
+  <GalleryNav current="video" />
 
   <p>This wide ranging videoed interview with Greg Hanson on prison life and prisoners’ rights took place at Matsqui Institution in the Fall of 2002. Mr Hanson’s experiences with prison justice at both Matsqui and Kent are the subject of
     <a href="/publications/justice-behind-the-walls/sector-2/operation-big-scoop/">Sector 2, Chapter 3</a> and
@@ -38,5 +33,5 @@ const mmss = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, 
     ))}
   </div>
 
-  <p class="video-back" data-pagefind-ignore><a href="/gallery/">← Back to the Gallery</a></p>
+  <GalleryPager current="video" />
 </BaseLayout>

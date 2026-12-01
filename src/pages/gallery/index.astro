@@ -1,38 +1,41 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import data from '../../data/gallery-captions.json';
+import { sections, video } from '../../lib/gallery';
 
-function imageUrl(sectionId: string, filename: string): string {
-  return `/gallery/${sectionId}/${filename}`;
-}
+const items = [
+  ...sections.map((s) => ({ title: s.title, url: s.url, count: s.countLabel, cover: s.cover })),
+  { title: video.title, url: video.url, count: video.countLabel, cover: video.cover },
+];
 ---
 
-<BaseLayout title="Gallery — Justice Behind the Walls" search={{ source: 'Site pages', context: 'Gallery' }}>
+<!-- Index page: not indexed for search (the section pages are) -->
+<BaseLayout title="Gallery — Justice Behind the Walls">
   <h1>Gallery</h1>
-
-  <nav aria-label="Gallery sections" class="gallery-nav" data-pagefind-ignore>
-    {data.sections.map(section => (
-      <><a href={`#${section.id}`}>{section.title}</a>{' '}<span aria-hidden="true">·</span>{' '}</>
+  <div class="gallery-index">
+    {items.map((it, i) => (
+      <a class="gallery-index__item" href={it.url}>
+        <img
+          src={it.cover.src}
+          alt={it.cover.alt}
+          width={it.cover.width}
+          height={it.cover.height}
+          loading={i < 4 ? 'eager' : 'lazy'}
+          decoding="async"
+        />
+        <span class="gallery-index__text">
+          <span class="gallery-index__title">{it.title}</span>
+          <span class="gallery-index__count">{it.count}</span>
+        </span>
+      </a>
     ))}
-    <a href="/gallery/video/">Video →</a>
-  </nav>
+  </div>
 
-  {data.sections.map(section => (
-    <section class="gallery-section">
-      <h2 class="gallery-section__title" id={section.id}>{section.title}</h2>
-      <div class="gallery-grid">
-        {section.images.map((img, i) => (
-          <figure class="gallery-item">
-            <img
-              src={imageUrl(section.id, img.filename)}
-              alt={img.caption}
-              loading="lazy"
-              data-pagefind-meta={section.id === data.sections[0].id && i === 0 ? 'image[src], image_alt[alt]' : undefined}
-            />
-            <figcaption>{img.caption}</figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  ))}
+  <script is:inline>
+    // Old single-page gallery anchors (/gallery/#bc_pen ...) go to the section pages.
+    (function () {
+      var map = { bc_pen: 'bc-penitentiary', kent: 'kent', matsqui: 'matsqui', people: 'people', red_road: 'red-road' };
+      var h = location.hash.replace('#', '');
+      if (map[h]) location.replace('/gallery/' + map[h] + '/');
+    })();
+  </script>
 </BaseLayout>
