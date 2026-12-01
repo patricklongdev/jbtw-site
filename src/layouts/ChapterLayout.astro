@@ -43,7 +43,7 @@ const searchContext = [
 <BaseLayout title={`${displayTitle(pageTitle)} — ${book.title}`} book={book} currentUrl={currentUrl} search={{ source: book.title, context: searchContext }} breadcrumbs={crumbs}>
   {kind === 'sub' && (
     <p class="chapter-label chapter-label--link" data-pagefind-ignore>
-      <a href={chapter.url}>{displayTitle(chapterCrumbLabel)}</a>
+      <a href={chapter.url}>{chapter.label && <><span class="chapter-label__num">{chapter.label}</span> · </>}<span class="chapter-label__title">{displayTitle(chapter.title)}</span></a>
     </p>
   )}
   {kind === 'chapter' && chapter.label && <p class="chapter-label" data-pagefind-ignore>{chapter.label}</p>}

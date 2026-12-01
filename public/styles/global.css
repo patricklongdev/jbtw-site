@@ -866,10 +866,14 @@ body:has(.home-intro) > main { max-width: 60rem; padding-top: 3rem; padding-bott
 .chapter-label {
   font-family: system-ui, sans-serif;
   font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
-  color: #666; margin-bottom: 0.15rem;
+  color: var(--bs-mute); margin-bottom: 0.15rem;
 }
-.chapter-label--link a, .chapter-label--link a:visited { color: #1a4a7a; text-decoration: none; }
-.chapter-label--link a:hover { text-decoration: underline; }
+/* Linked "CHAPTER 3 · Chapter title": quiet grey, navy on hover/focus; caps only for the number */
+.chapter-label--link { text-transform: none; letter-spacing: normal; font-weight: 400; color: var(--bs-mute); }
+.chapter-label--link a, .chapter-label--link a:visited { color: var(--bs-mute); text-decoration: none; }
+.chapter-label--link a:hover, .chapter-label--link a:focus-visible { color: var(--bs-navy); text-decoration: none; }
+.chapter-label--link a:focus-visible { outline: 2px solid var(--bs-navy); outline-offset: 2px; border-radius: 2px; }
+.chapter-label__num { font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
 .chapter-label + h1, .chapter-label--link + h1 { margin-top: 0; }
 
 /* Contents pages: unnumbered lists (titles carry their own numbers) */
