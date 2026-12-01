@@ -5,7 +5,7 @@ site). Live build: https://jbtw-site.patrickdavidlong.workers.dev/
 
 ## Stack
 - Astro 5 (`output: 'static'`, `trailingSlash: 'always'`), MDX via `@astrojs/mdx`
-- Pagefind search (built after `astro build`, UI loaded lazily from `/pagefind/`)
+- Pagefind search 1.5.2 (pinned; built after `astro build` into `dist/pagefind/` only; UI loaded lazily). See `docs/search-architecture.md`.
 - Cloudflare Workers with static assets (`wrangler.jsonc`: `main: worker.js`, assets from `dist/`)
 - GitHub: https://github.com/patricklongdev/jbtw-site (branch `main`)
 
@@ -39,8 +39,8 @@ Edit content in `../jbtw-scraper/output/mdx/` (or the converters), not in `src/c
 `update_subsections.py` from `../jbtw-scraper/` first.
 
 ## Build & deploy
-`npm run build` = `sync-content.mjs` → `generate-redirects.mjs` → `astro build`
-(4 GB heap) → `pagefind --site dist`. `dist/` is git-ignored. Build leaves tracked
+`npm run build` = `pre-build.mjs` (fails if `public/pagefind/` exists; cleans `dist/`) → `sync-content.mjs` →
+`generate-redirects.mjs` → `astro build` (4 GB heap) → `pagefind --site dist` → `report-search.mjs`. `dist/` is git-ignored. Build leaves tracked
 files unchanged except `worker.js` when redirect inputs change (commit it).
 Deploy: Cloudflare Workers Builds (Git integration on the `jbtw-site` Worker; no GitHub Action).
 - **Pushes to `main` deploy production** (https://jbtw-site.patrickdavidlong.workers.dev/).

@@ -1,0 +1,143 @@
+---
+// Site search: Pagefind's default UI in a dropdown panel under the header. Lives in the shared
+// layout, so every page has it. Nothing is fetched until the first open (lazy, loaded flag).
+// Opens from the nav icon or Ctrl/Cmd+K; closes on the icon, the backdrop, or Escape.
+// See docs/search-architecture.md.
+---
+<div class="search-backdrop" id="search-backdrop" hidden></div>
+<section class="search-panel" id="search-panel" role="dialog" aria-modal="true" aria-label="Search the books and case law" hidden>
+  <div class="search-panel__inner">
+    <div class="search-panel__field">
+      <div id="search"></div>
+      <span class="search-panel__hint" aria-hidden="true"><span data-search-shortcut>Ctrl K</span> / ESC to close</span>
+    </div>
+  </div>
+</section>
+
+<script>
+  const toggle = document.getElementById('search-toggle') as HTMLButtonElement | null;
+  const panel = document.getElementById('search-panel') as HTMLElement | null;
+  const backdrop = document.getElementById('search-backdrop') as HTMLElement | null;
+
+  if (toggle && panel && backdrop) {
+    const isMac = /Mac|iPhone|iPad/i.test((navigator as any).userAgentData?.platform || navigator.platform || navigator.userAgent);
+    const shortcut = isMac ? '⌘K' : 'Ctrl K';
+    panel.querySelector('[data-search-shortcut]')!.textContent = shortcut;
+    toggle.title = `Search (${shortcut})`;
+    toggle.setAttribute('aria-keyshortcuts', isMac ? 'Meta+K' : 'Control+K');
+
+    let loaded = false;          // prevents double loading of the UI's JS and CSS
+    let isOpen = false;
+    const contextByUrl = new Map<string, string>();   // result URL → "Justice Behind the Walls · Sector 2 · Chapter 3"
+
+    const TRANSLATIONS = {
+      placeholder: 'Search the books and case law',
+      zero_results: 'No results for [SEARCH_TERM]',
+      many_results: '[COUNT] results for [SEARCH_TERM]',
+      one_result: '[COUNT] result for [SEARCH_TERM]',
+      searching: 'Searching for [SEARCH_TERM]…',
+      clear_search: 'Clear search',
+      load_more: 'Load more results',
+      filters_label: 'Filters',
+    };
+
+    function loadUI() {
+      if (loaded) return;
+      loaded = true;
+      const css = document.createElement('link');
+      css.rel = 'stylesheet';
+      css.href = '/pagefind/pagefind-ui.css';
+      document.head.appendChild(css);
+      const js = document.createElement('script');
+      js.src = '/pagefind/pagefind-ui.js';
+      js.onload = () => {
+        new (window as any).PagefindUI({
+          element: '#search',
+          showSubResults: true,
+          resetStyles: false,
+          translations: TRANSLATIONS,
+          // keep each result's context line (data-pagefind-meta="context:…") so it can be shown above the title
+          processResult: (r: any) => { if (r.meta?.context) contextByUrl.set(new URL(r.url, location.origin).pathname, r.meta.context); return r; },
+        });
+        addContextLines();
+        focusInput();
+      };
+      document.head.appendChild(js);
+    }
+
+    // Render the context line above each result title (Pagefind's UI has no slot for custom meta).
+    const resultsRoot = document.getElementById('search')!;
+    function addContextLines() {
+      resultsRoot.querySelectorAll<HTMLElement>('.pagefind-ui__result').forEach((res) => {
+        if (res.querySelector('.search-context')) return;
+        const link = res.querySelector<HTMLAnchorElement>('.pagefind-ui__result-link');
+        const inner = res.querySelector('.pagefind-ui__result-inner');
+        const ctx = link && contextByUrl.get(new URL(link.getAttribute('href') || '', location.origin).pathname);
+        if (!ctx || !inner) return;
+        const p = document.createElement('p');
+        p.className = 'chapter-label search-context';   // same style as the CHAPTER N label
+        p.textContent = ctx;
+        inner.prepend(p);
+      });
+    }
+    new MutationObserver(addContextLines).observe(resultsRoot, { childList: true, subtree: true });
+
+    function focusInput() {
+      setTimeout(() => panel!.querySelector<HTMLInputElement>('.pagefind-ui__search-input')?.focus(), 30);
+    }
+
+    // Panel top = bottom of the part of the site header still on screen
+    const header = document.querySelector<HTMLElement>('.site-nav');
+    function syncTop() {
+      const b = header ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
+      document.documentElement.style.setProperty('--search-top', `${b}px`);
+    }
+
+    function open() {
+      if (isOpen) return;
+      document.dispatchEvent(new CustomEvent('jbtw:overlay-open', { detail: 'search' }));   // closes the drawer / mobile menu
+      isOpen = true;
+      syncTop();
+      panel!.hidden = false;
+      backdrop!.hidden = false;
+      document.body.classList.add('search-open');
+      toggle!.setAttribute('aria-expanded', 'true');
+      loadUI();
+      if (loaded) focusInput();
+    }
+
+    function close(returnFocus = true) {
+      if (!isOpen) return;
+      isOpen = false;
+      panel!.hidden = true;
+      backdrop!.hidden = true;
+      document.body.classList.remove('search-open');
+      toggle!.setAttribute('aria-expanded', 'false');
+      if (returnFocus) toggle!.focus();
+    }
+
+    toggle.addEventListener('click', () => (isOpen ? close() : open()));
+    backdrop.addEventListener('click', () => close());
+    window.addEventListener('scroll', () => { if (isOpen) syncTop(); }, { passive: true });
+    window.addEventListener('resize', () => { if (isOpen) syncTop(); });
+    // another overlay (Contents drawer, mobile menu) opened: step aside, no focus steal
+    document.addEventListener('jbtw:overlay-open', (e) => { if ((e as CustomEvent).detail !== 'search') close(false); });
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); isOpen ? close() : open(); return; }
+      if (!isOpen) return;
+      if (e.key === 'Escape') {            // also from inside the input or a filter: stop the input's own clear-on-Escape
+        e.preventDefault(); e.stopPropagation(); close(); return;
+      }
+      if (e.key === 'Tab') {               // focus trap
+        const f = [...panel!.querySelectorAll<HTMLElement>('input:not([disabled]), button:not([disabled]), a[href], summary, [tabindex]:not([tabindex="-1"])')]
+          .filter((el) => el.offsetParent !== null);
+        if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (!panel!.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+        else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    }, true);
+  }
+</script>

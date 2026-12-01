@@ -151,6 +151,7 @@ const chapterIsCurrent = (c: any) =>
       backdrop.hidden = !open;
       document.body.classList.toggle('book-drawer-open', open);
       if (open) {
+        document.dispatchEvent(new CustomEvent('jbtw:overlay-open', { detail: 'drawer' }));
         revealCurrent();
         (panel.querySelector<HTMLElement>('[aria-current="page"]') ?? panel.querySelector<HTMLElement>('a'))?.focus({ preventScroll: true });
       } else if (returnFocus) {
@@ -171,6 +172,8 @@ const chapterIsCurrent = (c: any) =>
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       }
     });
+    // search (or the mobile menu) opened: close the drawer without stealing focus
+    document.addEventListener('jbtw:overlay-open', (e) => { if ((e as CustomEvent).detail !== 'drawer' && root.classList.contains('is-open')) setOpen(false, false); });
     wide.addEventListener('change', () => { if (wide.matches) setOpen(false, false); revealCurrent(); });
   }
 </script>

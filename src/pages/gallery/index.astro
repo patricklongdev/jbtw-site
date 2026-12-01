@@ -7,25 +7,26 @@ function imageUrl(sectionId: string, filename: string): string {
 }
 ---
 
-<BaseLayout title="Gallery — Justice Behind the Walls">
+<BaseLayout title="Gallery — Justice Behind the Walls" search={{ source: 'Resources', context: 'Gallery' }}>
   <h1>Gallery</h1>
 
-  <nav aria-label="Gallery sections" class="gallery-nav">
+  <nav aria-label="Gallery sections" class="gallery-nav" data-pagefind-ignore>
     {data.sections.map(section => (
       <a href={`#${section.id}`}>{section.title}</a>
     ))}
   </nav>
 
   {data.sections.map(section => (
-    <section class="gallery-section" id={section.id}>
-      <h2 class="gallery-section__title">{section.title}</h2>
+    <section class="gallery-section">
+      <h2 class="gallery-section__title" id={section.id}>{section.title}</h2>
       <div class="gallery-grid">
-        {section.images.map(img => (
+        {section.images.map((img, i) => (
           <figure class="gallery-item">
             <img
               src={imageUrl(section.id, img.filename)}
               alt={img.caption}
               loading="lazy"
+              data-pagefind-meta={section.id === data.sections[0].id && i === 0 ? 'image[src], image_alt[alt]' : undefined}
             />
             <figcaption>{img.caption}</figcaption>
           </figure>

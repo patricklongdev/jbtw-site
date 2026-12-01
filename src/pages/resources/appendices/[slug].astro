@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { displayTitle } from '../../../lib/book-structure.mjs';
 
 export async function getStaticPaths() {
   const appendices = await getCollection('appendices');
@@ -12,6 +13,7 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { title, body_html } = entry.data;
+const letter = entry.data.slug.split('-').pop()?.toUpperCase();   // appendix-b → B
 ---
 
 <BaseLayout title={`${title} — Justice Behind the Walls`}>
@@ -22,8 +24,8 @@ const { title, body_html } = entry.data;
       <li>{title}</li>
     </ol>
   </nav>
-  <article class="appendix" data-pagefind-body data-pagefind-filter="resource:Appendices">
-    <h1>{title}</h1>
+  <article class="appendix" data-pagefind-body data-pagefind-filter="source:Appendices & reports" data-pagefind-meta={`context:Appendix ${letter}`}>
+    <h1>{displayTitle(title)}</h1>
     <div class="body" set:html={body_html} />
   </article>
 </BaseLayout>

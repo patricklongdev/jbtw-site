@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { displayTitle } from '../../../lib/book-structure.mjs';
 
 export async function getStaticPaths() {
   const sections = await getCollection('arbour-report');
@@ -29,8 +30,8 @@ const nextSlug = currentIndex < SLUGS.length - 1 ? SLUGS[currentIndex + 1] : nul
     </ol>
   </nav>
 
-  <article class="arbour-section" data-pagefind-body data-pagefind-filter="resource:Arbour Report">
-    <h1>{title}</h1>
+  <article class="arbour-section" data-pagefind-body data-pagefind-filter="source:Appendices & reports" data-pagefind-meta="context:Arbour Report">
+    <h1>{displayTitle(title)}</h1>
     <div class="body" set:html={body_html} />
   </article>
 

@@ -223,6 +223,11 @@ function sanitizeMdx(content) {
     return `${pre}&lt;${tagName}`;
   });
 
+  // Search: footnote back-links ("↩") and the [n] reference markers are not content.
+  sanitized = sanitized
+    .replace(/<a href="#fnref-(\d+)"/g, '<a href="#fnref-$1" data-pagefind-ignore')
+    .replace(/<sup id="fnref-(\d+)">/g, '<sup id="fnref-$1" data-pagefind-ignore>');
+
   // Escape bare { and } — MDX treats these as JS expression delimiters.
   // This content never uses JS expressions so all braces are OCR artifacts.
   sanitized = sanitized.replace(/\{/g, '&#123;').replace(/\}/g, '&#125;');

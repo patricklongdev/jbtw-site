@@ -1,3 +1,16 @@
+/* ── Tokens (existing site colours, named once) ────────────────────── */
+:root {
+  --ink: #1a1a1a;           /* body text */
+  --paper: #fafaf8;         /* page background */
+  --bs-ink: #3a3e44;        /* sidebar ink, 10.3:1 on paper */
+  --bs-ink-2: #454a51;      /* sidebar sub-sections, 8.6:1 */
+  --bs-mute: #686c73;       /* labels, numbers, hints, 5.0:1 */
+  --bs-navy: #1E3A5F;       /* hover, current page, focus */
+  --bs-rule: #e1e5ea;       /* hairlines (sidebar border, search panel) */
+  --tint: #e8eef6;          /* very light navy tint (search highlights) */
+  --book-measure: 33.8em;   /* book text column; ~72 characters per line */
+}
+
 /* ── Reset ──────────────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 [hidden] { display: none !important; }
@@ -311,71 +324,126 @@ main > ol > li > ol {
 }
 .site-nav__search:hover { color: #1a4a7a; }
 
-/* ── Search overlay ─────────────────────────────────────────────────── */
-.search-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(26,26,26,0.55);
-  backdrop-filter: blur(2px);
-  z-index: 1000;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  padding: 10vh 1.5rem 0;
+/* ── Search panel ───────────────────────────────────────────────────── */
+/* Trigger: the nav icon in currentColor; navy on hover and while open; navy focus ring. */
+.site-nav__search:hover, .site-nav__search[aria-expanded="true"] { color: var(--bs-navy); }
+.site-nav__search:focus-visible { outline: 2px solid var(--bs-navy); outline-offset: 2px; border-radius: 3px; }
+
+body.search-open { overflow: hidden; }
+.search-backdrop {
+  position: fixed; inset: 0; top: var(--search-top, 4.4rem); z-index: 999;
+  background: rgba(26, 26, 26, 0.06);          /* a very light veil; the hairline does the separating */
+}
+.search-panel {
+  --sb: 0px;                                   /* book pages (>=1024px): the panel starts to the right of the sidebar */
+  position: fixed; z-index: 1000; left: var(--sb); right: 0; top: var(--search-top, 4.4rem);
+  max-height: calc(100vh - var(--search-top, 4.4rem));
+  overflow-y: auto; overscroll-behavior: contain;
+  background: var(--paper);
+  border-bottom: 1px solid var(--bs-rule);     /* same hairline as the sidebar's right border; no shadow */
+}
+@media (min-width: 1024px) { .has-book-sidebar .search-panel { --sb: 16.5rem; } }
+.search-panel__inner {
+  width: 100%; max-width: calc(var(--book-measure) + 3rem); margin: 0 auto;
+  padding: 1.1rem 1.5rem 1.75rem;              /* aligned with the content column */
+}
+.search-panel__field { position: relative; }
+.search-panel__hint {
+  position: absolute; right: 0; top: 0; line-height: 3rem; pointer-events: none;
+  font: 600 0.68rem/3rem system-ui, -apple-system, sans-serif; letter-spacing: 0.09em; text-transform: uppercase; color: var(--bs-mute);
+}
+@media (max-width: 1023px) {
+  .search-panel__inner { padding: 0.9rem 1.1rem 1.5rem; }
+  .search-panel__hint { display: none; }
 }
 
-.search-modal {
-  background: #fafaf8;
-  width: 100%;
-  max-width: 38rem;
-  border-radius: 6px;
-  padding: 1.5rem;
-  position: relative;
-  max-height: 78vh;
-  overflow-y: auto;
-  box-shadow: 0 8px 40px rgba(0,0,0,0.18);
-}
-
-/* ── Pagefind UI theme ──────────────────────────────────────────────── */
+/* Pagefind UI: map its variables to the site's tokens. */
 :root {
-  --pagefind-ui-scale: 0.9;
-  --pagefind-ui-primary: #1a4a7a;
-  --pagefind-ui-text: #1a1a1a;
-  --pagefind-ui-background: #fafaf8;
-  --pagefind-ui-border: #ddd;
+  --pagefind-ui-scale: 1;
+  --pagefind-ui-primary: var(--bs-navy);
+  --pagefind-ui-text: var(--ink);
+  --pagefind-ui-background: var(--paper);
+  --pagefind-ui-border: var(--bs-rule);
   --pagefind-ui-border-width: 1px;
-  --pagefind-ui-border-radius: 4px;
-  --pagefind-ui-tag: #eef3f9;
-  --pagefind-ui-font: system-ui, -apple-system, sans-serif;
+  --pagefind-ui-border-radius: 0;
+  --pagefind-ui-image-border-radius: 0;
+  --pagefind-ui-tag: var(--tint);
+  --pagefind-ui-font: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+/* Pagefind's own rules carry a Svelte hash class (two classes), and its stylesheet loads after
+   ours, so the overrides below are prefixed with the panel's id instead of using !important. */
+#search-panel .pagefind-ui { font-family: var(--pagefind-ui-font); color: var(--ink); }
+
+/* input: no box; one hairline underline, navy on focus */
+#search-panel .pagefind-ui__search-input {
+  height: 3rem; padding: 0 9rem 0 2.1rem; font-size: 1.1rem; font-weight: 400; color: var(--ink);
+  background: transparent; border: 0; border-bottom: 1px solid var(--bs-rule); border-radius: 0; outline: none;
+}
+#search-panel .pagefind-ui__search-input:focus { border-bottom-color: var(--bs-navy); }
+#search-panel .pagefind-ui__search-input::placeholder { color: var(--bs-mute); opacity: 1; }
+#search-panel .pagefind-ui__form::before {                       /* magnifier: flush left, fixed offset */
+  left: 0; top: calc((3rem - 18px) / 2); background-color: var(--bs-mute); opacity: 1;
+}
+#search-panel .pagefind-ui__search-clear {                       /* small mid-grey × */
+  top: 0; right: 6.2rem; height: 3rem; padding: 0 0.4rem; background: none; border: 0; font-size: 0; color: var(--bs-mute); cursor: pointer;
+}
+#search-panel .pagefind-ui__search-clear::before { content: "\00d7"; font-size: 1.4rem; line-height: 3rem; }
+#search-panel .pagefind-ui__search-clear:hover { color: var(--bs-navy); }
+@media (max-width: 1023px) {
+  #search-panel .pagefind-ui__search-input { padding-right: 2.6rem; }
+  #search-panel .pagefind-ui__search-clear { right: 0; }
 }
 
-.pagefind-ui__search-input { caret-color: #1a1a1a; }
-.pagefind-ui__search-input:focus {
-  border-color: #bbb !important;
-  outline: 1px solid #bbb !important;
-}
-.pagefind-ui__search-clear { display: none !important; }
-.pagefind-ui__result-thumb { display: none !important; }
+/* layout: filters as one quiet row above the results */
+#search-panel .pagefind-ui__drawer { display: flex; flex-direction: column; gap: 0.25rem; }
+#search-panel .pagefind-ui__results-area { min-width: 0; margin-top: 0; }
+#search-panel .pagefind-ui__results { padding: 0; }
 
-/* Filter panel */
-.pagefind-ui__filter-panel { border: none !important; padding: 0 !important; }
-.pagefind-ui__filter-block {
-  border-bottom-color: #eee !important;
-  padding-top: 0.6rem !important;
-  padding-bottom: 0.6rem !important;
+/* state text: loading, result count, no results */
+#search-panel .pagefind-ui__message, #search-panel .pagefind-ui__loading {
+  box-sizing: border-box; height: auto; padding: 0.9rem 0 0.4rem;
+  font: 400 0.8rem/1.4 system-ui, -apple-system, sans-serif; color: var(--bs-mute); background: none;
 }
-.pagefind-ui__filter-name {
-  font-size: calc(13px * var(--pagefind-ui-scale)) !important;
-  font-weight: 600 !important;
-  text-transform: uppercase !important;
-  letter-spacing: 0.05em !important;
-  color: #555 !important;
-  height: auto !important;
+
+/* SOURCE filter */
+#search-panel .pagefind-ui__filter-panel { border: 0; padding: 0; margin-top: 0.9rem; }
+#search-panel .pagefind-ui__filter-block { border: 0; padding: 0; }
+#search-panel .pagefind-ui__filter-name {
+  height: auto; font: 600 0.7rem/1.4 system-ui, -apple-system, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: var(--bs-mute); cursor: default;
 }
-.pagefind-ui__filter-label {
-  font-size: calc(14px * var(--pagefind-ui-scale)) !important;
-  color: #333 !important;
+#search-panel .pagefind-ui__filter-name::after { display: none; }
+#search-panel .pagefind-ui__filter-group { display: flex; flex-direction: row; flex-wrap: wrap; gap: 0.3rem 1.3rem; padding: 0.45rem 0 0; margin: 0; }
+#search-panel .pagefind-ui__filter-value { display: flex; flex: 0 0 auto; width: auto; align-items: center; gap: 0.4rem; margin: 0; }
+#search-panel .pagefind-ui__filter-label { font: 400 14px/1.4 system-ui, -apple-system, sans-serif; color: var(--ink); }
+#search-panel .pagefind-ui__filter-checkbox {                    /* plain native checkboxes */
+  appearance: auto; -webkit-appearance: auto; width: auto; height: auto; margin: 0; border: 0; background: none; accent-color: var(--bs-navy);
 }
+
+/* results: hairline-separated, context line / Georgia navy title / ink excerpt */
+#search-panel .pagefind-ui__result { display: block; padding: 1.05rem 0 1.15rem; border: 0; border-top: 1px solid var(--bs-rule); }
+#search-panel .pagefind-ui__result:last-of-type { border-bottom: 0; }
+#search-panel .pagefind-ui__result-inner { margin-top: 0; }
+#search-panel .pagefind-ui__result-thumb { margin: 0 0.9rem 0 0; }
+#search-panel .pagefind-ui__result-thumb:not(:has(img)) { display: none; }   /* thumbnails only for gallery results */
+#search-panel .pagefind-ui__result:has(.pagefind-ui__result-thumb img) { display: flex; align-items: flex-start; }
+#search-panel .pagefind-ui__result-thumb { max-width: 72px; }
+#search-panel .search-context { margin: 0 0 0.1rem; }
+#search-panel .pagefind-ui__result-title { font-family: Georgia, 'Times New Roman', serif; font-size: 1.05rem; font-weight: 600; line-height: 1.3; }
+#search-panel .pagefind-ui__result-title .pagefind-ui__result-link { color: var(--bs-navy); text-decoration: none; }
+#search-panel .pagefind-ui__result-title .pagefind-ui__result-link:hover { text-decoration: underline; text-underline-offset: 2px; }
+#search-panel .pagefind-ui__result-excerpt {
+  min-width: 0; margin-top: 0.25rem; font-family: Georgia, 'Times New Roman', serif; font-size: 0.9rem; line-height: 1.5; color: var(--ink);
+}
+#search-panel mark { background: var(--tint); color: var(--bs-navy); padding: 0 0.1em; border-radius: 0; }
+/* sub-results: indented under a light guide line (as the sidebar's sub-sections) */
+#search-panel .pagefind-ui__result-nested { padding: 0.5rem 0 0 0.8rem; margin-left: 0.1rem; border-left: 1px solid var(--bs-rule); }
+#search-panel .pagefind-ui__result-nested .pagefind-ui__result-link { font-size: 0.9rem; color: var(--bs-navy); font-family: Georgia, 'Times New Roman', serif; }
+#search-panel .pagefind-ui__result-nested .pagefind-ui__result-link::before { content: none; }
+#search-panel .pagefind-ui__result-tags { display: none; }
+#search-panel .pagefind-ui__button {
+  margin-top: 1rem; height: auto; padding: 0.4rem 0; border: 0; background: none; color: var(--bs-navy); font: 600 0.8rem system-ui, sans-serif; cursor: pointer;
+}
+#search-panel .pagefind-ui__button:hover { text-decoration: underline; background: none; color: var(--bs-navy); }
 
 /* ── Homepage ───────────────────────────────────────────────────────── */
 .home-hero {
@@ -706,14 +774,6 @@ body:has(.home-intro) > main { padding-top: 2rem; }
 /* Body text column is set in em (width of the body font), not the ch unit, so a line holds
    ~70-75 characters of average body text (measured on real paragraphs). Other pages stay at 72ch.
    --book-measure is the text width; the 3rem is main's side padding. */
-.book-layout {
-  --book-measure: 33.8em;
-  --bs-ink: #3a3e44;        /* 10.3:1 on the page background */
-  --bs-ink-2: #454a51;      /* sub-sections, 8.6:1 */
-  --bs-mute: #686c73;       /* numbers + sector labels, 5.0:1 */
-  --bs-navy: #1E3A5F;       /* hover + current page only */
-  --bs-rule: #e1e5ea;
-}
 .book-content > main { max-width: calc(var(--book-measure) + 3rem); padding-top: 2rem; }
 
 /* ≥1024px: the sidebar is anchored to the left edge of the viewport; the content column is
@@ -826,7 +886,7 @@ body:has(.home-intro) > main { padding-top: 2rem; }
   .book-sidebar { padding: 0.75rem 1.5rem 0; font-size: 0.9rem; }
   .book-sidebar__toggle {
     display: inline-flex; align-items: center; gap: 0.5rem;
-    font: inherit; font-weight: 600; color: #1a4a7a;
+    font: inherit; font-weight: 600; color: #1a4a7a; text-align: left;
     background: #fff; border: 1px solid #c9d3df; border-radius: 4px; padding: 0.45rem 0.8rem; cursor: pointer;
   }
   .book-sidebar__burger { display: inline-flex; flex-direction: column; gap: 3px; }
