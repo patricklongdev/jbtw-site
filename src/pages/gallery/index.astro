@@ -12,9 +12,9 @@ function imageUrl(sectionId: string, filename: string): string {
 
   <nav aria-label="Gallery sections" class="gallery-nav" data-pagefind-ignore>
     {data.sections.map(section => (
-      <a href={`#${section.id}`}>{section.title}</a>
+      <><a href={`#${section.id}`}>{section.title}</a>{' '}<span aria-hidden="true">·</span>{' '}</>
     ))}
-    <a href="/gallery/video/">Video</a>
+    <a href="/gallery/video/">Video →</a>
   </nav>
 
   {data.sections.map(section => (
