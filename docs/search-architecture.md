@@ -14,7 +14,7 @@ build hardened so a stale index can never ship.
 - **Opens** from the nav magnifier (`#search-toggle`) or Ctrl/Cmd+K. **Closes** from the icon, the backdrop,
   the shortcut, or Escape (also from inside the input or a filter). Focus returns to the icon.
 - **One filter**, "Source": Justice Behind the Walls, Prisoners of Isolation, Case law, Appendices & reports,
-  Resources. Each result shows a context line (e.g. "Justice Behind the Walls · Sector 2 · Chapter 3").
+  Site pages. Each result shows a context line (e.g. "Justice Behind the Walls · Sector 2 · Chapter 3").
 
 ## Diagram
 
@@ -58,7 +58,7 @@ Pagefind only indexes pages that contain `data-pagefind-body` once any page does
 | Case law | `<article>` in `resources/case-law/[slug]` | Case law | Case law |
 | Appendices | `<article>` in `resources/appendices/[slug]` | Appendices & reports | Appendix A/B/C |
 | Arbour Report sections | `<article>` in `resources/arbour-report/[slug]` | Appendices & reports | Arbour Report |
-| About, Resources, newsletter, Gallery | `<main>` via `search` prop | Resources | About / Resources / Gallery |
+| About, Resources, newsletter, Gallery | `<main>` via `search` prop | Site pages | About / Resources / Gallery |
 
 **Not indexed (no attribute):** both books' contents pages, both subject indexes, the home page, contact,
 the case-law and Arbour index pages. Subject indexes would swamp results with term lists.
@@ -69,6 +69,10 @@ footnote back-links (`↩`) and footnote reference markers (`[n]`, added in `syn
 with no intro text therefore indexes only its title.
 
 **Metadata.** The result title is the page `<h1>`, so the display dash rules (– and —) carry into results.
+The `<h1>` stays in the indexed content on purpose: marking it `data-pagefind-ignore` with
+`data-pagefind-meta="title"` (tried 2026-12-01) cleaned the excerpts but made title-match queries rank worse
+("Big Scoop" and "McCann" no longer put the chapter page first) and dropped the 6 chapter pages that have only
+a title and a list, so it was reverted.
 `data-pagefind-meta="context:…"` provides the context line. The gallery's first image is marked
 `image[src], image_alt[alt]`, so gallery results are the only ones with a thumbnail; the UI's empty
 thumbnail placeholder is hidden for everything else in CSS. Gallery section headings carry their ids so
