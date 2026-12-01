@@ -68,11 +68,42 @@ Canonical production host is **https://www.justicebehindthewalls.net** (matches 
 - [ ] **Apex → www redirect:** `justicebehindthewalls.net` → `https://www.justicebehindthewalls.net` (301, keep
       path + query so old `book.asp?cid=` links work through both hops-free: apex redirect, then the Worker's own 301).
       Until that exists the bare domain is "non-canonical" and gets noindex.
-- [ ] **DNS control:** confirm who controls the registrar and DNS for justicebehindthewalls.net (it is on the legacy
-      ASP host today); get access, lower TTLs ahead of the move, decide whether DNS moves to Cloudflare.
+- [ ] **DNS control:** confirm who controls the registrar (Network Solutions) and DNS (NetNation) for justicebehindthewalls.net;
+      get access, lower TTLs ahead of the move, decide whether DNS moves to Cloudflare. **Email lives on this domain; see the DNS inventory below.**
 - [ ] **Domain move:** attach `www.justicebehindthewalls.net` as a custom domain on the `jbtw-site` Worker, point DNS,
       retire the old host. Then verify: no `X-Robots-Tag` on www, `noindex, nofollow` on workers.dev and previews;
       spot-check old URLs (`/book.asp?cid=25`, `/01_about_00.html`, `/05_resources_pop.asp?...`) end on 200 in one hop.
+#### DNS inventory (queried 2026-12-01 against the live NetNation name servers `w.dns.netnation.com` / `x.dns.netnation.com`)
+Registrar: Network Solutions (created 2001-08-03, expires 2028-08-03, clientTransferProhibited, DNSSEC unsigned).
+The registrar's whois lists NS1/NS2.NETNATION.COM, but the live delegation (and public resolvers) answer with
+`w.dns.netnation.com` and `x.dns.netnation.com` (SOA `ns1.netnation.com`, serial 2026061808) — confirm which is authoritative
+in the registrar panel before changing anything.
+
+| Name | Type | Value |
+|---|---|---|
+| `justicebehindthewalls.net` | A | `64.40.102.100` (NetNation web host; serves the old site) |
+| `www` | CNAME | `justicebehindthewalls.net.` |
+| `justicebehindthewalls.net` | MX | `10 mail.justicebehindthewalls.net.` |
+| `justicebehindthewalls.net` | TXT | `v=spf1 include:mfg.siteprotect.com ~all` (the include lists SiteProtect IPs: 64.41.126.152/31, 64.26.60.150/31, .129, .153, 64.26.60.160/27, .248) |
+| `mail` | A | `64.26.60.153` (SiteProtect inbound mail gateway: answers SMTP on 25 as `se02.mfg.siteprotect.com`, Exim) |
+| `smtp`, `pop` | A | `64.26.60.219` (mailbox server `pop3.csee.onr.siteprotect.com`: POP3 110/995, IMAP 143/993, submission 587; SMTP 25/587 refuse unauthenticated use) |
+| `ftp` | CNAME | `justicebehindthewalls.net.` (so it points at the web host) |
+
+Not present: AAAA, apex CNAME, SRV, CAA, wildcard, `webmail`, `pop3`, `imap`, `autodiscover`, `autoconfig`, `ns1`, `ns2`, `mx`,
+`_dmarc`, and the common DKIM selectors (default, google, selector1/2, k1, mail, s1). Names checked: apex, www, mail, webmail, ftp,
+smtp, pop, pop3, imap, autodiscover, autoconfig, ns1, ns2, mx, cpanel, admin, blog, m, dev, staging, `_dmarc`, 7 DKIM selectors.
+
+**Does the domain receive email? Yes (as far as DNS and SMTP show).** MX points to `mail.justicebehindthewalls.net`, a live
+Network Solutions / SiteProtect mail gateway, and mailboxes are reachable at `pop`/`smtp` (POP3/IMAP/submission respond). No mail was
+sent to verify delivery, so find out which mailboxes are actually used before cutover.
+Implications for the move:
+- Moving DNS away from NetNation, or pointing the apex/www at Cloudflare, must **keep the MX, SPF TXT, `mail`, `smtp`, `pop`
+  records exactly as they are**, or email stops. Only the web records change: apex A → redirect/Cloudflare, `www` → the Worker.
+- `ftp` points at the web host; drop it deliberately at cutover.
+- No DMARC/DKIM exists; consider adding DMARC (`p=none` to start) after the move.
+- Cloudflare custom domains need the apex and `www` records managed in Cloudflare DNS (or a CNAME target on the current provider);
+  decide whether to move the whole zone (copy all records above first) or only change the two web records at NetNation.
+
 - [ ] After launch: add a sitemap / robots.txt (none yet), confirm search indexing of www, watch for 404s.
 - [x] `book-nav` merged to `main` in both repos (2026-12-01).
 
