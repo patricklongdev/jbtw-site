@@ -57,7 +57,24 @@
           resetStyles: false,
           translations: TRANSLATIONS,
           // keep each result's context line (data-pagefind-meta="context:…") so it can be shown above the title
-          processResult: (r: any) => { if (r.meta?.context) contextByUrl.set(new URL(r.url, location.origin).pathname, r.meta.context); return r; },
+          processResult: (r: any) => {
+            if (r.meta?.context) contextByUrl.set(new URL(r.url, location.origin).pathname, r.meta.context);
+            // display only: the page <h1> is part of the indexed text, so excerpts often start with the title the result already shows
+            const trim = (excerpt: string, titles: string[]) => {
+              for (const t of titles) {
+                if (!t) continue;
+                const gap = '(?:<[^>]+>|\\s)*';
+                const rx = new RegExp('^' + gap + [...t].filter((c) => !/\s/.test(c)).map((c) => c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join(gap) + gap + '[\\s.:\u2013\u2014-]*', 'i');
+                const out = excerpt.replace(rx, '');
+                if (out !== excerpt && out.replace(/<[^>]+>/g, '').trim().length > 3) return out;
+              }
+              return excerpt;
+            };
+            const pageTitle = String(r.meta?.title || '').trim();
+            if (r.excerpt) r.excerpt = trim(r.excerpt, [pageTitle]);
+            for (const sr of r.sub_results || []) if (sr.excerpt) sr.excerpt = trim(sr.excerpt, [pageTitle, String(sr.title || '').trim()]);
+            return r;
+          },
         });
         addContextLines();
         focusInput();
