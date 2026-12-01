@@ -7,14 +7,16 @@ const books = [
     year: '2002',
     publisher: 'Douglas & McIntyre',
     title: 'Justice behind the Walls',
+    subtitle: 'Human Rights in Canadian Prisons',
     url: '/publications/justice-behind-the-walls/',
     start: '/publications/justice-behind-the-walls/introduction/',
-    text: 'Over two centuries later, Michael Jackson, Queen’s Counsel, law professor and human rights advocate, gives us Justice behind the Walls, a compelling, compassionate and at times harrowing account of the state of justice in Canadian prisons.',
+    text: "Weaving together the threads of correctional history, penal philosophy, landmark court decisions, the Charter of Rights and Freedoms and legislative change, Justice behind the Walls describes the reality of reform against the backdrop of Jackson's years of observing disciplinary hearings and segregation review boards in federal penitentiaries and draws on hundreds of hours of interviews with prisoners, wardens and correctional staff.",
   },
   {
     year: '1983',
     publisher: 'University of Toronto Press',
-    title: 'Prisoners of Isolation: Solitary Confinement in Canada',
+    title: 'Prisoners of Isolation',
+    subtitle: 'Solitary Confinement in Canada',
     url: '/publications/prisoners-of-isolation/',
     start: '/publications/prisoners-of-isolation/introduction/',
     text: 'First published in 1983, Prisoners of Isolation charts the history of the Penitentiary as an institution of punishment, the role of solitary confinement as the centre-piece of penitentiary discipline, first in Europe, then in America, and the influence of this history on the Canadian penitentiary.',
@@ -46,6 +48,7 @@ const books = [
       <article class="home-teaser">
         <p class="chapter-label">Book · {b.year}<span class="home-teaser__pub"> · {b.publisher}</span></p>
         <h2 class="home-teaser__title"><a href={b.url}>{b.title}</a></h2>
+        <p class="home-teaser__sub">{b.subtitle}</p>
         <p class="home-teaser__text">{b.text}</p>
         <p class="home-teaser__links"><a href={b.url}>Contents</a> <span aria-hidden="true">·</span> <a href={b.start}>Start reading</a></p>
       </article>

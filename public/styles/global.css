@@ -497,21 +497,23 @@ body:has(.home-intro) > main { max-width: 60rem; padding-top: 3rem; padding-bott
 .home-intro { max-width: calc(var(--book-measure) + 3rem); margin: 0 auto; padding: 0 0 3rem; }
 .home-intro p:not(.chapter-label) { margin-bottom: 1rem; }
 .home-more { font-family: system-ui, sans-serif; font-size: 0.9rem; }
-.home-more a { color: var(--bs-navy); }
+.home-more a, .home-more a:visited, .home-teaser__links a, .home-teaser__links a:visited { color: #1E3A5F; text-decoration: none; }
+.home-more a:hover, .home-teaser__links a:hover { color: #0d2d4f; text-decoration: underline; text-underline-offset: 2px; }
 .home-teasers { display: block; border-top: 1px solid var(--bs-rule); border-bottom: 1px solid var(--bs-rule); }
 .home-teaser { padding: 2.25rem 0; }
 .home-teaser + .home-teaser { border-top: 1px solid var(--bs-rule); }
 .home-teaser .chapter-label { margin-bottom: 0.35rem; }
-.home-teaser__title { font: 700 1.5rem/1.3 Georgia, 'Times New Roman', serif; margin: 0 0 0.75rem; }
+.home-teaser__title { font: 700 1.5rem/1.3 Georgia, 'Times New Roman', serif; margin: 0 0 0.2rem; }
+.home-teaser__sub { font-size: 1rem; line-height: 1.4; color: var(--bs-mute); margin: 0 0 0.85rem; }
 .home-teaser__title a, .home-teaser__title a:visited { color: var(--bs-navy); text-decoration: none; }
 .home-teaser__title a:hover { text-decoration: underline; }
 .home-teaser__text { font-size: 0.95rem; color: var(--bs-ink); margin-bottom: 1rem; }
 .home-teaser__links { font-family: system-ui, sans-serif; font-size: 0.875rem; margin: 0; }
-.home-teaser__links a { color: var(--bs-navy); }
 .home-teaser__links span { margin: 0 0.4rem; color: var(--bs-mute); }
 @media (min-width: 1024px) {
   .home-teasers { display: grid; grid-template-columns: 1fr 1fr; }
-  .home-teaser { padding: 2.5rem 2.5rem 2.5rem 0; }
+  .home-teaser { padding: 2.5rem 2.5rem 2.5rem 0; display: flex; flex-direction: column; }
+  .home-teaser__links { margin-top: auto; padding-top: 0.25rem; }
   .home-teaser + .home-teaser { border-top: 0; border-left: 1px solid var(--bs-rule); padding: 2.5rem 0 2.5rem 2.5rem; }
 }
 .home-sections { margin-top: 2.5rem; text-align: center; font-family: system-ui, -apple-system, sans-serif; font-size: 0.85rem; color: var(--bs-mute); }
