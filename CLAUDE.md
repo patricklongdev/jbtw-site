@@ -249,7 +249,7 @@ Not done / needs decisions:
 
 ## Visual regression (run on every branch)
 `scripts/visual-regression.mjs` (dev deps: `playwright-core`, `pixelmatch`, `pngjs`; uses the system Chrome, or `CHROME_PATH`) screenshots 17 pages
-at 1440 and 390 px (home, Publications, both contents pages, a chapter with an intro, a chapter with "In this chapter" only, a sub-section with
+at 1440 and 390 px, each in light and in dark (`prefers-color-scheme: dark` emulated; dark files end in `-dark.png`) (home, Publications, both contents pages, a chapter with an intro, a chapter with "In this chapter" only, a sub-section with
 footnotes, a sub-section with a restored note, an appendix, a case-law page, the Arbour Report, Resources, Gallery landing, a gallery section, the
 video page, About, Contact, plus the book sidebar drawer open at 390) and compares two runs. Full pages are capped at 4500 px.
 ```
@@ -265,6 +265,15 @@ changed, with whether the change was intended**; look at the diff images, not on
 Appendix legislative-text indentation (`.appendix …`, `.leg-1/2/3`), because a slice of `global.css` was replaced between two markers.
 Both pages looked broken in production until the next branch restored them. When a diff removes lines of `global.css`, read every removed
 selector and confirm it was meant to go (`git show <sha> -- public/styles/global.css | grep '^-'`).
+
+## Colour tokens and dark mode
+Every colour in `public/styles/global.css` is a custom property defined once in `:root` (light values) and overridden in a single
+`@media (prefers-color-scheme: dark)` block; no hex/rgba literals are used below the token block, so new CSS must use a token (add one
+if needed, with both values). Dark mode follows the system setting (no toggle): paper `#16181D`, text `#E6E3DC`, accent/links `#7BAFD4`
+(hover `#A9CDE6`), hairlines `#2E323A`/`#353A43`, form borders `#727882` (4.0:1). Photos, video posters and the hero are never altered; the
+hero overlay and title colours are fixed tokens (`--hero-*`). The wordmark has a dark variant (`public/jbtw-logo-dark.svg`, chosen with
+`<picture>` in `SiteNav.astro`). The browser's default `<hr>` is re-coloured in the dark block. There is no `404.astro`, so 404s are the
+host's plain default page and are not themed.
 
 ## Copy rule (site text)
 Site text comes **only** from (a) the archive, quoted exactly; (b) verified bibliographic facts (title, subtitle, publisher, year, ISBN);

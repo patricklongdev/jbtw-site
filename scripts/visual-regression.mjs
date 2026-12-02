@@ -5,7 +5,8 @@
  *   node scripts/visual-regression.mjs shoot <baseUrl> <outDir>
  *   node scripts/visual-regression.mjs compare <baselineDir> <candidateDir> [--threshold 0.1] [--fail]
  *
- * `shoot` writes <outDir>/<page>-<width>.png (full page, capped at MAX_HEIGHT so long chapters stay comparable).
+ * `shoot` writes <outDir>/<page>-<width>.png (light) and <page>-<width>-dark.png (prefers-color-scheme: dark emulated),
+ * full page, capped at MAX_HEIGHT so long chapters stay comparable.
  * `compare` lists every shot whose differing pixels exceed --threshold (percent of the image, default 0.1), writes diff
  * images to <candidateDir>/diff/ and a summary to <candidateDir>/diff/summary.md. A shot that exists in only one
  * run, or whose height changed, is always listed. With --fail the exit code is 1 when anything is listed.
@@ -21,6 +22,7 @@ import { join, resolve } from 'node:path';
 
 const MAX_HEIGHT = 4500;
 const WIDTHS = [1440, 390];
+const SCHEMES = ['light', 'dark'];
 const CHAPTER = '/publications/justice-behind-the-walls/sector-3/bringing-justice-to-the-disciplinary-process/';
 
 // name → path. Chosen to cover each page template and every stylesheet area.
@@ -64,28 +66,29 @@ async function shoot(base, outDir) {
     headless: true,
   });
   let n = 0;
-  for (const width of WIDTHS) {
-    const ctx = await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
-    const page = await ctx.newPage();
-    const list = width === 390 ? [...PAGES, DRAWER] : PAGES;
-    for (const [name, path] of list) {
-      const res = await page.goto(base.replace(/\/$/, '') + path, { waitUntil: 'load' });
-      if (!res || res.status() >= 400) console.warn(`  ! ${name} @${width}: HTTP ${res?.status()}`);
-      await settle(page);
-      if (name === 'sub-drawer-open') {
-        await page.click('.book-sidebar__toggle');
-        await page.waitForTimeout(300);
-        await page.screenshot({ path: join(outDir, `${name}-${width}.png`) });
-      } else {
-        const h = await page.evaluate(() => document.documentElement.scrollHeight);
-        await page.screenshot({
-          path: join(outDir, `${name}-${width}.png`), fullPage: true,
-          clip: { x: 0, y: 0, width, height: Math.min(h, MAX_HEIGHT) },
-        });
+  for (const scheme of SCHEMES) {
+    const suffix = scheme === 'dark' ? '-dark' : '';
+    for (const width of WIDTHS) {
+      const ctx = await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: 1, reducedMotion: 'reduce', colorScheme: scheme });
+      const page = await ctx.newPage();
+      const list = width === 390 ? [...PAGES, DRAWER] : PAGES;
+      for (const [name, path] of list) {
+        const res = await page.goto(base.replace(/\/$/, '') + path, { waitUntil: 'load' });
+        if (!res || res.status() >= 400) console.warn(`  ! ${name} @${width} ${scheme}: HTTP ${res?.status()}`);
+        await settle(page);
+        const file = join(outDir, `${name}-${width}${suffix}.png`);
+        if (name === 'sub-drawer-open') {
+          await page.click('.book-sidebar__toggle');
+          await page.waitForTimeout(300);
+          await page.screenshot({ path: file });
+        } else {
+          const h = await page.evaluate(() => document.documentElement.scrollHeight);
+          await page.screenshot({ path: file, fullPage: true, clip: { x: 0, y: 0, width, height: Math.min(h, MAX_HEIGHT) } });
+        }
+        n++;
       }
-      n++;
+      await ctx.close();
     }
-    await ctx.close();
   }
   await browser.close();
   console.log(`Wrote ${n} screenshots to ${resolve(outDir)}`);
