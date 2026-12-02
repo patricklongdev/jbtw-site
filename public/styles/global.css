@@ -704,7 +704,12 @@ body:has(.gallery-rows) > main, body:has(.gallery-index) > main { max-width: 56r
 .gallery-pager { margin-top: 3rem; }
 
 /* Landing page */
-.gallery-index { display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--bs-rule); margin-top: 2rem; }
+.gallery-intro { max-width: var(--book-measure); margin: 1.25rem 0 0; }
+.gallery-intro p { margin-bottom: 0.9rem; }
+.gallery-intro a, .gallery-intro a:visited { color: #1E3A5F; text-decoration: none; }
+.gallery-intro a:hover { color: #0d2d4f; text-decoration: underline; text-underline-offset: 2px; }
+.gallery-intro .gallery-intro__credit { font-family: system-ui, -apple-system, sans-serif; font-size: 0.8rem; line-height: 1.5; color: var(--bs-mute); margin-bottom: 0; }
+.gallery-index { display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--bs-rule); margin-top: 2.5rem; }
 .gallery-index__item { display: flex; align-items: center; gap: 1.5rem; padding: 1.5rem 0; border-bottom: 1px solid var(--bs-rule); text-decoration: none; color: inherit; }
 .gallery-index__item img { display: block; height: 160px; width: auto; max-width: 45%; flex: none; }
 .gallery-index__text { display: flex; flex-direction: column; gap: 0.2rem; }
