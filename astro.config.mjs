@@ -1,8 +1,10 @@
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
+import rehypeVerse from './src/lib/rehype-verse.mjs';
 
 export default defineConfig({
   integrations: [mdx()],
+  markdown: { rehypePlugins: [rehypeVerse] },
   // Canonical origin (used for absolute URLs in BreadcrumbList JSON-LD). The production
   // host after cutover (www; the bare domain redirects to it); staging still serves from workers.dev.
   site: 'https://www.justicebehindthewalls.net',

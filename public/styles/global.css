@@ -286,6 +286,14 @@ blockquote {
   color: var(--text-2);
 }
 
+/* A quotation inside a quotation: indented further (and its own bar). */
+blockquote blockquote { margin: 1rem 0 1rem 1rem; }
+
+/* Verse (poetry): lines break where the author broke them, left-aligned, a little extra space between stanzas. */
+blockquote.verse { text-align: left; line-height: 1.5; }
+blockquote.verse p { margin-bottom: 1.25rem; }
+blockquote.verse p:last-child { margin-bottom: 0; }
+
 ol, ul {
   padding-left: 1.5rem;
   margin-bottom: 1rem;

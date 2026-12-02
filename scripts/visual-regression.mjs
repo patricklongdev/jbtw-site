@@ -42,9 +42,15 @@ export const PAGES = [
   ['resources', '/resources/'],
   ['gallery-landing', '/gallery/'],
   ['gallery-section', '/gallery/bc-penitentiary/'],
+  ['sub-verse', '/publications/justice-behind-the-walls/sector-5/the-power-to-search-and-the-protection-of-privacy/the-values-of-a-barbarian-prince/'],   // verse blockquotes (cid 221)
   ['gallery-video', '/gallery/video/'],
   ['about', '/about/'],
   ['contact', '/contact/'],
+];
+// viewport shots scrolled to an element (the full-page shots are capped at 4500px and miss these): name, path, selector
+const SCROLLED = [
+  ['scroll-verse', '/publications/justice-behind-the-walls/sector-5/the-power-to-search-and-the-protection-of-privacy/the-values-of-a-barbarian-prince/', 'blockquote.verse, blockquote:has(br)'],   // cid 221: verse
+  ['scroll-nested', '/publications/justice-behind-the-walls/sector-6/the-arbour-proposal-for-a-new-judicial-remedy/', 'blockquote blockquote'],   // cid 257: a nested quotation
 ];
 // 390 only: the book sidebar drawer, open
 const DRAWER = ['sub-drawer-open', CHAPTER + 'the-case-for-prisoner-representation/'];
@@ -86,6 +92,15 @@ async function shoot(base, outDir) {
           const h = await page.evaluate(() => document.documentElement.scrollHeight);
           await page.screenshot({ path: file, fullPage: true, clip: { x: 0, y: 0, width, height: Math.min(h, MAX_HEIGHT) } });
         }
+        n++;
+      }
+      for (const [name, path, sel] of SCROLLED) {
+        if (!sel) continue;
+        await page.goto(base.replace(/\/$/, '') + path, { waitUntil: 'load' });
+        await settle(page);
+        await page.evaluate((q) => { const e = document.querySelector(q); if (e) { e.scrollIntoView({ block: 'start' }); window.scrollBy(0, -20); } }, sel);
+        await page.waitForTimeout(150);
+        await page.screenshot({ path: join(outDir, `${name}-${width}${suffix}.png`) });
         n++;
       }
       await ctx.close();

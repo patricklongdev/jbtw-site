@@ -300,7 +300,7 @@ Not done / needs decisions:
   `run_worker_first`.
 
 ## Visual regression (run on every branch)
-`scripts/visual-regression.mjs` (dev deps: `playwright-core`, `pixelmatch`, `pngjs`; uses the system Chrome, or `CHROME_PATH`) screenshots 18 pages (74 shots; `sub-photos` is a page with photo widgets, its first 4500px show the static one)
+`scripts/visual-regression.mjs` (dev deps: `playwright-core`, `pixelmatch`, `pngjs`; uses the system Chrome, or `CHROME_PATH`) screenshots 19 pages (78 shots; `sub-verse` is a page with verse blockquotes, cid 221; `sub-photos` is a page with photo widgets, its first 4500px show the static one)
 at 1440 and 390 px, each in light and in dark (`prefers-color-scheme: dark` emulated; dark files end in `-dark.png`) (home, Publications, both contents pages, a chapter with an intro, a chapter with "In this chapter" only, a sub-section with
 footnotes, a sub-section with a restored note, an appendix, a case-law page, the Arbour Report, Resources, Gallery landing, a gallery section, the
 video page, About, Contact, plus the book sidebar drawer open at 390) and compares two runs. Full pages are capped at 4500 px.
@@ -371,3 +371,7 @@ was deleted; it is simply not built, linked or redirected-to. To bring it back:
   "Annual Report of the Correctional Investigator" 6 (36 title strings in all; found by comparing italic and plain occurrences in `output/mdx`).
 - cid 12 ("Beyond the Ken of the Courts"): "(R.S.C. 1970 c.10 (2d Supp.))charted new depths" is missing a space in the original page ("))charted"); ask whether to add one ("(2d Supp.)) charted").
 - cid 794, footnote 58: "LaJour, 5 April 1976" is the only occurrence (archive and MDX); probably Le Jour (Montreal daily); confirm.
+
+
+## Blockquotes
+Quotations are `>` blocks in the MDX. Verse is a blockquote whose lines end in a backslash (hard breaks); `src/lib/rehype-verse.mjs` adds `class="verse"` to a blockquote containing a `<br>` (left-aligned, line breaks kept, extra space between stanzas, see `blockquote.verse` in `global.css`). A quotation inside a quotation is a nested blockquote (`blockquote blockquote`, extra indent). No bold inside quotations from quoteLeg-family paragraphs (the old CSS bolded them; the book text does not).
