@@ -1,0 +1,135 @@
+#!/usr/bin/env node
+/**
+ * Visual regression check: screenshot a set of representative pages at 1440 and 390 px, then compare two runs.
+ *
+ *   node scripts/visual-regression.mjs shoot <baseUrl> <outDir>
+ *   node scripts/visual-regression.mjs compare <baselineDir> <candidateDir> [--threshold 0.1] [--fail]
+ *
+ * `shoot` writes <outDir>/<page>-<width>.png (full page, capped at MAX_HEIGHT so long chapters stay comparable).
+ * `compare` lists every shot whose differing pixels exceed --threshold (percent of the image, default 0.1), writes diff
+ * images to <candidateDir>/diff/ and a summary to <candidateDir>/diff/summary.md. A shot that exists in only one
+ * run, or whose height changed, is always listed. With --fail the exit code is 1 when anything is listed.
+ *
+ * Browser: the system Chrome (playwright-core has no bundled browser). Set CHROME_PATH to use another one.
+ * See CLAUDE.md "Visual regression" for the workflow (baseline = production).
+ */
+import { chromium } from 'playwright-core';
+import { PNG } from 'pngjs';
+import pixelmatch from 'pixelmatch';
+import { mkdirSync, readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+
+const MAX_HEIGHT = 4500;
+const WIDTHS = [1440, 390];
+const CHAPTER = '/publications/justice-behind-the-walls/sector-3/bringing-justice-to-the-disciplinary-process/';
+
+// name → path. Chosen to cover each page template and every stylesheet area.
+export const PAGES = [
+  ['home', '/'],
+  ['publications', '/publications/'],
+  ['contents-jbtw', '/publications/justice-behind-the-walls/'],
+  ['contents-poi', '/publications/prisoners-of-isolation/'],
+  ['chapter-with-intro', '/publications/justice-behind-the-walls/sector-1/corrections-the-courts-and-the-constitution/'],
+  ['chapter-list-only', CHAPTER],
+  ['sub-footnotes', '/publications/justice-behind-the-walls/sector-1/corrections-the-courts-and-the-constitution/the-charter-of-rights-and-freedoms/'],
+  ['sub-restored-note', CHAPTER + 'the-case-for-prisoner-representation/'],
+  ['appendix', '/resources/appendices/appendix-a/'],
+  ['case-law', '/resources/case-law/martineau/'],
+  ['arbour', '/resources/arbour-report/'],
+  ['resources', '/resources/'],
+  ['gallery-landing', '/gallery/'],
+  ['gallery-section', '/gallery/bc-penitentiary/'],
+  ['gallery-video', '/gallery/video/'],
+  ['about', '/about/'],
+  ['contact', '/contact/'],
+];
+// 390 only: the book sidebar drawer, open
+const DRAWER = ['sub-drawer-open', CHAPTER + 'the-case-for-prisoner-representation/'];
+
+async function settle(page) {
+  await page.addStyleTag({ content: '*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}' });
+  await page.evaluate(async () => {
+    for (const img of document.images) img.loading = 'eager';
+    await Promise.all([...document.images].map((i) => (i.complete ? 1 : new Promise((r) => { i.onload = i.onerror = r; }))));
+    if (document.fonts?.ready) await document.fonts.ready;
+  });
+  await page.waitForTimeout(250);
+}
+
+async function shoot(base, outDir) {
+  mkdirSync(outDir, { recursive: true });
+  const browser = await chromium.launch({
+    executablePath: process.env.CHROME_PATH || undefined,
+    channel: process.env.CHROME_PATH ? undefined : 'chrome',
+    headless: true,
+  });
+  let n = 0;
+  for (const width of WIDTHS) {
+    const ctx = await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
+    const page = await ctx.newPage();
+    const list = width === 390 ? [...PAGES, DRAWER] : PAGES;
+    for (const [name, path] of list) {
+      const res = await page.goto(base.replace(/\/$/, '') + path, { waitUntil: 'load' });
+      if (!res || res.status() >= 400) console.warn(`  ! ${name} @${width}: HTTP ${res?.status()}`);
+      await settle(page);
+      if (name === 'sub-drawer-open') {
+        await page.click('.book-sidebar__toggle');
+        await page.waitForTimeout(300);
+        await page.screenshot({ path: join(outDir, `${name}-${width}.png`) });
+      } else {
+        const h = await page.evaluate(() => document.documentElement.scrollHeight);
+        await page.screenshot({
+          path: join(outDir, `${name}-${width}.png`), fullPage: true,
+          clip: { x: 0, y: 0, width, height: Math.min(h, MAX_HEIGHT) },
+        });
+      }
+      n++;
+    }
+    await ctx.close();
+  }
+  await browser.close();
+  console.log(`Wrote ${n} screenshots to ${resolve(outDir)}`);
+}
+
+function readPng(file) { return PNG.sync.read(readFileSync(file)); }
+
+function compare(baseDir, candDir, threshold, fail) {
+  const diffDir = join(candDir, 'diff');
+  mkdirSync(diffDir, { recursive: true });
+  const names = (d) => new Set(readdirSync(d).filter((f) => f.endsWith('.png')));
+  const A = names(baseDir), B = names(candDir);
+  const all = [...new Set([...A, ...B])].sort();
+  const rows = [];
+  for (const f of all) {
+    if (!A.has(f) || !B.has(f)) { rows.push({ f, note: A.has(f) ? 'missing in candidate' : 'new in candidate', pct: 100 }); continue; }
+    const a = readPng(join(baseDir, f)), b = readPng(join(candDir, f));
+    const w = Math.max(a.width, b.width), h = Math.max(a.height, b.height);
+    const pad = (img) => { const o = new PNG({ width: w, height: h }); o.data.fill(255); PNG.bitblt(img, o, 0, 0, img.width, img.height, 0, 0); return o; };
+    const pa = pad(a), pb = pad(b), diff = new PNG({ width: w, height: h });
+    const bad = pixelmatch(pa.data, pb.data, diff.data, w, h, { threshold: 0.1 });
+    const pct = (bad / (w * h)) * 100;
+    const sizeNote = a.height !== b.height ? ` (height ${a.height} → ${b.height})` : '';
+    if (pct > threshold || sizeNote) {
+      writeFileSync(join(diffDir, f), PNG.sync.write(diff));
+      rows.push({ f, pct, note: `${bad} px differ${sizeNote}` });
+    }
+  }
+  rows.sort((x, y) => y.pct - x.pct);
+  const lines = rows.length
+    ? rows.map((r) => `- ${r.f.replace('.png', '')}: ${r.pct.toFixed(2)}% — ${r.note}  (diff/${r.f})`)
+    : ['No page differs by more than the threshold.'];
+  const head = `Visual comparison: ${all.length} shots, threshold ${threshold}% — ${rows.length} changed`;
+  console.log(head + '\n' + lines.join('\n'));
+  writeFileSync(join(diffDir, 'summary.md'), `# ${head}\n\n${lines.join('\n')}\n`);
+  if (fail && rows.length) process.exit(1);
+}
+
+const [cmd, ...rest] = process.argv.slice(2);
+if (cmd === 'shoot' && rest.length >= 2) await shoot(rest[0], rest[1]);
+else if (cmd === 'compare' && rest.length >= 2) {
+  const t = rest.indexOf('--threshold');
+  compare(rest[0], rest[1], t >= 0 ? parseFloat(rest[t + 1]) : 0.1, rest.includes('--fail'));
+} else {
+  console.log('Usage:\n  node scripts/visual-regression.mjs shoot <baseUrl> <outDir>\n  node scripts/visual-regression.mjs compare <baselineDir> <candidateDir> [--threshold 0.1] [--fail]');
+  process.exit(cmd ? 1 : 0);
+}

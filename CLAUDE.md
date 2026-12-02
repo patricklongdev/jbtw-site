@@ -247,6 +247,25 @@ Not done / needs decisions:
 - Launch: domain move, apex→www redirect, DNS control (checklist above); Workers free-plan request limit with
   `run_worker_first`.
 
+## Visual regression (run on every branch)
+`scripts/visual-regression.mjs` (dev deps: `playwright-core`, `pixelmatch`, `pngjs`; uses the system Chrome, or `CHROME_PATH`) screenshots 17 pages
+at 1440 and 390 px (home, Publications, both contents pages, a chapter with an intro, a chapter with "In this chapter" only, a sub-section with
+footnotes, a sub-section with a restored note, an appendix, a case-law page, the Arbour Report, Resources, Gallery landing, a gallery section, the
+video page, About, Contact, plus the book sidebar drawer open at 390) and compares two runs. Full pages are capped at 4500 px.
+```
+npm run build && npx astro preview --port 4321 &            # or use the branch's preview URL
+node scripts/visual-regression.mjs shoot https://jbtw-site.patrickdavidlong.workers.dev vr/production   # baseline (main in production)
+node scripts/visual-regression.mjs shoot http://localhost:4321 vr/branch
+node scripts/visual-regression.mjs compare vr/production vr/branch --threshold 0.1   # lists pages over 0.1 % differing pixels, writes vr/branch/diff/*.png
+```
+**Workflow:** on every branch, before asking for review, shoot production and the branch and run the comparison. Report **every page that
+changed, with whether the change was intended**; look at the diff images, not only the percentages. Anything unintended is fixed before review.
+`vr/` is git-ignored. Re-shoot the production baseline after each merge. The run is deterministic (two production runs differ by 0 pages).
+**Check deletions in CSS diffs.** Commit `2941c63` (gallery restructure) deleted unrelated CSS: the Contents/Index tab rules and the
+Appendix legislative-text indentation (`.appendix …`, `.leg-1/2/3`), because a slice of `global.css` was replaced between two markers.
+Both pages looked broken in production until the next branch restored them. When a diff removes lines of `global.css`, read every removed
+selector and confirm it was meant to go (`git show <sha> -- public/styles/global.css | grep '^-'`).
+
 ## Copy rule (site text)
 Site text comes **only** from (a) the archive, quoted exactly; (b) verified bibliographic facts (title, subtitle, publisher, year, ISBN);
 or (c) neutral, countable labels ("45 cases", "PDF", date ranges, photo counts). No new descriptive, evaluative or historical copy

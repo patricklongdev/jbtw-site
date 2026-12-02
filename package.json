@@ -6,13 +6,18 @@
     "dev": "node scripts/sync-content.mjs && astro dev",
     "build": "node scripts/pre-build.mjs && node scripts/sync-content.mjs && node scripts/generate-redirects.mjs && NODE_OPTIONS=--max-old-space-size=4096 astro build && pagefind --site dist && node scripts/report-search.mjs",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "vr:shoot": "node scripts/visual-regression.mjs shoot",
+    "vr:compare": "node scripts/visual-regression.mjs compare"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.0.0",
     "astro": "^5.0.0"
   },
   "devDependencies": {
-    "pagefind": "1.5.2"
+    "pagefind": "1.5.2",
+    "pixelmatch": "^8.0.0",
+    "playwright-core": "^1.65.2",
+    "pngjs": "^7.0.0"
   }
 }
