@@ -1,0 +1,47 @@
+{
+ "files": {
+  "penthouse-cell.jpg": {
+   "sha": "7274ba05cdf12e6e56c37c5087e916de80293916a57ae6de9b3012700c4a0ca4",
+   "zoomable": true,
+   "zoomRatio": 1.52,
+   "original": {
+    "width": 240,
+    "height": 365
+   },
+   "thumb": {
+    "src": "/photos/penthouse-cell-thumb.jpg",
+    "width": 158,
+    "height": 240
+   },
+   "full": {
+    "src": "/photos/penthouse-cell-full.jpg",
+    "width": 240,
+    "height": 365
+   }
+  },
+  "penthouse-range.jpg": {
+   "sha": "bdd4107e38fb8c00e74d60beba8d5a76cf82e5ed75952e6552f00f9235439b35",
+   "zoomable": false,
+   "zoomRatio": 1.4,
+   "original": {
+    "width": 365,
+    "height": 240
+   },
+   "thumb": {
+    "src": "/photos/penthouse-range-thumb.jpg",
+    "width": 260,
+    "height": 171
+   },
+   "full": {
+    "src": "/photos/penthouse-range-full.jpg",
+    "width": 365,
+    "height": 240
+   }
+  }
+ },
+ "photos": {
+  "penthouse-cell": "penthouse-cell.jpg",
+  "penthouse-corridor-114": "penthouse-range.jpg",
+  "penthouse-corridor-20": "penthouse-range.jpg"
+ }
+}

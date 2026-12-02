@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import ChapterLayout from '../../../../layouts/ChapterLayout.astro';
 import Aside from '../../../../components/Aside.astro';
+import PhotoWidget from '../../../../components/PhotoWidget.astro';
 import { getBook, neighbours } from '../../../../lib/books';
 
 export async function getStaticPaths() {
@@ -17,5 +18,5 @@ const { Content } = await render(byCid.get(cid));
 const { prev, next } = neighbours(book, sub.url);
 ---
 <ChapterLayout book={book} chapter={chapter} kind="sub" sub={sub} prev={prev} next={next}>
-  <Content components={{ AsideNote: Aside }} />
+  <Content components={{ AsideNote: Aside, PhotoWidget }} />
 </ChapterLayout>

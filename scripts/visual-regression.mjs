@@ -35,6 +35,7 @@ export const PAGES = [
   ['chapter-list-only', CHAPTER],
   ['sub-footnotes', '/publications/justice-behind-the-walls/sector-1/corrections-the-courts-and-the-constitution/the-charter-of-rights-and-freedoms/'],
   ['sub-restored-note', CHAPTER + 'the-case-for-prisoner-representation/'],
+  ['sub-photos', '/publications/justice-behind-the-walls/sector-4/administrative-segregation/mccann-v-the-queen-1975-the-cruel-and-unusual-punishment-case/'],   // photo widgets: one static, one zoomable
   ['appendix', '/resources/appendices/appendix-a/'],
   ['case-law', '/resources/case-law/martineau/'],
   ['arbour', '/resources/arbour-report/'],

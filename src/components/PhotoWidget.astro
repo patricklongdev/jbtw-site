@@ -1,0 +1,100 @@
+---
+// A photo attached to a paragraph of a book page: compact thumbnail with its caption beside it; clicking opens the full-size
+// image in a <dialog> overlay (script below). MDX: <PhotoWidget id="..." alt="..." credit="...">caption</PhotoWidget>, inserted by
+// jbtw-scraper/photos.py from photos.csv. Sizes come from src/data/photos.json (made by scripts/build-photos.mjs).
+import manifest from '../data/photos.json';
+import { smartQuotes, smartQuotesHtml } from '../lib/typography.mjs';
+const { id, alt, credit } = Astro.props;
+const file = manifest.photos[id];
+const info = file && manifest.files[file];
+if (!info) throw new Error(`PhotoWidget: no photo "${id}" in src/data/photos.json (run scripts/build-photos.mjs with the scraper folder present)`);
+if (!alt) throw new Error(`PhotoWidget "${id}": alt text is required`);
+const { thumb, full, zoomable } = info;   // zoomable: full size is >= 1.5x the thumbnail; otherwise a static figure (no link, no overlay)
+const captionHtml = smartQuotesHtml(await Astro.slots.render('default'));   // typographic quotes at render time
+const creditText = credit ? smartQuotes(credit) : '';
+---
+<figure class:list={['photo-widget', { 'photo-widget--static': !zoomable }]} data-photo={id}>
+  {zoomable ? (
+    <a class="photo-widget__link" href={full.src} data-full-width={full.width} data-full-height={full.height}>
+      <img src={thumb.src} width={thumb.width} height={thumb.height} alt={alt} loading="lazy" decoding="async" />
+    </a>
+  ) : (
+    <img class="photo-widget__img" src={thumb.src} width={thumb.width} height={thumb.height} alt={alt} loading="lazy" decoding="async" />
+  )}
+  <figcaption class="photo-widget__caption">
+    <div class="photo-widget__text" set:html={captionHtml} />
+    {creditText && <p class="photo-widget__credit">{creditText}</p>}
+  </figcaption>
+</figure>
+
+<script>
+  // One overlay per page, created on first use. Thumbnails stay plain links to the full-size image, so nothing here is needed without JavaScript.
+  const widgets = () => Array.from(document.querySelectorAll<HTMLElement>('.photo-widget:has(.photo-widget__link)'));   // static figures have no overlay
+  let dialog: HTMLDialogElement | null = null;
+  let current = 0;
+  let opener: HTMLElement | null = null;
+
+  function build(): HTMLDialogElement {
+    const d = document.createElement('dialog');
+    d.className = 'photo-overlay';
+    d.setAttribute('aria-label', 'Photo');
+    d.setAttribute('data-pagefind-ignore', '');
+    d.innerHTML = `
+      <div class="photo-overlay__panel">
+        <button type="button" class="photo-overlay__close" aria-label="Close">&times;</button>
+        <div class="photo-overlay__stage">
+          <button type="button" class="photo-overlay__nav photo-overlay__prev" aria-label="Previous photo">&#8249;</button>
+          <img class="photo-overlay__img" alt="" decoding="async" />
+          <button type="button" class="photo-overlay__nav photo-overlay__next" aria-label="Next photo">&#8250;</button>
+        </div>
+        <div class="photo-overlay__caption"></div>
+      </div>`;
+    document.body.appendChild(d);
+    d.addEventListener('click', (e) => { if (e.target === d) d.close(); });              // backdrop (the dialog box itself, outside the panel)
+    d.querySelector('.photo-overlay__close')!.addEventListener('click', () => d.close());
+    d.querySelector('.photo-overlay__prev')!.addEventListener('click', () => show(current - 1));
+    d.querySelector('.photo-overlay__next')!.addEventListener('click', () => show(current + 1));
+    d.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab') {                                                             // keep focus inside the dialog
+        const f = Array.from(d.querySelectorAll<HTMLElement>('button')).filter((b) => b.offsetParent !== null);
+        if (!f.length) return;
+        const first = f[0], last = f[f.length - 1], at = document.activeElement;
+        if (e.shiftKey && (at === first || !d.contains(at))) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && (at === last || !d.contains(at))) { e.preventDefault(); first.focus(); }
+      }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); show(current - 1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); show(current + 1); }
+    });
+    d.addEventListener('close', () => { document.documentElement.classList.remove('photo-overlay-open'); opener?.focus(); });
+    return d;
+  }
+
+  function show(i: number) {
+    const list = widgets();
+    if (!list.length || !dialog) return;
+    current = (i + list.length) % list.length;
+    const w = list[current];
+    const link = w.querySelector<HTMLAnchorElement>('.photo-widget__link')!;
+    const img = dialog.querySelector<HTMLImageElement>('.photo-overlay__img')!;
+    img.src = link.getAttribute('href')!;
+    img.width = Number(link.dataset.fullWidth);
+    img.height = Number(link.dataset.fullHeight);
+    img.alt = w.querySelector('img')!.alt;
+    dialog.querySelector('.photo-overlay__caption')!.innerHTML = w.querySelector('figcaption')!.innerHTML;
+    dialog.classList.toggle('photo-overlay--single', list.length < 2);
+    opener = link;
+  }
+
+  document.addEventListener('click', (e) => {
+    const link = (e.target as HTMLElement).closest?.('.photo-widget__link') as HTMLAnchorElement | null;
+    if (!link || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (typeof HTMLDialogElement === 'undefined') return;                                // no <dialog>: follow the link
+    e.preventDefault();
+    dialog ??= build();
+    show(widgets().indexOf(link.closest('.photo-widget') as HTMLElement));
+    opener = link;
+    document.documentElement.classList.add('photo-overlay-open');
+    dialog.showModal();                                                                  // modal: Escape closes, focus stays inside, page is inert
+    dialog.querySelector<HTMLElement>('.photo-overlay__close')!.focus();
+  });
+</script>
