@@ -275,6 +275,13 @@ hero overlay and title colours are fixed tokens (`--hero-*`). The wordmark has a
 `<picture>` in `SiteNav.astro`). The browser's default `<hr>` is re-coloured in the dark block. There is no `404.astro`, so 404s are the
 host's plain default page and are not themed.
 
+## Italics and emphasis
+Book titles in running text are italic when they refer to the BOOK (not the web site, not Prof. Jackson's 1974 article "Justice behind the Walls: A Study
+of the Disciplinary Process…", which is quoted). In the scraper: `italicise_book_titles.py` (reviewed list, run by the stitch stage) and the notes'
+fixups; on the site `src/lib/titles.ts` (`emphasiseBookTitles`) is used only where every mention is the book (blurbs, teasers, gallery captions); About,
+Contact and Resources are edited by hand. Stray asterisks: the converter no longer re-spaces `*italic*`; `fix_emphasis_spacing.py` repairs existing MDX
+(paragraph-level pairing, ignores `\*`); every italic run in the MDX was checked against the archive's italics (1731 runs, none invented).
+
 ## Copy rule (site text)
 Site text comes **only** from (a) the archive, quoted exactly; (b) verified bibliographic facts (title, subtitle, publisher, year, ISBN);
 or (c) neutral, countable labels ("45 cases", "PDF", date ranges, photo counts). No new descriptive, evaluative or historical copy

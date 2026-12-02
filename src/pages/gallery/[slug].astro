@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import GalleryNav from '../../components/GalleryNav.astro';
 import GalleryPager from '../../components/GalleryPager.astro';
 import { sections, imageUrl } from '../../lib/gallery';
+import { emphasiseBookTitles } from '../../lib/titles';
 
 export function getStaticPaths() {
   return sections.map((s) => ({ params: { slug: s.slug }, props: { section: s } }));
@@ -28,7 +29,7 @@ const col = Math.min(365, Math.max(...section.images.map((i) => i.width)));
           decoding="async"
           data-pagefind-meta={i === 0 ? 'image[src], image_alt[alt]' : undefined}
         />
-        <figcaption>{img.caption}</figcaption>
+        <figcaption set:html={emphasiseBookTitles(img.caption)} />
       </figure>
     ))}
   </div>
