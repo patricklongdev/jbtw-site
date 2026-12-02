@@ -208,6 +208,18 @@ Run from `../jbtw-scraper/` with `/usr/local/bin/python3` (has lxml/bs4/markdown
   ~14 are editorial update notes over 15 words, ~550 words); ~27 footnote paragraphs in
   `../jbtw-scraper/output/footnote_pages/` are not in the MDX; Resources link descriptions are not migrated.
 
+### Text corrections pipeline (scraper repo)
+Text fixes to the book MDX are never made by hand-editing `output/mdx/`. They are rows in `../jbtw-scraper/corrections.csv`
+(cid, location, found, replacement, expect, context, reason, approved-by), applied by `apply_corrections.py`, which runs last in
+`run_stitch` and again after `update_subsections.py`, so a restitch keeps them. It fails loudly (stitch stops) on a row that is
+unapproved, finds the wrong number of matches (`expect`, default 1), or is ambiguous; a row already applied is skipped.
+`found` matches whitespace-flexibly; `context` is the exact raw-MDX window that makes the row unique. Title rows change the
+frontmatter title and its `## ` heading together. Each run writes `corrections-applied.md`.
+`ocr_scan.py` writes `ocr-review.csv` (report only; `cc_view.py` adds a second opinion for medium/low rows) and
+`build_corrections.py` turns approved review rows into corrections rows. Only Patrick's approval counts (`approved-by`).
+Changed corrections can change titles, so after applying a batch run the acceptance checks: identical URL set, the 34 merges,
+912 old-URL redirects in one hop, 0 broken links, visual regression vs production.
+
 ## Conventions
 - Case law pop-up links in chapters point at `/resources/case-law/{slug}/` (56 links, all
   resolve). The 23 cases the old site linked to externally (lexum, findlaw, …) stay external.
