@@ -1,36 +1,34 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import BookTeaser from '../../components/BookTeaser.astro';
+import blurbs from '../../data/publication-blurbs.json';
 
+// Blurbs: the full text of the old site's publication pop-ups (02_publication_00_01.html / _02.html), quoted exactly
+// (typographic quotes only). The ISBN line is from 02_publications_00.html.
 const books = [
   {
-    title: 'Justice Behind the Walls',
-    subtitle: 'Human Rights in Canadian Prisons',
-    description: 'A comprehensive account of three decades inside Canada\'s federal prisons — examining disciplinary hearings, administrative segregation, transfers, and the long struggle to bring the rule of law behind prison walls.',
-    href: '/publications/justice-behind-the-walls/',
+    year: '2002', publisher: 'Douglas & McIntyre',
+    title: 'Justice behind the Walls', subtitle: 'Human Rights in Canadian Prisons',
+    url: '/publications/justice-behind-the-walls/', start: '/publications/justice-behind-the-walls/introduction/',
+    paragraphs: blurbs.jbtw,
+    biblio: 'Hardcover book published by: Douglas & McIntyre · ISBN: 155 054 893X',
   },
   {
-    title: 'Prisoners of Isolation',
-    subtitle: 'Solitary Confinement in Canada',
-    description: 'The landmark study that shaped Canadian prison law, centred on McCann v. The Queen — the first case in which a Canadian court heard extensive evidence from prisoners about the conditions of solitary confinement.',
-    href: '/publications/prisoners-of-isolation/',
+    year: '1983', publisher: 'University of Toronto Press',
+    title: 'Prisoners of Isolation', subtitle: 'Solitary Confinement in Canada',
+    url: '/publications/prisoners-of-isolation/', start: '/publications/prisoners-of-isolation/introduction/',
+    paragraphs: blurbs.poi,
   },
 ];
 ---
 
-<BaseLayout title="Publications">
-  <section class="home-intro">
+<BaseLayout title="Publications — Justice Behind the Walls">
+  <div class="pub-head">
     <h1>Publications</h1>
-    <p class="home-intro__byline">By Michael Jackson, O.C., K.C.</p>
-  </section>
+    <p class="pub-head__byline">By Michael Jackson, O.C., K.C.</p>
+  </div>
 
-  <section class="home-books">
-    {books.map(book => (
-      <article class="book-card">
-        <h2><a href={book.href}>{book.title}</a></h2>
-        <p class="book-card__subtitle">{book.subtitle}</p>
-        <p>{book.description}</p>
-        <a href={book.href} class="book-card__cta">Read →</a>
-      </article>
-    ))}
-  </section>
+  <div class="pub-books">
+    {books.map(b => <BookTeaser {...b} />)}
+  </div>
 </BaseLayout>

@@ -222,7 +222,7 @@ a {
   text-decoration-thickness: 1px;
 }
 
-a:visited { color: #5a3278; }
+/* Visited links look exactly like unvisited ones, everywhere (no :visited colour is set anywhere that differs). */
 a:hover   { color: #0d2d4f; }
 
 /* ── Breadcrumb ─────────────────────────────────────────────────────── */
@@ -508,47 +508,19 @@ body:has(.home-intro) > main { max-width: 60rem; padding-top: 3rem; padding-bott
 .home-teaser__title a, .home-teaser__title a:visited { color: var(--bs-navy); text-decoration: none; }
 .home-teaser__title a:hover { text-decoration: underline; }
 .home-teaser__text { font-size: 0.95rem; color: var(--bs-ink); margin-bottom: 1rem; }
+.home-teaser__biblio { font-family: system-ui, -apple-system, sans-serif; font-size: 0.8rem; line-height: 1.5; color: var(--bs-mute); margin: 0 0 1rem; }
 .home-teaser__links { font-family: system-ui, sans-serif; font-size: 0.875rem; margin: 0; }
 .home-teaser__links span { margin: 0 0.4rem; color: var(--bs-mute); }
 @media (min-width: 1024px) {
   .home-teasers { display: grid; grid-template-columns: 1fr 1fr; }
-  .home-teaser { padding: 2.5rem 2.5rem 2.5rem 0; display: flex; flex-direction: column; }
-  .home-teaser__links { margin-top: auto; padding-top: 0.25rem; }
-  .home-teaser + .home-teaser { border-top: 0; border-left: 1px solid var(--bs-rule); padding: 2.5rem 0 2.5rem 2.5rem; }
+  .home-teasers .home-teaser { padding: 2.5rem 2.5rem 2.5rem 0; display: flex; flex-direction: column; }
+  .home-teasers .home-teaser__links { margin-top: auto; padding-top: 0.25rem; }
+  .home-teasers .home-teaser + .home-teaser { border-top: 0; border-left: 1px solid var(--bs-rule); padding: 2.5rem 0 2.5rem 2.5rem; }
 }
 .home-sections { margin-top: 2.5rem; text-align: center; font-family: system-ui, -apple-system, sans-serif; font-size: 0.85rem; color: var(--bs-mute); }
 .home-sections a { color: var(--bs-mute); text-decoration: none; }
 .home-sections a:hover { color: var(--bs-navy); text-decoration: underline; }
 .home-sections span { margin: 0 0.7rem; }
-
-.home-books {
-  display: flex;
-  flex-direction: column;
-  gap: 2.5rem;
-}
-
-.book-card h2 { margin-top: 0; }
-.book-card h2 a { text-decoration: none; }
-.book-card h2 a:hover { text-decoration: underline; }
-
-.book-card__subtitle {
-  font-family: system-ui, sans-serif;
-  font-size: 0.889rem;
-  color: #666;
-  margin-top: -0.5rem;
-  margin-bottom: 0.75rem;
-}
-
-.book-card__cta {
-  display: inline-block;
-  margin-top: 0.5rem;
-  font-family: system-ui, sans-serif;
-  font-size: 0.889rem;
-  text-decoration: none;
-  color: #1a4a7a;
-}
-
-.book-card__cta:hover { text-decoration: underline; }
 
 /* ── Contact form ───────────────────────────────────────────────────── */
 .contact-form {
@@ -913,3 +885,11 @@ body:has(.gallery-rows) > main, body:has(.gallery-index) > main { max-width: 56r
 .voice-pages img { max-width: 100%; height: auto; border: 1px solid var(--bs-rule); }
 .voice-grid { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1.5rem 0; }
 .voice-grid img { max-width: 100%; height: auto; border: 1px solid var(--bs-rule); }
+
+/* Publications page: heading, byline and both books in the reading column; hairline between the books */
+body:has(.pub-books) > main { max-width: calc(var(--book-measure) + 3rem); }
+.pub-head { padding-bottom: 2rem; }
+.pub-head h1 { margin-bottom: 0.25rem; }
+.pub-head__byline { font-family: system-ui, -apple-system, sans-serif; font-size: 0.889rem; color: var(--bs-mute); margin: 0; }
+.pub-books { border-top: 1px solid var(--bs-rule); border-bottom: 1px solid var(--bs-rule); }
+.pub-books .home-teaser__text { font-size: 1rem; }

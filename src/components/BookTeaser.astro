@@ -1,0 +1,22 @@
+---
+// Book teaser used on the home page (short blurb) and the Publications page (full archived blurb).
+export interface Props {
+  year: string;
+  publisher: string;
+  title: string;
+  subtitle: string;
+  url: string;
+  start: string;
+  paragraphs: string[];
+  biblio?: string;
+}
+const { year, publisher, title, subtitle, url, start, paragraphs, biblio } = Astro.props;
+---
+<article class="home-teaser">
+  <p class="chapter-label">Book · {year}<span class="home-teaser__pub"> · {publisher}</span></p>
+  <h2 class="home-teaser__title"><a href={url}>{title}</a></h2>
+  <p class="home-teaser__sub">{subtitle}</p>
+  {paragraphs.map((t) => <p class="home-teaser__text">{t}</p>)}
+  {biblio && <p class="home-teaser__biblio">{biblio}</p>}
+  <p class="home-teaser__links"><a href={url}>Contents</a> <span aria-hidden="true">·</span> <a href={start}>Start reading</a></p>
+</article>

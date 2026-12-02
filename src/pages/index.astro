@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import BookTeaser from '../components/BookTeaser.astro';
 
 // Teaser copy is quoted from the old site's publications page (02_publications_00.html and its pop-ups).
 const books = [
@@ -44,15 +45,7 @@ const books = [
   </section>
 
   <section class="home-teasers" aria-label="The books" data-pagefind-ignore>
-    {books.map(b => (
-      <article class="home-teaser">
-        <p class="chapter-label">Book · {b.year}<span class="home-teaser__pub"> · {b.publisher}</span></p>
-        <h2 class="home-teaser__title"><a href={b.url}>{b.title}</a></h2>
-        <p class="home-teaser__sub">{b.subtitle}</p>
-        <p class="home-teaser__text">{b.text}</p>
-        <p class="home-teaser__links"><a href={b.url}>Contents</a> <span aria-hidden="true">·</span> <a href={b.start}>Start reading</a></p>
-      </article>
-    ))}
+    {books.map(b => <BookTeaser year={b.year} publisher={b.publisher} title={b.title} subtitle={b.subtitle} url={b.url} start={b.start} paragraphs={[b.text]} />)}
   </section>
 
   <nav class="home-sections" aria-label="More on this site" data-pagefind-ignore>
