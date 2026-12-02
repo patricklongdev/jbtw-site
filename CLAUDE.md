@@ -330,3 +330,4 @@ was deleted; it is simply not built, linked or redirected-to. To bring it back:
   "National SHU Review Committee" 13, "Report to Parliament" 10, "Federal Court Act" 9, "Oswald and Cardinal" 9, "Legal Services Society" 8,
   "Annual Report of the Correctional Investigator" 6 (36 title strings in all; found by comparing italic and plain occurrences in `output/mdx`).
 - cid 12 ("Beyond the Ken of the Courts"): "(R.S.C. 1970 c.10 (2d Supp.))charted new depths" is missing a space in the original page ("))charted"); ask whether to add one ("(2d Supp.)) charted").
+- cid 794, footnote 58: "LaJour, 5 April 1976" is the only occurrence (archive and MDX); probably Le Jour (Montreal daily); confirm.
