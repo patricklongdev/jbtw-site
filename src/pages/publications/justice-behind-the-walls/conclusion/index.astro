@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import ChapterLayout from '../../../../layouts/ChapterLayout.astro';
 import Aside from '../../../../components/Aside.astro';
+import PhotoWidget from '../../../../components/PhotoWidget.astro';
 import { getBook, neighbours } from '../../../../lib/books';
 const { book, byCid } = await getBook('justice-behind-the-walls');
 const chapter = book.chapters.find((c: any) => c.slug === 'conclusion');
@@ -9,5 +10,5 @@ const { Content } = await render(byCid.get(chapter.bodyCid));
 const { prev, next } = neighbours(book, chapter.url);
 ---
 <ChapterLayout book={book} chapter={chapter} kind="chapter" prev={prev} next={next}>
-  <Content components={{ AsideNote: Aside }} />
+  <Content components={{ AsideNote: Aside, PhotoWidget }} />
 </ChapterLayout>

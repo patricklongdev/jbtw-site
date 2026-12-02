@@ -356,3 +356,7 @@ for (const file of arbourFiles) {
   arbourCopied++;
 }
 console.log(`sync-content: ${arbourCopied} Arbour Report JSON files → src/content/arbour-report/`);
+
+// Photo widgets: thumbnails and full-size copies from jbtw-scraper/photos/originals (see build-photos.mjs)
+const { buildPhotos } = await import('./build-photos.mjs');
+await buildPhotos();

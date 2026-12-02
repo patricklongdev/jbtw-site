@@ -204,8 +204,7 @@ Run from `../jbtw-scraper/` with `/usr/local/bin/python3` (has lxml/bs4/markdown
 historical record. Nothing regenerates the MDX any more.** `scraper.py --stage stitch|all` and `--test-cid` refuse unless given
 `--into <scratch dir>` outside `output/mdx/` (comparison only); the one-off repair scripts (`update_subsections.py`,
 `update_resource_links.py`, `fix_*.py`, `dedupe_pages.py`, `italicise_book_titles.py`, `restore_orphan_footnotes.py`,
-`reclassify_toc_pages.py`) are retired to `../jbtw-scraper/archive/` and exit immediately. Only `apply_corrections.py` (and the planned
-photos script) edit the MDX in place, and each writes `text-change-report.md`.
+`reclassify_toc_pages.py`) are retired to `../jbtw-scraper/archive/` and exit immediately. Only `apply_corrections.py` and `photos.py` edit the MDX in place, and each writes `text-change-report.md`.
 - Page classification (`lib/crawler.py`): a `book.asp` page is a TOC only if it has no body text outside
   its links. Before this, 14 short content pages (cids 18, 25, 35, 44, 60, 68, 73, 80, 82, 107, 141, 178,
   233, 246) were treated as TOCs and lost ~3,000 words; fixed and restored (commit 7334aa8).
@@ -218,7 +217,7 @@ photos script) edit the MDX in place, and each writes `text-change-report.md`.
 ### Text corrections pipeline (scraper repo)
 The MDX is canonical, so text changes are made **directly in `../jbtw-scraper/output/mdx/`** and every one is recorded. Records, all
 in the scraper repo: `corrections.csv` (archive typos: cid, location, found, replacement, expect, context, reason, approved-by),
-`photos.csv` (photo placement, planned) and `manual-edits.csv` (a described hand edit: cid, old, new, description, approved-by).
+`photos.csv` (photo widgets, see "Photos in book pages") and `manual-edits.csv` (a described hand edit: cid, old, new, description, approved-by).
 `apply_corrections.py` applies `corrections.csv` to the MDX in place (idempotent; fails loudly on an unapproved row, a missing text,
 the wrong number of matches or ambiguity; `found` matches whitespace-flexibly; `context` is the exact raw-MDX window; title rows
 change the frontmatter title and its `## ` heading together); `corrections.csv` and `corrections-applied.md` stay as the record of
@@ -237,6 +236,29 @@ every difference from the archive.
 `ocr_scan.py` writes `ocr-review.csv` (report only); `build_corrections.py` / `build_dashes.py` turn approved review rows into
 corrections rows. Only Patrick's approval counts (`approved-by`). A text change can change titles, so also run the acceptance checks:
 identical URL set, the 34 merges, 912 old-URL redirects in one hop, 0 broken links, visual regression vs production.
+
+## Photos in book pages (photo widgets)
+A photo attached to a paragraph shows as a compact widget after that paragraph (thumbnail left, caption right; caption under the photo below
+640px); clicking the thumbnail opens a native `<dialog>` overlay with the full-size image, caption and credit (Escape, backdrop click or the
+close button closes it; focus is trapped and returns to the thumbnail; prev/next arrows when a page has several photos). The thumbnail is a real link
+to the full-size image, so it works without JavaScript. Captions are page text, so search indexes them (the overlay and alt text are not indexed).
+
+**To add a photo: drop the original into `jbtw-scraper/photos/originals/` and add one row to `jbtw-scraper/photos.csv`**, then run
+`python photos.py` (from `jbtw-scraper/`, `/usr/local/bin/python3`) and `npm run build` in `jbtw-site/`.
+Columns: `photo_id` (unique slug), `file` (name in `photos/originals/`), `book` (`justice-behind-the-walls` | `prisoners-of-isolation`), `cid`, `anchor`
+(the first 6-10 words of the body paragraph the photo follows; must match exactly one paragraph of that cid), `caption`, `credit` (optional smaller
+grey line), `alt` (**required**; the script fails without it). No `<`, `>`, `{`, `}` or line breaks in caption/credit/alt.
+- `photos.py` inserts `<PhotoWidget id="..." alt="..." credit="...">caption</PhotoWidget>` into `output/mdx/cid_NNNN.mdx` straight after the
+  anchor paragraph. It is idempotent, fails loudly (nothing written) on a missing alt/file, an anchor that matches no paragraph or more than one, a book
+  that does not match the page, or a widget in the MDX with no row (orphan), and writes `photos-applied.md` plus the text-change report
+  (only widget insertions should show, each explained by its photos.csv row). Edit a caption in the csv and re-run to update it. To remove a photo,
+  delete the widget block from the MDX by hand, delete its row, and describe the removal in `manual-edits.csv`.
+- `jbtw-site/scripts/build-photos.mjs` (run by `sync-content.mjs`) makes `public/photos/<name>-thumb.jpg` (fits 260x240) and `<name>-full.jpg` (long edge
+  up to 1600), **never enlarged**, and `src/data/photos.json` (sizes for the `width`/`height` attributes); commit those outputs. The `<img>` has
+  `loading="lazy"` and `decoding="async"`. Originals stay in the scraper repo.
+- The old site's page photos are only 200px wide (the gallery copies 365px, the largest the archive holds), so a widget's overlay image is small
+  unless Prof. Jackson supplies a larger original. Credits are not in the archive; leave `credit` empty until known.
+- Component: `jbtw-site/src/components/PhotoWidget.astro` (styles under "Photo widget" in `public/styles/global.css`).
 
 ## Conventions
 - Case law pop-up links in chapters point at `/resources/case-law/{slug}/` (56 links, all
