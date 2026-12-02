@@ -1058,6 +1058,7 @@ main.page section:first-of-type > h2 { margin-top: 2rem; }
 .photo-widget__link { display: block; line-height: 0; cursor: zoom-in; }
 .photo-widget__link:focus-visible { outline: 2px solid var(--bs-navy); outline-offset: 3px; }
 .photo-widget img { display: block; width: auto; max-width: 100%; height: auto; }
+.photo-widget--static { /* too small to enlarge: a plain figure, no link, no overlay */ }
 .photo-widget__caption { font-size: 0.833rem; line-height: 1.55; color: var(--text-2); overflow-wrap: break-word; }
 .photo-widget__text { margin: 0; }
 .photo-widget__text p { margin: 0; }

@@ -7,6 +7,8 @@
  *   thumbnail  fits 260 x 240, never enlarged        -> public/photos/<name>-thumb.jpg
  *   full size  long edge up to 1600, never enlarged  -> public/photos/<name>-full.jpg  (an original that is already small
  *              enough is copied as it is, not re-encoded)
+ * `zoomable` is true only when the full-size image is at least 1.5x the thumbnail's width (height for a portrait photo); otherwise
+ * the widget is a static figure (no link, no overlay), since an overlay would show hardly more than the thumbnail.
  * Width and height of both are recorded for the <img> attributes. EXIF/metadata is dropped (the thumbnail and any
  * re-encoded full size). A file is rebuilt only when its original changed (sha256 recorded in photos.json).
  */
@@ -23,6 +25,7 @@ const OUT = join(root, 'public/photos');
 const MANIFEST = join(root, 'src/data/photos.json');
 const THUMB = { w: 260, h: 240 };
 const FULL = 1600;
+const ZOOM_MIN = 1.5;   // full-size must be at least this many times the thumbnail (width; height for portraits) to be worth an overlay
 
 function parseCsv(text) {
   const rows = []; let row = [], cell = '', q = false;
@@ -58,7 +61,7 @@ export async function buildPhotos() {
     const sha = createHash('sha256').update(buf).digest('hex');
     const name = parse(r.file).name;
     const prev = old.files[r.file];
-    if (prev && prev.sha === sha && existsSync(join(OUT, `${name}-thumb.jpg`)) && existsSync(join(OUT, `${name}-full.jpg`))) {
+    if (prev && prev.sha === sha && 'zoomable' in prev && existsSync(join(OUT, `${name}-thumb.jpg`)) && existsSync(join(OUT, `${name}-full.jpg`))) {
       files[r.file] = prev; kept++; continue;
     }
     const img = sharp(buf).rotate();
@@ -77,8 +80,12 @@ export async function buildPhotos() {
       await writeFile(join(OUT, `${name}-full.jpg`), f.data);
       full = { width: f.info.width, height: f.info.height };
     }
+    const portrait = thumbBuf.info.height > thumbBuf.info.width;
+    const ratio = portrait ? full.height / thumbBuf.info.height : full.width / thumbBuf.info.width;
     files[r.file] = {
       sha,
+      zoomable: ratio >= ZOOM_MIN,
+      zoomRatio: Math.round(ratio * 100) / 100,
       original: { width: ow, height: oh },
       thumb: { src: `/photos/${name}-thumb.jpg`, width: thumbBuf.info.width, height: thumbBuf.info.height },
       full: { src: `/photos/${name}-full.jpg`, ...full },

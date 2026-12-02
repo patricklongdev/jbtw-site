@@ -235,19 +235,19 @@ every difference from the archive.
   allow-list. New findings vs `main` make it exit 1; report them, do not hide them.
 `ocr_scan.py` writes `ocr-review.csv` (report only); `build_corrections.py` / `build_dashes.py` turn approved review rows into
 corrections rows. Only Patrick's approval counts (`approved-by`). A text change can change titles, so also run the acceptance checks:
-identical URL set, the 34 merges, 912 old-URL redirects in one hop, 0 broken links, visual regression vs production.
+identical URL set, the 34 merges, 912 old-URL redirects in one hop, 0 broken links (`npm run check:links` after a build; it also checks relative links and #fragments, and is the standard link check), visual regression vs production.
 
 ## Photos in book pages (photo widgets)
 A photo attached to a paragraph shows as a compact widget after that paragraph (thumbnail left, caption right; caption under the photo below
-640px); clicking the thumbnail opens a native `<dialog>` overlay with the full-size image, caption and credit (Escape, backdrop click or the
+640px); clicking the thumbnail (only when the full-size image is at least 1.5x the thumbnail's width, or height for a portrait; otherwise the widget is a static figure with no link or overlay, and `src/data/photos.json` records `zoomable`) opens a native `<dialog>` overlay with the full-size image, caption and credit (Escape, backdrop click or the
 close button closes it; focus is trapped and returns to the thumbnail; prev/next arrows when a page has several photos). The thumbnail is a real link
 to the full-size image, so it works without JavaScript. Captions are page text, so search indexes them (the overlay and alt text are not indexed).
 
 **To add a photo: drop the original into `jbtw-scraper/photos/originals/` and add one row to `jbtw-scraper/photos.csv`**, then run
 `python photos.py` (from `jbtw-scraper/`, `/usr/local/bin/python3`) and `npm run build` in `jbtw-site/`.
 Columns: `photo_id` (unique slug), `file` (name in `photos/originals/`), `book` (`justice-behind-the-walls` | `prisoners-of-isolation`), `cid`, `anchor`
-(the first 6-10 words of the body paragraph the photo follows; must match exactly one paragraph of that cid), `caption`, `credit` (optional smaller
-grey line), `alt` (**required**; the script fails without it). No `<`, `>`, `{`, `}` or line breaks in caption/credit/alt.
+(the first 6-10 words of the body paragraph the photo follows, or the opening words of a blockquote, in which case the widget goes after the whole blockquote; must match exactly one paragraph or blockquote of that cid), `caption`, `credit` (optional smaller
+grey line), `alt` (**required**; the script fails without it). No `<`, `>`, `{`, `}` or line breaks in caption/credit/alt. Write straight quotes: captions and credits get typographic quotes and apostrophes at render time.
 - `photos.py` inserts `<PhotoWidget id="..." alt="..." credit="...">caption</PhotoWidget>` into `output/mdx/cid_NNNN.mdx` straight after the
   anchor paragraph. It is idempotent, fails loudly (nothing written) on a missing alt/file, an anchor that matches no paragraph or more than one, a book
   that does not match the page, or a widget in the MDX with no row (orphan), and writes `photos-applied.md` plus the text-change report
@@ -300,7 +300,7 @@ Not done / needs decisions:
   `run_worker_first`.
 
 ## Visual regression (run on every branch)
-`scripts/visual-regression.mjs` (dev deps: `playwright-core`, `pixelmatch`, `pngjs`; uses the system Chrome, or `CHROME_PATH`) screenshots 17 pages
+`scripts/visual-regression.mjs` (dev deps: `playwright-core`, `pixelmatch`, `pngjs`; uses the system Chrome, or `CHROME_PATH`) screenshots 18 pages (74 shots; `sub-photos` is a page with photo widgets, its first 4500px show the static one)
 at 1440 and 390 px, each in light and in dark (`prefers-color-scheme: dark` emulated; dark files end in `-dark.png`) (home, Publications, both contents pages, a chapter with an intro, a chapter with "In this chapter" only, a sub-section with
 footnotes, a sub-section with a restored note, an appendix, a case-law page, the Arbour Report, Resources, Gallery landing, a gallery section, the
 video page, About, Contact, plus the book sidebar drawer open at 390) and compares two runs. Full pages are capped at 4500 px.

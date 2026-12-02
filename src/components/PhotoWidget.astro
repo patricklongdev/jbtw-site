@@ -3,26 +3,33 @@
 // image in a <dialog> overlay (script below). MDX: <PhotoWidget id="..." alt="..." credit="...">caption</PhotoWidget>, inserted by
 // jbtw-scraper/photos.py from photos.csv. Sizes come from src/data/photos.json (made by scripts/build-photos.mjs).
 import manifest from '../data/photos.json';
+import { smartQuotes, smartQuotesHtml } from '../lib/typography.mjs';
 const { id, alt, credit } = Astro.props;
 const file = manifest.photos[id];
 const info = file && manifest.files[file];
 if (!info) throw new Error(`PhotoWidget: no photo "${id}" in src/data/photos.json (run scripts/build-photos.mjs with the scraper folder present)`);
 if (!alt) throw new Error(`PhotoWidget "${id}": alt text is required`);
-const { thumb, full } = info;
+const { thumb, full, zoomable } = info;   // zoomable: full size is >= 1.5x the thumbnail; otherwise a static figure (no link, no overlay)
+const captionHtml = smartQuotesHtml(await Astro.slots.render('default'));   // typographic quotes at render time
+const creditText = credit ? smartQuotes(credit) : '';
 ---
-<figure class="photo-widget" data-photo={id}>
-  <a class="photo-widget__link" href={full.src} data-full-width={full.width} data-full-height={full.height}>
-    <img src={thumb.src} width={thumb.width} height={thumb.height} alt={alt} loading="lazy" decoding="async" />
-  </a>
+<figure class:list={['photo-widget', { 'photo-widget--static': !zoomable }]} data-photo={id}>
+  {zoomable ? (
+    <a class="photo-widget__link" href={full.src} data-full-width={full.width} data-full-height={full.height}>
+      <img src={thumb.src} width={thumb.width} height={thumb.height} alt={alt} loading="lazy" decoding="async" />
+    </a>
+  ) : (
+    <img class="photo-widget__img" src={thumb.src} width={thumb.width} height={thumb.height} alt={alt} loading="lazy" decoding="async" />
+  )}
   <figcaption class="photo-widget__caption">
-    <div class="photo-widget__text"><slot /></div>
-    {credit && <p class="photo-widget__credit">{credit}</p>}
+    <div class="photo-widget__text" set:html={captionHtml} />
+    {creditText && <p class="photo-widget__credit">{creditText}</p>}
   </figcaption>
 </figure>
 
 <script>
   // One overlay per page, created on first use. Thumbnails stay plain links to the full-size image, so nothing here is needed without JavaScript.
-  const widgets = () => Array.from(document.querySelectorAll<HTMLElement>('.photo-widget'));
+  const widgets = () => Array.from(document.querySelectorAll<HTMLElement>('.photo-widget:has(.photo-widget__link)'));   // static figures have no overlay
   let dialog: HTMLDialogElement | null = null;
   let current = 0;
   let opener: HTMLElement | null = null;
