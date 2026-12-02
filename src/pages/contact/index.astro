@@ -2,8 +2,9 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="Contact — Justice Behind the Walls">
+<BaseLayout title="Contact — Justice Behind the Walls" page>
   <h1>Contact</h1>
+  <div class="measure">
   <p>Questions or feedback about the site or the books are welcome.</p>
 
   <form class="contact-form" method="POST" action="/contact/success/">
@@ -29,4 +30,5 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
     <button type="submit">Send message</button>
   </form>
+  </div>
 </BaseLayout>

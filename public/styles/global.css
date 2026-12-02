@@ -545,22 +545,22 @@ body:has(.home-intro) > main { max-width: 60rem; padding-top: 3rem; padding-bott
 
 .form-field input,
 .form-field textarea {
-  font-family: Georgia, serif;
+  font-family: system-ui, -apple-system, sans-serif;
   font-size: 1rem;
   line-height: 1.5;
   color: #1a1a1a;
-  background: #fff;
-  border: 1px solid #ccc;
-  border-radius: 3px;
+  background: #fafaf8;          /* the page background */
+  border: 1px solid #8a8a8a;    /* 3.3:1 against the page background */
+  border-radius: 2px;
   padding: 0.5rem 0.65rem;
   width: 100%;
 }
 
 .form-field input:focus,
 .form-field textarea:focus {
-  outline: 2px solid #1a4a7a;
+  outline: 2px solid var(--bs-navy);
   outline-offset: 1px;
-  border-color: #1a4a7a;
+  border-color: var(--bs-navy);
 }
 
 .contact-form button {
@@ -569,14 +569,15 @@ body:has(.home-intro) > main { max-width: 60rem; padding-top: 3rem; padding-bott
   font-size: 0.889rem;
   font-weight: 600;
   color: #fff;
-  background: #1a4a7a;
+  background: var(--bs-navy);
   border: none;
-  border-radius: 3px;
+  border-radius: 2px;
   padding: 0.6rem 1.25rem;
   cursor: pointer;
 }
 
 .contact-form button:hover { background: #0d2d4f; }
+.contact-form button:focus-visible { outline: 2px solid var(--bs-navy); outline-offset: 2px; }
 
 /* ── Arbour Report ──────────────────────────────────────────────────── */
 .arbour-meta {
@@ -659,7 +660,6 @@ body:has(.home-intro) > main { max-width: 60rem; padding-top: 3rem; padding-bott
 .ref-sep { color: #999; }
 
 /* ── Gallery ─────────────────────────────────────────────────────────── */
-body:has(.gallery-rows) > main, body:has(.gallery-index) > main { max-width: 56rem; }
 
 /* Section pages: one entry per row: photo at native size (left column as wide as the section's widest photo),
    caption beside it, hairline between entries. */
@@ -678,8 +678,6 @@ body:has(.gallery-rows) > main, body:has(.gallery-index) > main { max-width: 56r
 /* Landing page */
 .gallery-intro { max-width: var(--book-measure); margin: 1.25rem 0 0; }
 .gallery-intro p { margin-bottom: 0.9rem; }
-.gallery-intro a, .gallery-intro a:visited { color: #1E3A5F; text-decoration: none; }
-.gallery-intro a:hover { color: #0d2d4f; text-decoration: underline; text-underline-offset: 2px; }
 .gallery-intro .gallery-intro__credit { font-family: system-ui, -apple-system, sans-serif; font-size: 0.8rem; line-height: 1.5; color: var(--bs-mute); margin-bottom: 0; }
 .gallery-index { display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--bs-rule); margin-top: 2.5rem; }
 .gallery-index__item { display: flex; align-items: center; gap: 1.5rem; padding: 1.5rem 0; border-bottom: 1px solid var(--bs-rule); text-decoration: none; color: inherit; }
@@ -877,8 +875,8 @@ body:has(.gallery-rows) > main, body:has(.gallery-index) > main { max-width: 56r
 
 /* ── Voices ─────────────────────────────────────────────────────────── */
 .voices-group { margin: 1.75rem 0; }
-.voices-group ul { list-style: none; padding: 0; }
-.voices-group li { padding: 0.35rem 0; border-bottom: 1px solid var(--bs-rule); }
+.voices-group ul { list-style: none; padding: 0; border-top: 1px solid var(--bs-rule); margin-bottom: 0; }
+.voices-group li { margin: 0; padding: 0.75rem 0; border-bottom: 1px solid var(--bs-rule); }
 .voice-caption { color: var(--bs-ink); }
 /* the scans are small (about 300-400px wide): shown at their own size, never stretched */
 .voice-pages { display: flex; flex-direction: column; gap: 1.25rem; align-items: flex-start; margin: 1.5rem 0; }
@@ -887,9 +885,37 @@ body:has(.gallery-rows) > main, body:has(.gallery-index) > main { max-width: 56r
 .voice-grid img { max-width: 100%; height: auto; border: 1px solid var(--bs-rule); }
 
 /* Publications page: heading, byline and both books in the reading column; hairline between the books */
-body:has(.pub-books) > main { max-width: calc(var(--book-measure) + 3rem); }
 .pub-head { padding-bottom: 2rem; }
 .pub-head h1 { margin-bottom: 0.25rem; }
 .pub-head__byline { font-family: system-ui, -apple-system, sans-serif; font-size: 0.889rem; color: var(--bs-mute); margin: 0; }
 .pub-books { border-top: 1px solid var(--bs-rule); border-bottom: 1px solid var(--bs-rule); }
 .pub-books .home-teaser__text { font-size: 1rem; }
+
+/* ── Top-level pages: one shared container ──────────────────────────── */
+/* Every top-level h1 starts at the same x and the same distance below the header. Text stays at the reading
+   width (.measure); wider blocks (the gallery grid) may use the full container. */
+body > main.page { max-width: 56rem; padding-top: 3rem; padding-bottom: 4rem; }
+main.page > h1:first-child { margin-top: 0; }
+.measure { max-width: var(--book-measure); }
+
+/* ── Links ───────────────────────────────────────────────────────────── */
+/* Running text: underlined (thin, small offset) — the base `a` rule. Links in lists and navigation: navy,
+   underline on hover only. Book pages have their own rules (sidebar, .toc, .in-chapter). */
+body:not(.has-book-sidebar) main li > a:first-child,
+.rows__title a, .voices-group li > a { color: #1E3A5F; text-decoration: none; }
+body:not(.has-book-sidebar) main li > a:first-child:hover,
+.rows__title a:hover, .voices-group li > a:hover { color: #0d2d4f; text-decoration: underline; text-underline-offset: 2px; }
+
+/* ── Group labels and hairline rows (Resources, Voices) ──────────────── */
+.group-label {
+  font-family: system-ui, sans-serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--bs-mute); margin: 2.25rem 0 0.5rem;
+}
+main.page section > h2 { margin-top: 3rem; }
+main.page section:first-of-type > h2 { margin-top: 2rem; }
+.rows { list-style: none; padding: 0; margin: 0 0 1rem; border-top: 1px solid var(--bs-rule); }
+.rows > li { margin: 0; padding: 0.75rem 0; border-bottom: 1px solid var(--bs-rule); }
+.rows__title { display: block; }
+.rows__note { font-size: 0.875rem; color: var(--bs-mute); }
+.rows__desc { display: block; margin-top: 0.2rem; font-size: 0.9rem; line-height: 1.5; color: var(--bs-mute); }
+.rows__desc a { color: inherit; }

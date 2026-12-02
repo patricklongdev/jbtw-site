@@ -12,7 +12,7 @@ const { section } = Astro.props;
 const col = Math.min(365, Math.max(...section.images.map((i) => i.width)));
 ---
 
-<BaseLayout title={`${section.title} — Gallery — Justice Behind the Walls`} search={{ source: 'Site pages', context: 'Gallery' }}>
+<BaseLayout title={`${section.title} — Gallery — Justice Behind the Walls`} page search={{ source: 'Site pages', context: 'Gallery' }}>
   <h1>{section.title}</h1>
   <GalleryNav current={section.slug} />
 

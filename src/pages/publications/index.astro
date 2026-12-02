@@ -22,13 +22,13 @@ const books = [
 ];
 ---
 
-<BaseLayout title="Publications — Justice Behind the Walls">
-  <div class="pub-head">
+<BaseLayout title="Publications — Justice Behind the Walls" page>
+  <div class="pub-head measure">
     <h1>Publications</h1>
     <p class="pub-head__byline">By Michael Jackson, O.C., K.C.</p>
   </div>
 
-  <div class="pub-books">
+  <div class="pub-books measure">
     {books.map(b => <BookTeaser {...b} />)}
   </div>
 </BaseLayout>

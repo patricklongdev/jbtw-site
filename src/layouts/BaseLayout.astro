@@ -13,13 +13,16 @@ interface Props {
   search?: { source: string; context?: string };
   /** Breadcrumb trail for search engines (BreadcrumbList JSON-LD); not shown on the page. */
   breadcrumbs?: Array<{ label: string; href?: string }>;
+  /** Top-level page: shared container (same h1 position on About, Publications, Voices, Gallery, Resources, Contact). */
+  page?: boolean;
 }
-const { title, book, currentUrl, search, breadcrumbs } = Astro.props;
+const { title, book, currentUrl, search, breadcrumbs, page } = Astro.props;
 const mainAttrs = search ? {
+  ...(page ? { class: 'page' } : {}),
   'data-pagefind-body': '',
   'data-pagefind-filter': `source:${search.source}`,
   ...(search.context ? { 'data-pagefind-meta': `context:${search.context}` } : {}),
-} : {};
+} : (page ? { class: 'page' } : {});
 const abs = (href?: string) => new URL(href ?? Astro.url.pathname, Astro.site ?? Astro.url).href;
 const breadcrumbLd = breadcrumbs && JSON.stringify({
   '@context': 'https://schema.org',

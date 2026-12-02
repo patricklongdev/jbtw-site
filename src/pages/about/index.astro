@@ -2,8 +2,9 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="About — Justice Behind the Walls" search={{ source: 'Site pages', context: 'About' }}>
+<BaseLayout title="About — Justice Behind the Walls" page search={{ source: 'Site pages', context: 'About' }}>
   <h1>About</h1>
+  <div class="measure">
 
   <section id="project">
     <h2>The Project</h2>
@@ -24,4 +25,5 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     <h2>The Credits</h2>
     <p>Overall site design and project management was led by Paddy Long of Conformist Design, while back-end functionality for the publication and news sections were provided by Mike Cassie of <a href="http://www.coalescentdesign.com/" rel="external">Coalescent Design</a>. Mike Bromm was responsible for the onerous task of content preparation and Shane Jackson took many of the photographs, organised the galleries and shot and edited the video segments. Financial support for the website came from U.B.C. Faculty of Law and The Law Foundation of B.C.</p>
   </section>
+  </div>
 </BaseLayout>
