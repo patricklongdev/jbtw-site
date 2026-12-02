@@ -278,3 +278,4 @@ was deleted; it is simply not built, linked or redirected-to. To bring it back:
 
 ## Typo-pass list (questions for Prof. Jackson)
 - About #site text mentions the Voices section; ask Prof. Jackson whether to keep or reword.
+- cid 12 ("Beyond the Ken of the Courts"): "(R.S.C. 1970 c.10 (2d Supp.))charted new depths" is missing a space in the original page ("))charted"); ask whether to add one ("(2d Supp.)) charted").

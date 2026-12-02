@@ -37,7 +37,7 @@ const subs = chapter.subs;
 const searchContext = [
   book.title,
   book.hasSectors && chapter.sectorNumber ? `Sector ${chapter.sectorNumber}` : null,
-  chapter.label ?? (chapter.kind === 'front' && book.hasSectors ? chapter.title : null),
+  chapter.label ?? (chapter.kind === 'front' && book.hasSectors ? displayTitle(chapter.title) : null),
 ].filter(Boolean).join(' · ');
 ---
 <BaseLayout title={`${displayTitle(pageTitle)} — ${book.title}`} book={book} currentUrl={currentUrl} search={{ source: book.title, context: searchContext }} breadcrumbs={crumbs}>

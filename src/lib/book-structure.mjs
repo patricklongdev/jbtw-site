@@ -73,10 +73,25 @@ export function introRule(subTitle, chapterTitle) {
 
 /**
  * Display only (stored titles and slugs are never changed): " -- " or "--" becomes a spaced em dash
- * " — " (as in the body text) and " - " becomes a spaced en dash " – ".
+ * " — " (as in the body text), " - " becomes a spaced en dash " – ", and straight quotes and apostrophes
+ * become typographic ones ("Good Corrections" → “Good Corrections”).
  */
+export function smartQuotes(t) {
+  const s = String(t ?? '');
+  let out = '';
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i], prev = i ? s[i - 1] : ' ', next = i + 1 < s.length ? s[i + 1] : ' ';
+    if (c === '"') out += (/\s|[(\[\u2014\u2013-]/.test(prev) ? '\u201c' : '\u201d');
+    else if (c === "'") {
+      const opening = /\s|[(\[\u201c]/.test(prev) && /[A-Za-z0-9]/.test(next) && /\S'/.test(s.slice(i + 1));
+      out += opening ? '\u2018' : '\u2019';
+    } else out += c;
+  }
+  return out;
+}
+
 export function displayTitle(t) {
-  return String(t ?? '').replace(/\s*--\s*/g, ' \u2014 ').replace(/ - /g, ' \u2013 ');
+  return smartQuotes(String(t ?? '').replace(/\s*--\s*/g, ' \u2014 ').replace(/ - /g, ' \u2013 '));
 }
 
 /** Short form for the sidebar: the part before the first colon (same rule as chapter slugs). */

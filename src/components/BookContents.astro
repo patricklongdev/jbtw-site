@@ -1,31 +1,42 @@
 ---
-import ChapterName from './ChapterName.astro';
 import { displayTitle } from '../lib/book-structure.mjs';
-// Contents page body for either book, driven by the same structure as the sidebar.
+// Contents page body for either book, driven by the same structure as the sidebar (one size up, full titles).
 const { book } = Astro.props as { book: any };
 
 ---
 <div class="book-contents">
-  <ul class="toc toc--front">
+  <ul class="ct-list ct-list--front">
     {book.front.map((c: any) => (
       <li>
-        <a href={c.url}><ChapterName label={c.label} title={c.title} /></a>
+        <a class="ct-link" href={c.url}>
+          {c.number != null ? (
+            <><span class="ct-num"><span class="visually-hidden">Chapter </span>{c.number}</span><span class="ct-title">{displayTitle(c.title)}</span></>
+          ) : (
+            <span class="ct-title ct-title--full">{displayTitle(c.title)}</span>
+          )}
+        </a>
         {c.subs.length > 0 && (
-          <ul class="toc-subs">{c.subs.map((s: any) => <li><a href={s.url}>{displayTitle(s.title)}</a></li>)}</ul>
+          <ul class="ct-subs">{c.subs.map((s: any) => <li><a href={s.url}>{displayTitle(s.title)}</a></li>)}</ul>
         )}
       </li>
     ))}
   </ul>
 
   {book.sectors.map((sector: any) => (
-    <section id={sector.anchor ?? undefined} class="toc-sector">
-      {sector.label && <h2>{sector.label}</h2>}
-      <ul class="toc">
+    <section id={sector.anchor ?? undefined} class="ct-sector">
+      {sector.label && <h2 class="ct-sector__label">{sector.label}</h2>}
+      <ul class="ct-list">
         {sector.chapters.map((c: any) => (
           <li>
-            <a href={c.url}><ChapterName label={c.label} title={c.title} /></a>
+            <a class="ct-link" href={c.url}>
+              {c.number != null ? (
+                <><span class="ct-num"><span class="visually-hidden">Chapter </span>{c.number}</span><span class="ct-title">{displayTitle(c.title)}</span></>
+              ) : (
+                <span class="ct-title ct-title--full">{displayTitle(c.title)}</span>
+              )}
+            </a>
             {c.subs.length > 0 && (
-              <ul class="toc-subs">{c.subs.map((s: any) => <li><a href={s.url}>{displayTitle(s.title)}</a></li>)}</ul>
+              <ul class="ct-subs">{c.subs.map((s: any) => <li><a href={s.url}>{displayTitle(s.title)}</a></li>)}</ul>
             )}
           </li>
         ))}
@@ -33,9 +44,13 @@ const { book } = Astro.props as { book: any };
     </section>
   ))}
 
-  <ul class="toc toc--back">
+  <ul class="ct-list ct-list--back">
     {book.back.map((c: any) => (
-      <li><a href={c.url}><ChapterName label={c.label} title={c.title} /></a></li>
+      <li>
+        <a class="ct-link" href={c.url}>
+          <span class="ct-title ct-title--full">{c.label && <span class="ct-kicker">{c.label}</span>}{displayTitle(c.title)}</span>
+        </a>
+      </li>
     ))}
   </ul>
 </div>
