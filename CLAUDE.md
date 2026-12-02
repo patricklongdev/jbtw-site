@@ -300,7 +300,7 @@ Not done / needs decisions:
   `run_worker_first`.
 
 ## Visual regression (run on every branch)
-`scripts/visual-regression.mjs` (dev deps: `playwright-core`, `pixelmatch`, `pngjs`; uses the system Chrome, or `CHROME_PATH`) screenshots 19 pages (78 shots; `sub-verse` is a page with verse blockquotes, cid 221; `sub-photos` is a page with photo widgets, its first 4500px show the static one)
+`scripts/visual-regression.mjs` (dev deps: `playwright-core`, `pixelmatch`, `pngjs`; uses the system Chrome, or `CHROME_PATH`) screenshots 19 pages plus 2 scrolled viewport shots (`scroll-verse`: cid 221 verse; `scroll-nested`: cid 257 nested quotation) = 86 shots (`sub-verse` is a page with verse blockquotes; `sub-photos` is a page with photo widgets, its first 4500px show the static one)
 at 1440 and 390 px, each in light and in dark (`prefers-color-scheme: dark` emulated; dark files end in `-dark.png`) (home, Publications, both contents pages, a chapter with an intro, a chapter with "In this chapter" only, a sub-section with
 footnotes, a sub-section with a restored note, an appendix, a case-law page, the Arbour Report, Resources, Gallery landing, a gallery section, the
 video page, About, Contact, plus the book sidebar drawer open at 390) and compares two runs. Full pages are capped at 4500 px.
