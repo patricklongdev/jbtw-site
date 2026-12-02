@@ -223,6 +223,11 @@ in the scraper repo: `corrections.csv` (archive typos: cid, location, found, rep
 the wrong number of matches or ambiguity; `found` matches whitespace-flexibly; `context` is the exact raw-MDX window; title rows
 change the frontmatter title and its `## ` heading together); `corrections.csv` and `corrections-applied.md` stay as the record of
 every difference from the archive.
+- **Titles and slugs (`update_subsections.py` is retired).** A title fix is a `corrections.csv` row with location `title`: it patches every
+  title field (`title`, `chapter`, `subsection_title`, `chapter_title`, the breadcrumb items and the `##` heading) and never touches a
+  slug. A slug change is a manual edit to the frontmatter (`chapter_slug` / `subsection_slug`; keep `jbtw-scraper/slugs.json` in step),
+  described in `manual-edits.csv`, plus a redirect from the old URL in the legacy-URL map (`scripts/data/legacy-urls.json`, which the Worker
+  301s in one hop); then run the redirect acceptance check (all old URLs in one hop).
 **Every branch that changes book MDX** runs, from `../jbtw-scraper/`:
 - `python mdx_diff_report.py` (apply_corrections does it too) → `text-change-report.md`: every changed line must be explained by a
   corrections / photos / manual-edits row; unexplained lines are listed for Patrick's review (exit 1).
