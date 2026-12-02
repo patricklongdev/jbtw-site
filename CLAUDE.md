@@ -313,4 +313,8 @@ was deleted; it is simply not built, linked or redirected-to. To bring it back:
 
 ## Typo-pass list (questions for Prof. Jackson)
 - About #site text mentions the Voices section; ask Prof. Jackson whether to keep or reword.
+- Titles italicised in some places and plain in others in the book body (left as in the archive; ask Prof. Jackson whether to make them consistent). Plain occurrences,
+  by title: "Bill of Rights" 63 and "Canadian Bill of Rights" 21 (statute), "Charter of Rights" 29 and "Charter of Rights and Freedoms" 15, "Task Force Report" 13,
+  "National SHU Review Committee" 13, "Report to Parliament" 10, "Federal Court Act" 9, "Oswald and Cardinal" 9, "Legal Services Society" 8,
+  "Annual Report of the Correctional Investigator" 6 (36 title strings in all; found by comparing italic and plain occurrences in `output/mdx`).
 - cid 12 ("Beyond the Ken of the Courts"): "(R.S.C. 1970 c.10 (2d Supp.))charted new depths" is missing a space in the original page ("))charted"); ask whether to add one ("(2d Supp.)) charted").
