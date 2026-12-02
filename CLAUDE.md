@@ -34,9 +34,13 @@ jbtw/
     worker.js            GENERATED — redirects Worker; never edit by hand
 ```
 
-Edit content in `../jbtw-scraper/output/mdx/` (or the converters), not in `src/content/chapters/`
-(overwritten on every build). If MDX frontmatter changes, run
-`update_subsections.py` from `../jbtw-scraper/` first.
+**Canonical copy: `../jbtw-scraper/output/mdx/`.** Edit book text there (direct edits are normal; record each in the scraper's
+`corrections.csv`, `photos.csv` or `manual-edits.csv`). `src/content/chapters/` is a **generated copy** that `sync-content.mjs`
+overwrites on every build; do not edit it (`_DO-NOT-EDIT.md` in that folder says so). `_sync-manifest.json` there holds the hash of
+every file the sync wrote; if a file in the copy is changed any other way, the next build **fails** and names it (`SYNC_ALLOW_DRIFT=1`
+overwrites it anyway; the check works without the scraper folder, so CI catches it too). `node scripts/sync-content.mjs --check`
+also fails when the copy is stale relative to `output/mdx/`. The site build makes no network calls (checked: a full build with
+every non-loopback connection blocked and logged made 0 attempts, including the old site).
 
 ## Build & deploy
 `npm run build` = `pre-build.mjs` (fails if `public/pagefind/` exists; cleans `dist/`) → `sync-content.mjs` →
@@ -195,30 +199,39 @@ redirects. Commit it and `worker.js` when they change.
   `source_url` frontmatter keeps the original). Unmapped ones are listed in the sync output.
 
 ## Scraper pipeline notes (`../jbtw-scraper/`, separate git repo)
-Run from `../jbtw-scraper/` with `/usr/local/bin/python3` (has lxml/bs4/markdownify; deps in its `requirements.txt`, no venv). Post-stitch order:
-`update_resource_links.py`, `update_subsections.py` (now idempotent), then the site's `npm run build`.
+Run from `../jbtw-scraper/` with `/usr/local/bin/python3` (has lxml/bs4/markdownify; deps in its `requirements.txt`, no venv).
+**The committed `output/mdx/` is the canonical book text; the archive (`output/raw_html`, `footnote_pages`) and the scraper are the
+historical record. Nothing regenerates the MDX any more.** `scraper.py --stage stitch|all` and `--test-cid` refuse unless given
+`--into <scratch dir>` outside `output/mdx/` (comparison only); the one-off repair scripts (`update_subsections.py`,
+`update_resource_links.py`, `fix_*.py`, `dedupe_pages.py`, `italicise_book_titles.py`, `restore_orphan_footnotes.py`,
+`reclassify_toc_pages.py`) are retired to `../jbtw-scraper/archive/` and exit immediately. Only `apply_corrections.py` (and the planned
+photos script) edit the MDX in place, and each writes `text-change-report.md`.
 - Page classification (`lib/crawler.py`): a `book.asp` page is a TOC only if it has no body text outside
   its links. Before this, 14 short content pages (cids 18, 25, 35, 44, 60, 68, 73, 80, 82, 107, 141, 178,
   233, 246) were treated as TOCs and lost ~3,000 words; fixed and restored (commit 7334aa8).
-- `reclassify_toc_pages.py` re-applies the classifier to an existing `content_map.json` without
-  re-crawling; `python scraper.py --stage stitch --cid N ...` restitches only those CIDs, so the
-  post-processing of every other MDX file is not clobbered.
+- (history) `reclassify_toc_pages.py` re-applied the classifier to `content_map.json`; it and the restitch route are retired (see above).
 - Known remaining losses (report only, see `../jbtw-scraper/coverage-report.md`):
   grey right-hand sidebar boxes and photo captions are excluded by the extractor (73 distinct, of which
   ~14 are editorial update notes over 15 words, ~550 words); ~27 footnote paragraphs in
   `../jbtw-scraper/output/footnote_pages/` are not in the MDX; Resources link descriptions are not migrated.
 
 ### Text corrections pipeline (scraper repo)
-Text fixes to the book MDX are never made by hand-editing `output/mdx/`. They are rows in `../jbtw-scraper/corrections.csv`
-(cid, location, found, replacement, expect, context, reason, approved-by), applied by `apply_corrections.py`, which runs last in
-`run_stitch` and again after `update_subsections.py`, so a restitch keeps them. It fails loudly (stitch stops) on a row that is
-unapproved, finds the wrong number of matches (`expect`, default 1), or is ambiguous; a row already applied is skipped.
-`found` matches whitespace-flexibly; `context` is the exact raw-MDX window that makes the row unique. Title rows change the
-frontmatter title and its `## ` heading together. Each run writes `corrections-applied.md`.
-`ocr_scan.py` writes `ocr-review.csv` (report only; `cc_view.py` adds a second opinion for medium/low rows) and
-`build_corrections.py` turns approved review rows into corrections rows. Only Patrick's approval counts (`approved-by`).
-Changed corrections can change titles, so after applying a batch run the acceptance checks: identical URL set, the 34 merges,
-912 old-URL redirects in one hop, 0 broken links, visual regression vs production.
+The MDX is canonical, so text changes are made **directly in `../jbtw-scraper/output/mdx/`** and every one is recorded. Records, all
+in the scraper repo: `corrections.csv` (archive typos: cid, location, found, replacement, expect, context, reason, approved-by),
+`photos.csv` (photo placement, planned) and `manual-edits.csv` (a described hand edit: cid, old, new, description, approved-by).
+`apply_corrections.py` applies `corrections.csv` to the MDX in place (idempotent; fails loudly on an unapproved row, a missing text,
+the wrong number of matches or ambiguity; `found` matches whitespace-flexibly; `context` is the exact raw-MDX window; title rows
+change the frontmatter title and its `## ` heading together); `corrections.csv` and `corrections-applied.md` stay as the record of
+every difference from the archive.
+**Every branch that changes book MDX** runs, from `../jbtw-scraper/`:
+- `python mdx_diff_report.py` (apply_corrections does it too) → `text-change-report.md`: every changed line must be explained by a
+  corrections / photos / manual-edits row; unexplained lines are listed for Patrick's review (exit 1).
+- `python audit_mdx.py` → `mdx-audit.md`: duplicate paragraphs, literal asterisks and odd italics (and new italic spans), paragraphs that
+  matched the archive before and no longer do (tagged explained / not explained by a row), and any script that writes MDX outside the
+  allow-list. New findings vs `main` make it exit 1; report them, do not hide them.
+`ocr_scan.py` writes `ocr-review.csv` (report only); `build_corrections.py` / `build_dashes.py` turn approved review rows into
+corrections rows. Only Patrick's approval counts (`approved-by`). A text change can change titles, so also run the acceptance checks:
+identical URL set, the 34 merges, 912 old-URL redirects in one hop, 0 broken links, visual regression vs production.
 
 ## Conventions
 - Case law pop-up links in chapters point at `/resources/case-law/{slug}/` (56 links, all
