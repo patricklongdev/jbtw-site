@@ -8,32 +8,29 @@ export function getStaticPaths() {
   return sections.map((s) => ({ params: { slug: s.slug }, props: { section: s } }));
 }
 const { section } = Astro.props;
-// Every photo is shown at the same height: the section's smallest native height, so nothing is upscaled.
-const rowH = Math.min(...section.images.map((i) => i.height));
+// One photo per entry at its native size; the left column is as wide as the section's widest photo (365px cap).
+const col = Math.min(365, Math.max(...section.images.map((i) => i.width)));
 ---
 
 <BaseLayout title={`${section.title} — Gallery — Justice Behind the Walls`} search={{ source: 'Site pages', context: 'Gallery' }}>
   <h1>{section.title}</h1>
   <GalleryNav current={section.slug} />
 
-  <div class="gallery-rows">
-    {section.images.map((img, i) => {
-      const w = Math.round((img.width * rowH) / img.height);
-      return (
-        <figure class="gallery-fig" style={`--w:${w}px;--nw:${img.width}px`}>
-          <img
-            src={imageUrl(section.id, img.filename)}
-            alt={img.caption.split('\n')[0]}
-            width={img.width}
-            height={img.height}
-            loading="lazy"
-            decoding="async"
-            data-pagefind-meta={i === 0 ? 'image[src], image_alt[alt]' : undefined}
-          />
-          <figcaption>{img.caption}</figcaption>
-        </figure>
-      );
-    })}
+  <div class="gallery-entries" style={`--col:${col}px`}>
+    {section.images.map((img, i) => (
+      <figure class="gallery-entry" style={`--nw:${img.width}px`}>
+        <img
+          src={imageUrl(section.id, img.filename)}
+          alt={img.caption.split('\n')[0]}
+          width={img.width}
+          height={img.height}
+          loading="lazy"
+          decoding="async"
+          data-pagefind-meta={i === 0 ? 'image[src], image_alt[alt]' : undefined}
+        />
+        <figcaption>{img.caption}</figcaption>
+      </figure>
+    ))}
   </div>
 
   <GalleryPager current={section.slug} />
