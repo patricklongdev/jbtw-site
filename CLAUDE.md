@@ -188,9 +188,8 @@ redirects. Commit it and `worker.js` when they change.
 - Lookups are case-insensitive. Unmatched requests fall through to static assets/404.
 - Gallery photo pages: `/04_gallery_01_01.html`…`_05` → `/gallery/bc-penitentiary/|kent/|matsqui/|people/|red-road/` (one page per section; `/gallery/` is an index, and a small script there sends the old `#bc_pen`… hashes to the section pages).
 - Gallery video: `/04_gallery_video_01_01.html` → `/gallery/video/`; `_02`…`_05` (Parts 01–04) → `/gallery/video/#part-1…4`.
-- Voices: `/03_voices_00.html` → `/voices/`; Churchill (`03_voices_01_01_00/01/02`) → `/voices/words/churchill/`,
-  Harpine → `/voices/words/harpine/`, Gallant (`03_voices_01_03_00/01/02`) → `/voices/words/gallant/`,
-  murals `03_voices_02_01.html` → `/voices/art/aboriginal-murals/`. Voices content is scanned images (alt text and captions only are searchable).
+- Voices is **switched off** (see "Restoring Voices" below): `/voices/…` and the old `03_voices_*` pages (incl. continuation pages)
+  302 to `/` (temporary; `TEMPORARY_STATIC` / `TEMPORARY_PREFIXES` in `scripts/lib/redirect-maps.mjs`).
 - Old-domain links inside content (`http(s)://www.justicebehindthewalls.net/...`, 412 of them)
   are rewritten to new URLs by `sync-content.mjs` using the same maps (body only;
   `source_url` frontmatter keeps the original). Unmapped ones are listed in the sync output.
@@ -247,3 +246,21 @@ Not done / needs decisions:
   (see `../jbtw-scraper/restore_orphan_footnotes.py`). Photo captions and the photos themselves are still not carried over.
 - Launch: domain move, apex→www redirect, DNS control (checklist above); Workers free-plan request limit with
   `run_worker_first`.
+
+## Restoring Voices
+Voices (Words: Churchill speech, Harpine poem, Gallant poems; Art: Aboriginal murals) was built and then taken offline on request. Nothing
+was deleted; it is simply not built, linked or redirected-to. To bring it back:
+1. `git mv src/pages/_voices src/pages/voices` (Astro ignores `_`-prefixed folders under `src/pages`) and
+   `git mv unpublished/voices public/voices` (the scans: `words/`, `poetry/`, `art/`). Content and captions live in `src/data/voices.ts`;
+   the `.voices-group` styles are still in `public/styles/global.css`.
+2. Add `{ label: 'Voices', href: '/voices/' }` to `src/components/SiteNav.astro` (between Publications and Gallery) and
+   `<a href="/voices/">Voices</a><span aria-hidden="true">·</span>` back to the section links in `src/pages/index.astro`.
+   Re-link "Voices" in About's #site text (`src/pages/about/index.astro`).
+3. In `scripts/lib/redirect-maps.mjs` delete `TEMPORARY_STATIC`'s `03_voices_*` entries and the `/voices` prefix, and add back to
+   `LEGACY_STATIC`: `/03_voices_00.html` → `/voices/`; `/03_voices_01_01_00|01|02.html` → `/voices/words/churchill/`;
+   `/03_voices_01_02_00.html` → `/voices/words/harpine/`; `/03_voices_01_03_00|01|02.html` → `/voices/words/gallant/`;
+   `/03_voices_02_01.html` → `/voices/art/aboriginal-murals/` (301s, one hop).
+4. Rebuild; check 0 broken internal links and that the old URLs land on the pages in one hop. The pages are indexed under "Site pages".
+
+## Typo-pass list (questions for Prof. Jackson)
+- About #site text mentions the Voices section; ask Prof. Jackson whether to keep or reword.
