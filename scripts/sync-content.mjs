@@ -2,8 +2,17 @@
  * Copies scraped MDX files from output/mdx/ into src/content/chapters/,
  * sanitizing bare `<` characters that aren't valid HTML/JSX tags so MDX
  * doesn't choke on OCR artifacts like `fO<xl`.
+ *
+ * The scraper's output/mdx/ is the CANONICAL book text; src/content/chapters/ is a generated copy that this script
+ * overwrites on every build. To catch edits made in the copy, the sha256 of every file this script wrote is kept in
+ * src/content/chapters/_sync-manifest.json (committed). Before doing anything, each file in the copy is checked
+ * against it: a file that differs from what the last sync wrote (or is not in the manifest) was edited outside the sync,
+ * and the build FAILS, naming the files (override with SYNC_ALLOW_DRIFT=1 to overwrite them). This check needs no scraper
+ * folder, so it also runs on a plain git checkout / CI. `--check` additionally fails when the copy is stale relative to
+ * output/mdx/ (nothing is written).
  */
 import { readdir, readFile, writeFile, mkdir } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -15,6 +24,36 @@ const SOURCE = join(__dirname, '../../jbtw-scraper/output/mdx');
 const DEST = join(__dirname, '../src/content/chapters');
 
 await mkdir(DEST, { recursive: true });
+
+const MANIFEST = join(DEST, '_sync-manifest.json');
+const CHECK_ONLY = process.argv.includes('--check');
+const ALLOW_DRIFT = process.env.SYNC_ALLOW_DRIFT === '1';
+const sha = (text) => createHash('sha256').update(text).digest('hex');
+
+// 1. Was anything in the generated copy edited by hand since the last sync?
+{
+  let manifest = null;
+  try { manifest = JSON.parse(await readFile(MANIFEST, 'utf8')); } catch { /* none yet */ }
+  const present = (await readdir(DEST)).filter((f) => f.endsWith('.mdx'));
+  if (!manifest) {
+    console.warn('sync-content: no _sync-manifest.json, so edits in src/content/chapters/ cannot be detected this run');
+  } else {
+    const drift = [];
+    for (const f of present) {
+      const h = sha(await readFile(join(DEST, f), 'utf8'));
+      if (!(f in manifest)) drift.push(`${f}  (not produced by the sync)`);
+      else if (manifest[f] !== h) drift.push(`${f}  (differs from what the sync wrote)`);
+    }
+    for (const f of Object.keys(manifest)) if (!present.includes(f)) drift.push(`${f}  (deleted from the copy)`);
+    if (drift.length) {
+      const msg = `\nsync-content: ${drift.length} file(s) in src/content/chapters/ were changed outside the sync:\n  ${drift.slice(0, 25).join('\n  ')}\n` +
+        `src/content/chapters/ is a GENERATED copy of jbtw-scraper/output/mdx/ and is overwritten on every build. Make the edit in output/mdx/ ` +
+        `(record it in corrections.csv or manual-edits.csv) and re-run the sync. SYNC_ALLOW_DRIFT=1 overwrites these files anyway.\n`;
+      if (ALLOW_DRIFT) console.warn(msg + 'SYNC_ALLOW_DRIFT=1 set: continuing and overwriting.');
+      else { console.error(msg); process.exit(1); }
+    }
+  }
+}
 
 const files = await readdir(SOURCE).catch(() => {
   console.warn('sync-content: jbtw-scraper/output/mdx/ not found — skipping');
@@ -242,13 +281,32 @@ function sanitizeMdx(content) {
 }
 
 let copied = 0;
+const newManifest = {};
+const stale = [];
 for (const file of files) {
   if (!file.endsWith('.mdx')) continue;
   const raw = await readFile(join(SOURCE, file), 'utf8');
   currentFile = file;
-  await writeFile(join(DEST, file), sanitizeMdx(raw), 'utf8');
+  const out = sanitizeMdx(raw);
+  newManifest[file] = sha(out);
+  if (CHECK_ONLY) {
+    const have = await readFile(join(DEST, file), 'utf8').catch(() => null);
+    if (have !== out) stale.push(file);
+  } else {
+    await writeFile(join(DEST, file), out, 'utf8');
+  }
   copied++;
 }
+for (const f of (await readdir(DEST)).filter((x) => x.endsWith('.mdx') && !(x in newManifest))) {
+  console.warn(`sync-content: ${f} in src/content/chapters/ has no source in output/mdx/ (stale; delete it)`);
+  stale.push(f);
+}
+if (CHECK_ONLY) {
+  if (stale.length) { console.error(`sync-content --check: ${stale.length} file(s) differ from a fresh sync of output/mdx/:\n  ${stale.slice(0, 25).join('\n  ')}`); process.exit(1); }
+  console.log(`sync-content --check: ${copied} files identical to a fresh sync of output/mdx/`);
+  process.exit(0);
+}
+await writeFile(MANIFEST, JSON.stringify(Object.fromEntries(Object.entries(newManifest).sort()), null, 1) + '\n', 'utf8');
 
 console.log(`sync-content: ${copied} MDX files → src/content/chapters/`);
 console.log(`sync-content: ${linkStats.rewritten} old-domain links rewritten, ${linkStats.unmapped.length} unmapped`);
