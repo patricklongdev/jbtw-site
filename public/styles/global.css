@@ -919,3 +919,5 @@ main.page section:first-of-type > h2 { margin-top: 2rem; }
 .rows__note { font-size: 0.875rem; color: var(--bs-mute); }
 .rows__desc { display: block; margin-top: 0.2rem; font-size: 0.9rem; line-height: 1.5; color: var(--bs-mute); }
 .rows__desc a { color: inherit; }
+
+.count-label { font-family: system-ui, -apple-system, sans-serif; font-size: 0.8rem; color: var(--bs-mute); margin: 0 0 1rem; }

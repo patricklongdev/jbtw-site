@@ -247,6 +247,20 @@ Not done / needs decisions:
 - Launch: domain move, apex→www redirect, DNS control (checklist above); Workers free-plan request limit with
   `run_worker_first`.
 
+## Copy rule (site text)
+Site text comes **only** from (a) the archive, quoted exactly; (b) verified bibliographic facts (title, subtitle, publisher, year, ISBN);
+or (c) neutral, countable labels ("45 cases", "PDF", date ranges, photo counts). No new descriptive, evaluative or historical copy
+without Patrick's approval. Where text is still wanted from Prof. Jackson, leave it out and list it below; do not write placeholder copy.
+Verified bibliography: *Justice behind the Walls*, Vancouver: Douglas & McIntyre, 2002 (ISBN 155 054 893X); *Prisoners of Isolation:
+Solitary Confinement in Canada*, Toronto: University of Toronto Press, 1983 (checked against library catalogues).
+The audit of every piece of non-archive text is `../jbtw-scraper/copy-audit.md`.
+
+### TODO: text awaiting Prof. Jackson
+- Introductions for the Arbour Report page, the Case Law page and the West Coast Newsletter page (the archive has none beyond the
+  newsletter's Acrobat note); short descriptions for the hosted papers on Resources, if wanted.
+- Gallery intro (draft supplied by Patrick, not archive text) and the home page intro: confirm wording.
+- Contact intro uses the archive text; confirm it is still wanted.
+
 ## Restoring Voices
 Voices (Words: Churchill speech, Harpine poem, Gallant poems; Art: Aboriginal murals) was built and then taken offline on request. Nothing
 was deleted; it is simply not built, linked or redirected-to. To bring it back:

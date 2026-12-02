@@ -17,7 +17,7 @@ const sorted = cases.sort((a, b) =>
     </ol>
   </nav>
   <h1>Case Law</h1>
-  <p>Cases cited in <em>Justice Behind the Walls</em> and <em>Prisoners of Isolation</em>.</p>
+  <p class="count-label">{sorted.length} cases</p>
   <ul>
     {sorted.map((entry) => (
       <li>
