@@ -268,9 +268,10 @@ function sanitizeMdx(content) {
     .replace(/<sup id="fnref-(\d+)">/g, '<sup id="fnref-$1" data-pagefind-ignore>');
 
   // Editorial notes: MDX does not remap literal lowercase JSX tags, so the scraper's
-  // <aside data-label="X"> becomes <AsideNote label="X"> (mapped to Aside.astro via Content components).
+  // <aside data-note="ID" data-date="March 2027"> becomes <AsideNote note="ID" date="March 2027">
+  // (mapped to Aside.astro via Content components; the date attribute is optional).
   sanitized = sanitized
-    .replace(/<aside data-label="([^"]*)">/g, '<AsideNote label="$1">')
+    .replace(/<aside data-note="([^"]*)"(?: data-date="([^"]*)")?>/g, (_, id, date) => `<AsideNote note="${id}"${date ? ` date="${date}"` : ''}>`)
     .replace(/<\/aside>/g, '</AsideNote>');
 
   // Escape bare { and } — MDX treats these as JS expression delimiters.

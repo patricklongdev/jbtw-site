@@ -237,6 +237,20 @@ every difference from the archive.
 corrections rows. Only Patrick's approval counts (`approved-by`). A text change can change titles, so also run the acceptance checks:
 identical URL set, the 34 merges, 912 old-URL redirects in one hop, 0 broken links (`npm run check:links` after a build; it also checks relative links and #fragments, and is the standard link check), visual regression vs production.
 
+## Editorial notes (the author's updates)
+An editorial note is the author stepping outside the text: Prof. Jackson's later updates (the old site's grey side box, 9 so far, and new ones). It reads
+differently from a blockquote (indented serif, grey bar) and a nested quote (further indented): a **hanging rule**. At 1024px and wider a thin (1.5px) navy rule hangs 1.1rem to the left of the note text, and the **whole note (rule, label, text) is outdented** beside the text column: shifted left with its width unchanged (so both edges are offset from the body column), by 2.75rem from about 1280px, easing in below that (0.4rem at 1024) so the rule is never closer than 1.5rem to the sidebar (1.8rem at 1024). The outdent is `--note-outdent` on `.aside-note`, a `clamp()` of `.book-content`'s width (`container-type: inline-size`, so a scrollbar cannot change it). Below 1024px the rule is at the
+column edge and the text is indented 0.9rem. Sans (system-ui), 0.889rem (one step below the 1rem body), mid grey (`--mute-2`), line height 1.6; no box
+or tint; links follow the running-text rule; light and dark via the existing tokens. A small label sits above the note in the "CHAPTER N" label style (letter-spaced caps, `--bs-mute`):
+"Author's note", plus " · 2027" when the row has a date. **The label text is defined once**, as `NOTE_LABEL` at the top of `Aside.astro`. The label is not indexed by search; the note text is.
+The component is `src/components/Aside.astro` (styles under "Editorial notes" in `global.css`).
+
+**To add a note: add one row to `jbtw-scraper/notes.csv`** (note_id, book, cid, anchor, text, date), run `python notes.py` in `jbtw-scraper/`, then `npm run build` here.
+`anchor` is the first 6-10 words of the paragraph or blockquote the note follows (it must match exactly one in that cid); `text` is one paragraph of Markdown
+(italics, links); `date` is optional (`March 2027`; leave empty for none, never invent one). Book titles get italics and quotes become typographic automatically.
+`notes.py` inserts `<aside data-note="id" data-date="...">` into `output/mdx/cid_NNNN.mdx` (idempotent, fails loudly on a bad anchor or an aside with no row), and
+`sync-content.mjs` maps it to `<AsideNote note="id" date="...">`. Text-change report: each insertion is explained by its notes.csv row.
+
 ## Photos in book pages (photo widgets)
 A photo attached to a paragraph shows as a compact widget after that paragraph (thumbnail left, caption right; caption under the photo below
 640px); clicking the thumbnail (only when the full-size image is at least 1.5x the thumbnail's width, or height for a portrait; otherwise the widget is a static figure with no link or overlay, and `src/data/photos.json` records `zoomable`) opens a native `<dialog>` overlay with the full-size image, caption and credit (Escape, backdrop click or the
@@ -294,13 +308,13 @@ Not done / needs decisions:
   They are ~2000s-era links; check for link rot before importing.
 - External case links: all 19 lexum.umontreal.ca links (SCC cases) are dead (host gone) and kentlaw.edu
   redirects to the IIT homepage; CanLII replacements partly identified (not applied).
-- Restored in the `content` batch: sidebar editorial notes (9, as `<aside>` → `Aside.astro`) and all dropped PoI footnotes
+- Restored in the `content` batch: sidebar editorial notes (9, as `<aside>` → `Aside.astro`; now managed by `notes.csv`, see "Editorial notes") and all dropped PoI footnotes
   (see `../jbtw-scraper/restore_orphan_footnotes.py`). Photo captions and the photos themselves are still not carried over.
 - Launch: domain move, apex→www redirect, DNS control (checklist above); Workers free-plan request limit with
   `run_worker_first`.
 
 ## Visual regression (run on every branch)
-`scripts/visual-regression.mjs` (dev deps: `playwright-core`, `pixelmatch`, `pngjs`; uses the system Chrome, or `CHROME_PATH`) screenshots 19 pages plus 2 scrolled viewport shots (`scroll-verse`: cid 221 verse; `scroll-nested`: cid 257 nested quotation) = 86 shots (`sub-verse` is a page with verse blockquotes; `sub-photos` is a page with photo widgets, its first 4500px show the static one)
+`scripts/visual-regression.mjs` (dev deps: `playwright-core`, `pixelmatch`, `pngjs`; uses the system Chrome, or `CHROME_PATH`) screenshots 19 pages plus 5 scrolled viewport shots (`scroll-verse`: cid 221 verse; `scroll-nested`: cid 257 nested quotation; `scroll-note`: cid 103 note; `scroll-note-before-quote`: cid 261 note above a blockquote; `scroll-note-after-quote`: cid 260 note below a blockquote) = 98 shots (`sub-verse` is a page with verse blockquotes; `sub-photos` is a page with photo widgets, its first 4500px show the static one)
 at 1440 and 390 px, each in light and in dark (`prefers-color-scheme: dark` emulated; dark files end in `-dark.png`) (home, Publications, both contents pages, a chapter with an intro, a chapter with "In this chapter" only, a sub-section with
 footnotes, a sub-section with a restored note, an appendix, a case-law page, the Arbour Report, Resources, Gallery landing, a gallery section, the
 video page, About, Contact, plus the book sidebar drawer open at 390) and compares two runs. Full pages are capped at 4500 px.

@@ -51,6 +51,9 @@ export const PAGES = [
 const SCROLLED = [
   ['scroll-verse', '/publications/justice-behind-the-walls/sector-5/the-power-to-search-and-the-protection-of-privacy/the-values-of-a-barbarian-prince/', 'blockquote.verse, blockquote:has(br)'],   // cid 221: verse
   ['scroll-nested', '/publications/justice-behind-the-walls/sector-6/the-arbour-proposal-for-a-new-judicial-remedy/', 'blockquote blockquote'],   // cid 257: a nested quotation
+  ['scroll-note', '/publications/justice-behind-the-walls/sector-3/bringing-justice-to-the-disciplinary-process/the-case-for-prisoner-representation/', '.aside-note'],   // cid 103: an editorial note
+  ['scroll-note-before-quote', '/publications/justice-behind-the-walls/sector-6/judicial-review-the-residual-role-of-the-courts/', '.aside-note'],   // cid 261: a note directly above a blockquote
+  ['scroll-note-after-quote', '/publications/justice-behind-the-walls/sector-6/the-ccra-five-year-review/', 'blockquote:has(+ .aside-note)'],   // cid 260: a note directly below a blockquote
 ];
 // 390 only: the book sidebar drawer, open
 const DRAWER = ['sub-drawer-open', CHAPTER + 'the-case-for-prisoner-representation/'];
