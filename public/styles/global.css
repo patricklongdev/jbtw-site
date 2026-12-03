@@ -939,7 +939,7 @@ body:has(.home-intro) > main { max-width: 60rem; padding-top: 3rem; padding-bott
 
 /* Editorial notes: the author stepping outside the text (the old site's grey side box, and later updates). A hanging rule:
    the text sits exactly on the body text's left edge and a thin navy rule hangs in the gutter to its left (1.1rem out), so
-   nothing is indented. Sans, one step smaller than the body, mid grey; no label, box or tint. Blockquotes are indented serif
+   nothing is indented. Sans, one step smaller than the body, mid grey; a small "Author's note" label above (the CHAPTER N label style); no box or tint. Blockquotes are indented serif
    with a grey bar; this is neither. At 1024px the gutter between the sidebar rule and the text is ~1.8rem, so the rule stays clear.
    Below 1024px there is no gutter: the rule sits at the column edge and the text is indented a little. */
 .aside-note {
@@ -955,7 +955,9 @@ body:has(.home-intro) > main { max-width: 60rem; padding-top: 3rem; padding-bott
 }
 .aside-note__body p { margin-bottom: 0.6rem; }
 .aside-note__body p:last-child { margin-bottom: 0; }
-.aside-note__date { margin: 0.4rem 0 0; font-size: 0.8rem; line-height: 1.4; color: var(--mute-2); }
+.aside-note__label {   /* same style as the "CHAPTER N" label (.chapter-label) */
+  margin: 0 0 0.3rem; font-size: 0.8rem; line-height: 1.4; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--bs-mute);
+}
 
 /* ── Gallery video ──────────────────────────────────────────────────── */
 /* Source is 320x240; shown at up to 2x (640px), never stretched to the column. */

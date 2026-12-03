@@ -241,9 +241,10 @@ identical URL set, the 34 merges, 912 old-URL redirects in one hop, 0 broken lin
 An editorial note is the author stepping outside the text: Prof. Jackson's later updates (the old site's grey side box, 9 so far, and new ones). It reads
 differently from a blockquote (indented serif, grey bar) and a nested quote (further indented): a **hanging rule**. At 1024px and wider the note's text sits on
 the body text's left edge and a thin (1.5px) navy rule hangs in the gutter 1.1rem to its left (clear of the sidebar: ~2.4rem of gutter at 1024); below 1024px the rule is at the
-column edge and the text is indented 0.9rem. Sans (system-ui), 0.889rem (one step below the 1rem body), mid grey (`--mute-2`), line height 1.6; no label,
-box or tint; links follow the running-text rule; light and dark via the existing tokens. An optional date shows as a small grey "Updated March 2027" line at the end
-(`data-pagefind-ignore`; the note text itself is indexed with the page). The component is `src/components/Aside.astro` (styles under "Editorial notes" in `global.css`).
+column edge and the text is indented 0.9rem. Sans (system-ui), 0.889rem (one step below the 1rem body), mid grey (`--mute-2`), line height 1.6; no box
+or tint; links follow the running-text rule; light and dark via the existing tokens. A small label sits above the note in the "CHAPTER N" label style (letter-spaced caps, `--bs-mute`):
+"Author's note", plus " · 2027" when the row has a date. **The label text is defined once**, as `NOTE_LABEL` at the top of `Aside.astro`. The label is not indexed by search; the note text is.
+The component is `src/components/Aside.astro` (styles under "Editorial notes" in `global.css`).
 
 **To add a note: add one row to `jbtw-scraper/notes.csv`** (note_id, book, cid, anchor, text, date), run `python notes.py` in `jbtw-scraper/`, then `npm run build` here.
 `anchor` is the first 6-10 words of the paragraph or blockquote the note follows (it must match exactly one in that cid); `text` is one paragraph of Markdown
