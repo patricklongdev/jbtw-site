@@ -1,8 +1,10 @@
 ---
-// Editorial note from the old site's grey side box. MDX <AsideNote label="NOTE"> maps here (see sync-content.mjs).
-const { label = 'NOTE' } = Astro.props;
+// Editorial note: the author stepping outside the text (the old site's grey side box, and later updates). In the MDX it is
+// <aside data-note="id" data-date="March 2027"> (managed by notes.csv in the scraper); sync-content.mjs maps it to
+// <AsideNote note="id" date="March 2027">. No label and no box: styled as a hanging rule (see "Editorial notes" in global.css).
+const { date = '' } = Astro.props;
 ---
-<aside class="aside-note">
-  <p class="aside-note__label" aria-hidden="true">{label}</p>
+<aside class="aside-note" aria-label="Editorial note">
   <div class="aside-note__body"><slot /></div>
+  {date && <p class="aside-note__date" data-pagefind-ignore>Updated {date}</p>}
 </aside>
