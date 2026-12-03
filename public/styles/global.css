@@ -952,6 +952,12 @@ body:has(.home-intro) > main { max-width: 60rem; padding-top: 3rem; padding-bott
 @media (min-width: 1024px) {
   .aside-note { padding-left: 0; }
   .aside-note::before { left: -1.1rem; }
+  /* Outdent: the whole note (rule, label, text) sits beside the text column, shifted left with its width unchanged, so both its
+     edges are offset from the body column. Full 2.75rem from about 1280px; it eases in below that so the rule never comes within
+     1.5rem of the sidebar (at 1024 the outdent is 0.4rem, leaving ~1.8rem). Measured against .book-content's own width (not the
+     viewport) so a scrollbar cannot change the clearance. */
+  .book-content { container-type: inline-size; }
+  .aside-note { --note-outdent: clamp(0.4rem, 0.4rem + (100cqw - 673px) * 0.186, 2.75rem); position: relative; left: calc(-1 * var(--note-outdent)); }
 }
 .aside-note__body p { margin-bottom: 0.6rem; }
 .aside-note__body p:last-child { margin-bottom: 0; }
