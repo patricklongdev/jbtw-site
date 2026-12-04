@@ -237,6 +237,15 @@ every difference from the archive.
 corrections rows. Only Patrick's approval counts (`approved-by`). A text change can change titles, so also run the acceptance checks:
 identical URL set, the 34 merges, 912 old-URL redirects in one hop, 0 broken links (`npm run check:links` after a build; it also checks relative links and #fragments, and is the standard link check), visual regression vs production.
 
+## Footnotes and prev/next (page order)
+On book pages with footnotes the order is: text → "In this chapter" / prev-next → Notes, **in document order** (no CSS reordering, no client script). The scraper's MDX ends a
+footnoted page with `---`, `## Notes` and the `<p class="footnote">` paragraphs. `src/lib/rehype-footnotes.mjs` (a rehype plugin in `astro.config.mjs`) wraps the text in
+`<ChapterBody>` and that Notes block in `<ChapterNotes>` (dropping the `---`; a page with no Notes block only gets `<ChapterBody>`). `src/components/ChapterContent.astro`
+renders one `part` ("body" or "notes") of an entry; every book page template renders `part="body"` in the default slot and, when `has_footnotes`, `part="notes"` in
+`ChapterLayout`'s named `notes` slot, which sits after prev/next. `ChapterNotes.astro` emits `<section data-footnotes aria-labelledby="notes">` (hairline above, 4rem clear space,
+the "Notes" heading inside). Footnote links and back-links are unchanged (same ids), the footnotes stay indexed by search, and prev/next stays `data-pagefind-ignore`.
+A new page template that renders book MDX must use `ChapterContent` (the wrappers are components that only it supplies).
+
 ## Editorial notes (the author's updates)
 An editorial note is the author stepping outside the text: Prof. Jackson's later updates (the old site's grey side box, 9 so far, and new ones). It reads
 differently from a blockquote (indented serif, grey bar) and a nested quote (further indented): a **hanging rule**. At 1024px and wider a 2px navy rule (the weight of the sidebar's current-page marker) hangs 1.1rem to the left of the note text (gap to the text 1.1rem minus the rule width; unchanged when the rule went from 1.5px to 2px), and the **whole note (rule, label, text) is outdented** beside the text column: shifted left with its width unchanged (so both edges are offset from the body column), by 1.375rem from about 1280px, easing in below that (0.2rem at 1024) so the rule is never closer than 1.5rem to the sidebar (the original 2.75rem / 0.4rem outdent was halved on branch `note-style`). The outdent is `--note-outdent` on `.aside-note`, a `clamp()` of `.book-content`'s width (`container-type: inline-size`, so a scrollbar cannot change it). Below 1024px the rule is at the
@@ -314,7 +323,7 @@ Not done / needs decisions:
   `run_worker_first`.
 
 ## Visual regression (run on every branch)
-`scripts/visual-regression.mjs` (dev deps: `playwright-core`, `pixelmatch`, `pngjs`; uses the system Chrome, or `CHROME_PATH`) screenshots 19 pages plus 5 scrolled viewport shots (`scroll-verse`: cid 221 verse; `scroll-nested`: cid 257 nested quotation; `scroll-note`: cid 103 note; `scroll-note-before-quote`: cid 261 note above a blockquote; `scroll-note-after-quote`: cid 260 note below a blockquote) = 98 shots (`sub-verse` is a page with verse blockquotes; `sub-photos` is a page with photo widgets, its first 4500px show the static one)
+`scripts/visual-regression.mjs` (dev deps: `playwright-core`, `pixelmatch`, `pngjs`; uses the system Chrome, or `CHROME_PATH`) screenshots 21 pages plus 7 scrolled viewport shots (`scroll-poi-nav-notes` and `scroll-poi-orphans-notes`: the end of a PoI page, prev/next and the start of the Notes; `scroll-verse`: cid 221 verse; `scroll-nested`: cid 257 nested quotation; `scroll-note`: cid 103 note; `scroll-note-before-quote`: cid 261 note above a blockquote; `scroll-note-after-quote`: cid 260 note below a blockquote) = 114 shots (`sub-verse` is a page with verse blockquotes; `sub-photos` is a page with photo widgets, its first 4500px show the static one)
 at 1440 and 390 px, each in light and in dark (`prefers-color-scheme: dark` emulated; dark files end in `-dark.png`) (home, Publications, both contents pages, a chapter with an intro, a chapter with "In this chapter" only, a sub-section with
 footnotes, a sub-section with a restored note, an appendix, a case-law page, the Arbour Report, Resources, Gallery landing, a gallery section, the
 video page, About, Contact, plus the book sidebar drawer open at 390) and compares two runs. Full pages are capped at 4500 px.
