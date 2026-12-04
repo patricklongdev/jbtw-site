@@ -23,14 +23,14 @@ const currentUrl = kind === 'chapter' ? chapter.url : sub!.url;
 const sectorCrumb = book.hasSectors && chapter.sectorNumber
   ? [{ label: `Sector ${chapter.sectorNumber}`, href: `${book.url}#sector-${chapter.sectorNumber}` }]
   : [];
-const chapterCrumbLabel = chapter.label ? `${chapter.label} · ${chapter.title}` : chapter.title;
+const chapterCrumbLabel = displayTitle(chapter.label ? `${chapter.label} · ${chapter.title}` : chapter.title);
 const crumbs: Array<{ label: string; href?: string }> = [
   { label: 'Home', href: '/' },
   { label: book.title, href: book.url },
   ...sectorCrumb,
   ...(kind === 'chapter'
     ? [{ label: chapterCrumbLabel }]
-    : [{ label: chapterCrumbLabel, href: chapter.url }, { label: sub!.title }]),
+    : [{ label: chapterCrumbLabel, href: chapter.url }, { label: displayTitle(sub!.title) }]),
 ];
 const subs = chapter.subs;
 // context line shown above search results: "Justice Behind the Walls · Sector 2 · Chapter 3"

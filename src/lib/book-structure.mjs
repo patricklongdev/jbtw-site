@@ -91,7 +91,9 @@ export function smartQuotes(t) {
 }
 
 export function displayTitle(t) {
-  return smartQuotes(String(t ?? '').replace(/\s*--\s*/g, ' \u2014 ').replace(/ - /g, ' \u2013 '));
+  // Display only (stored titles and slugs are untouched): ' -- ' → em dash, ' - ' → en dash, and a hyphen between digits
+  // (a range: 1972-92, April 22-26) → en dash.
+  return smartQuotes(String(t ?? '').replace(/\s*--\s*/g, ' \u2014 ').replace(/ - /g, ' \u2013 ').replace(/(\d)-(?=\d)/g, '$1\u2013'));
 }
 
 /** Short form for the sidebar: the part before the first colon (same rule as chapter slugs). */

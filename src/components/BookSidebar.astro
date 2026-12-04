@@ -4,6 +4,8 @@ import { displayTitle } from '../lib/book-structure.mjs';
 interface Props { book: any; currentUrl: string }
 const { book, currentUrl } = Astro.props;
 
+// width of the number column: as many digits as the book's longest chapter number
+const numDigits = Math.max(1, ...[...book.front, ...book.sectors.flatMap((s: any) => s.chapters), ...book.back].map((c: any) => (c.number != null ? String(c.number).length : 1)));
 const isCurrent = (url: string) => url === currentUrl;
 // A chapter is "current" when we are on its page or on one of its sub-sections
 const chapterIsCurrent = (c: any) =>
@@ -21,9 +23,9 @@ const chapterIsCurrent = (c: any) =>
       <button type="button" class="book-sidebar__close" aria-label="Close contents">×</button>
     </div>
     <nav aria-label={`${book.title} contents`}>
-      <ul class="bs-list">
-        {book.front.map((c: any) => (
-          <li>
+      <ul class="bs-list" style={`--bs-numw: ${numDigits}ch`}>
+        {book.front.map((c: any, i: number) => (
+          <li class:list={{ 'bs-front-last': i === book.front.length - 1 }}>
             <a class:list={['bs-link', { 'bs-parent': chapterIsCurrent(c) && !isCurrent(c.url) }]} href={c.url} aria-current={isCurrent(c.url) ? 'page' : undefined}>
               {c.number != null ? (
                 <>
