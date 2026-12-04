@@ -1,8 +1,6 @@
 ---
-import { render } from 'astro:content';
 import ChapterLayout from '../../../../layouts/ChapterLayout.astro';
-import Aside from '../../../../components/Aside.astro';
-import PhotoWidget from '../../../../components/PhotoWidget.astro';
+import ChapterContent from '../../../../components/ChapterContent.astro';
 import { getBook, neighbours } from '../../../../lib/books';
 
 export async function getStaticPaths() {
@@ -15,9 +13,10 @@ export async function getStaticPaths() {
 const { chapterUrl } = Astro.props;
 const { book, byCid } = await getBook('justice-behind-the-walls');
 const chapter = book.chapters.find((c: any) => c.url === chapterUrl);
-const body = chapter.bodyCid != null ? await render(byCid.get(chapter.bodyCid)) : null;
+const bodyEntry = chapter.bodyCid != null ? byCid.get(chapter.bodyCid) : null;
 const { prev, next } = neighbours(book, chapter.url);
 ---
 <ChapterLayout book={book} chapter={chapter} kind="chapter" prev={prev} next={next}>
-  {body && <body.Content components={{ AsideNote: Aside, PhotoWidget }} />}
+  {bodyEntry && <ChapterContent entry={bodyEntry} part="body" />}
+  <Fragment slot="notes">{bodyEntry?.data.has_footnotes && <ChapterContent entry={bodyEntry} part="notes" />}</Fragment>
 </ChapterLayout>

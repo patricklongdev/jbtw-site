@@ -43,6 +43,8 @@ export const PAGES = [
   ['gallery-landing', '/gallery/'],
   ['gallery-section', '/gallery/bc-penitentiary/'],
   ['sub-verse', '/publications/justice-behind-the-walls/sector-5/the-power-to-search-and-the-protection-of-privacy/the-values-of-a-barbarian-prince/'],   // verse blockquotes (cid 221)
+  ['poi-footnotes', '/publications/prisoners-of-isolation/a-model-for-reform/the-criteria-for-segregation/'],   // PoI sub-section with footnotes: text, prev/next, then Notes
+  ['poi-note-orphans', '/publications/prisoners-of-isolation/solitary-confinement-in-the-age-of-corrections/the-conditions-of-solitary-confinement/'],   // cid 772: footnotes incl. orphans (no back-link) and an author's note
   ['gallery-video', '/gallery/video/'],
   ['about', '/about/'],
   ['contact', '/contact/'],
@@ -55,6 +57,11 @@ const SCROLLED = [
   ['scroll-note-before-quote', '/publications/justice-behind-the-walls/sector-6/judicial-review-the-residual-role-of-the-courts/', '.aside-note'],   // cid 261: a note directly above a blockquote
   ['scroll-note-after-quote', '/publications/justice-behind-the-walls/sector-6/the-ccra-five-year-review/', 'blockquote:has(+ .aside-note)'],   // cid 260: a note directly below a blockquote
 ];
+SCROLLED.push(
+  // end of the text, prev/next, and the start of the notes (scrolled so the nav sits near the top)
+  ['scroll-poi-nav-notes', '/publications/prisoners-of-isolation/a-model-for-reform/the-criteria-for-segregation/', 'nav[aria-label="Sub-section navigation"]'],
+  ['scroll-poi-orphans-notes', '/publications/prisoners-of-isolation/solitary-confinement-in-the-age-of-corrections/the-conditions-of-solitary-confinement/', 'nav[aria-label="Sub-section navigation"]'],
+);
 // 390 only: the book sidebar drawer, open
 const DRAWER = ['sub-drawer-open', CHAPTER + 'the-case-for-prisoner-representation/'];
 
