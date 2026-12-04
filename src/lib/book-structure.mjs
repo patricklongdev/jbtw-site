@@ -91,7 +91,17 @@ export function smartQuotes(t) {
 }
 
 export function displayTitle(t) {
-  return smartQuotes(String(t ?? '').replace(/\s*--\s*/g, ' \u2014 ').replace(/ - /g, ' \u2013 '));
+  // Display only (stored titles and slugs are untouched): ' -- ' → em dash, ' - ' → en dash, and a hyphen between digits
+  // (a range: 1972-92, April 22-26) → en dash.
+  return smartQuotes(String(t ?? '').replace(/\s*--\s*/g, ' \u2014 ').replace(/ - /g, ' \u2013 ').replace(/(\d)-(?=\d)/g, '$1\u2013'));
+}
+
+/** Title as HTML for `set:html` (display only): displayTitle plus the book's own name in italics where it occurs inside a title
+ *  ("Locating Justice behind the Walls on the Correctional Map"). Text is HTML-escaped first. */
+export const BOOK_NAME_RX = /(Justice\s+behind\s+the\s+Walls|Prisoners\s+of\s+Isolation)/gi;
+export function titleHtml(t) {
+  const esc = displayTitle(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return esc.replace(BOOK_NAME_RX, '<em>$1</em>');
 }
 
 /** Short form for the sidebar: the part before the first colon (same rule as chapter slugs). */
@@ -244,6 +254,6 @@ export function buildBook(book, entries) {
 /** Prev/next links around a URL in the book's reading order. */
 export function neighbours(bookStruct, url) {
   const i = bookStruct.sequence.findIndex(p => p.url === url);
-  const link = (p) => p && { title: displayTitle(p.label ? `${p.label} · ${p.title}` : p.title), href: p.url };
+  const link = (p) => p && { title: displayTitle(p.label ? `${p.label} · ${p.title}` : p.title), html: titleHtml(p.label ? `${p.label} · ${p.title}` : p.title), href: p.url };
   return { prev: i > 0 ? link(bookStruct.sequence[i - 1]) : null, next: i >= 0 ? link(bookStruct.sequence[i + 1]) : null };
 }

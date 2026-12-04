@@ -1,8 +1,8 @@
 ---
-import { displayTitle } from '../lib/book-structure.mjs';
+import { displayTitle, titleHtml } from '../lib/book-structure.mjs';
 // "Chapter 3" + "Operation Big Scoop", rendered the same way everywhere.
 // Number and title are separate fields; unnumbered entries show the title only
 // (Conclusion shows its label, "Conclusion", above its title).
 const { label, title } = Astro.props as { label?: string | null; title: string };
 ---
-{label && <><span class="ch-num">{label}</span>{' '}</>}<span class="ch-title">{displayTitle(title)}</span>
+{label && <><span class="ch-num">{label}</span>{' '}</>}<span class="ch-title"><Fragment set:html={titleHtml(title)} /></span>

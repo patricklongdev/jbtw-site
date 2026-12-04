@@ -1,6 +1,6 @@
 ---
 import { getBook } from '../../../../lib/books';
-import { displayTitle } from '../../../../lib/book-structure.mjs';
+import { displayTitle, titleHtml } from '../../../../lib/book-structure.mjs';
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import BookTabs from '../../../../components/BookTabs.astro';
 import indexDataRaw from '../../../../data/index-poi.json';
@@ -66,7 +66,7 @@ const letters = [...grouped.keys()].sort();
                 {entry.links.map((link, i) => (
                   <>
                     {i > 0 && <span class="ref-sep"> · </span>}
-                    <a href={link.url}>{displayTitle(link.title)}</a>
+                    <a href={link.url}><Fragment set:html={titleHtml(link.title)} /></a>
                   </>
                 ))}
               </dd>

@@ -97,7 +97,20 @@
         inner.prepend(p);
       });
     }
-    new MutationObserver(addContextLines).observe(resultsRoot, { childList: true, subtree: true });
+    // Display only: the book's own name inside a result title is italic, as it is in the page's displayed titles.
+    const BOOK_NAME = /(Justice\s+behind\s+the\s+Walls|Prisoners\s+of\s+Isolation)/gi;
+    function italiciseBookNames() {
+      resultsRoot.querySelectorAll<HTMLElement>('.pagefind-ui__result-link, .pagefind-ui__result-nested .pagefind-ui__result-title a').forEach((a) => {
+        if (a.dataset.bookEm || a.querySelector('em')) { a.dataset.bookEm = '1'; return; }
+        const t = a.textContent || '';
+        a.dataset.bookEm = '1';
+        if (!BOOK_NAME.test(t)) { BOOK_NAME.lastIndex = 0; return; }
+        BOOK_NAME.lastIndex = 0;
+        const esc = t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        a.innerHTML = esc.replace(BOOK_NAME, '<em>$1</em>');
+      });
+    }
+    new MutationObserver(() => { addContextLines(); italiciseBookNames(); }).observe(resultsRoot, { childList: true, subtree: true });
 
     function focusInput() {
       setTimeout(() => panel!.querySelector<HTMLInputElement>('.pagefind-ui__search-input')?.focus(), 30);

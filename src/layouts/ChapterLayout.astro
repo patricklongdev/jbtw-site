@@ -1,6 +1,6 @@
 ---
 import BaseLayout from './BaseLayout.astro';
-import { displayTitle } from '../lib/book-structure.mjs';
+import { displayTitle, titleHtml } from '../lib/book-structure.mjs';
 
 /**
  * Layout for every book page with the left sidebar (not the book's contents page).
@@ -23,14 +23,14 @@ const currentUrl = kind === 'chapter' ? chapter.url : sub!.url;
 const sectorCrumb = book.hasSectors && chapter.sectorNumber
   ? [{ label: `Sector ${chapter.sectorNumber}`, href: `${book.url}#sector-${chapter.sectorNumber}` }]
   : [];
-const chapterCrumbLabel = chapter.label ? `${chapter.label} · ${chapter.title}` : chapter.title;
+const chapterCrumbLabel = displayTitle(chapter.label ? `${chapter.label} · ${chapter.title}` : chapter.title);
 const crumbs: Array<{ label: string; href?: string }> = [
   { label: 'Home', href: '/' },
   { label: book.title, href: book.url },
   ...sectorCrumb,
   ...(kind === 'chapter'
     ? [{ label: chapterCrumbLabel }]
-    : [{ label: chapterCrumbLabel, href: chapter.url }, { label: sub!.title }]),
+    : [{ label: chapterCrumbLabel, href: chapter.url }, { label: displayTitle(sub!.title) }]),
 ];
 const subs = chapter.subs;
 // context line shown above search results: "Justice Behind the Walls · Sector 2 · Chapter 3"
@@ -43,11 +43,11 @@ const searchContext = [
 <BaseLayout title={`${displayTitle(pageTitle)} — ${book.title}`} book={book} currentUrl={currentUrl} search={{ source: book.title, context: searchContext }} breadcrumbs={crumbs}>
   {kind === 'sub' && (
     <p class="chapter-label chapter-label--link" data-pagefind-ignore>
-      <a href={chapter.url}>{chapter.label && <><span class="chapter-label__num">{chapter.label}</span> · </>}<span class="chapter-label__title">{displayTitle(chapter.title)}</span></a>
+      <a href={chapter.url}>{chapter.label && <><span class="chapter-label__num">{chapter.label}</span> · </>}<span class="chapter-label__title"><Fragment set:html={titleHtml(chapter.title)} /></span></a>
     </p>
   )}
   {kind === 'chapter' && chapter.label && <p class="chapter-label" data-pagefind-ignore>{chapter.label}</p>}
-  <h1>{displayTitle(pageTitle)}</h1>
+  <h1><Fragment set:html={titleHtml(pageTitle)} /></h1>
 
   <slot />
 
@@ -55,15 +55,15 @@ const searchContext = [
     <section class="in-chapter" aria-labelledby="in-chapter-h" data-pagefind-ignore>
       <p class="chapter-label in-chapter__label" id="in-chapter-h">In this chapter</p>
       <ul class="toc-subs toc-subs--page">
-        {subs.map((s: any) => <li><a href={s.url}>{displayTitle(s.title)}</a></li>)}
+        {subs.map((s: any) => <li><a href={s.url}><Fragment set:html={titleHtml(s.title)} /></a></li>)}
       </ul>
     </section>
   )}
 
   {(prev || next) && (
     <nav aria-label="Sub-section navigation" data-pagefind-ignore>
-      {prev && <a href={prev.href} rel="prev">← {prev.title}</a>}
-      {next && <a href={next.href} rel="next">{next.title} →</a>}
+      {prev && <a href={prev.href} rel="prev">← <Fragment set:html={prev.html} /></a>}
+      {next && <a href={next.href} rel="next"><Fragment set:html={next.html} /> →</a>}
     </nav>
   )}
 
