@@ -375,7 +375,8 @@ was deleted; it is simply not built, linked or redirected-to. To bring it back:
    `LEGACY_STATIC`: `/03_voices_00.html` → `/voices/`; `/03_voices_01_01_00|01|02.html` → `/voices/words/churchill/`;
    `/03_voices_01_02_00.html` → `/voices/words/harpine/`; `/03_voices_01_03_00|01|02.html` → `/voices/words/gallant/`;
    `/03_voices_02_01.html` → `/voices/art/aboriginal-murals/` (301s, one hop).
-4. Rebuild; check 0 broken internal links and that the old URLs land on the pages in one hop. The pages are indexed under "Site pages".
+4. **Editorial note to add:** the cid 22 photo caption (archive page `book.asp?cid=22&pid=322`, the Matsqui mural photo) reads "One of the Aboriginal Murals at Matsqui. Too scroll through all the murals go to the Voices section of this website, and click on Aboriginal Murals". It points at Voices, so it was left out while Voices is off. When Voices returns it becomes an editorial note on cid 22: add one row to `jbtw-scraper/notes.csv` (anchor = the paragraph the photo sat beside; text = the second sentence, as a link to `/voices/art/aboriginal-murals/`; no date), run `python notes.py`. The first sentence stays with the photo (`photos.csv`). "Too scroll" is an archive typo (`corrections.csv`).
+5. Rebuild; check 0 broken internal links and that the old URLs land on the pages in one hop. The pages are indexed under "Site pages".
 
 ## Typo-pass list (questions for Prof. Jackson)
 - About #site text mentions the Voices section; ask Prof. Jackson whether to keep or reword.
