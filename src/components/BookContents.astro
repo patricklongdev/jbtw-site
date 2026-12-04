@@ -1,22 +1,23 @@
 ---
-import { displayTitle } from '../lib/book-structure.mjs';
+import { displayTitle, titleHtml } from '../lib/book-structure.mjs';
 // Contents page body for either book, driven by the same structure as the sidebar (one size up, full titles).
 const { book } = Astro.props as { book: any };
 
+const numDigits = Math.max(1, ...[...book.front, ...book.sectors.flatMap((s: any) => s.chapters), ...book.back].map((c: any) => (c.number != null ? String(c.number).length : 1)));
 ---
-<div class="book-contents">
+<div class="book-contents" style={`--ct-numw: ${(numDigits * 0.55).toFixed(2)}rem`}>
   <ul class="ct-list ct-list--front">
     {book.front.map((c: any) => (
       <li>
         <a class="ct-link" href={c.url}>
           {c.number != null ? (
-            <><span class="ct-num"><span class="visually-hidden">Chapter </span>{c.number}</span><span class="ct-title">{displayTitle(c.title)}</span></>
+            <><span class="ct-num"><span class="visually-hidden">Chapter </span>{c.number}</span><span class="ct-title"><Fragment set:html={titleHtml(c.title)} /></span></>
           ) : (
-            <span class="ct-title ct-title--full">{displayTitle(c.title)}</span>
+            <span class="ct-title ct-title--full"><Fragment set:html={titleHtml(c.title)} /></span>
           )}
         </a>
         {c.subs.length > 0 && (
-          <ul class="ct-subs">{c.subs.map((s: any) => <li><a href={s.url}>{displayTitle(s.title)}</a></li>)}</ul>
+          <ul class="ct-subs">{c.subs.map((s: any) => <li><a href={s.url}><Fragment set:html={titleHtml(s.title)} /></a></li>)}</ul>
         )}
       </li>
     ))}
@@ -30,13 +31,13 @@ const { book } = Astro.props as { book: any };
           <li>
             <a class="ct-link" href={c.url}>
               {c.number != null ? (
-                <><span class="ct-num"><span class="visually-hidden">Chapter </span>{c.number}</span><span class="ct-title">{displayTitle(c.title)}</span></>
+                <><span class="ct-num"><span class="visually-hidden">Chapter </span>{c.number}</span><span class="ct-title"><Fragment set:html={titleHtml(c.title)} /></span></>
               ) : (
-                <span class="ct-title ct-title--full">{displayTitle(c.title)}</span>
+                <span class="ct-title ct-title--full"><Fragment set:html={titleHtml(c.title)} /></span>
               )}
             </a>
             {c.subs.length > 0 && (
-              <ul class="ct-subs">{c.subs.map((s: any) => <li><a href={s.url}>{displayTitle(s.title)}</a></li>)}</ul>
+              <ul class="ct-subs">{c.subs.map((s: any) => <li><a href={s.url}><Fragment set:html={titleHtml(s.title)} /></a></li>)}</ul>
             )}
           </li>
         ))}
@@ -48,7 +49,7 @@ const { book } = Astro.props as { book: any };
     {book.back.map((c: any) => (
       <li>
         <a class="ct-link" href={c.url}>
-          <span class="ct-title ct-title--full">{c.label && <span class="ct-kicker">{c.label}</span>}{displayTitle(c.title)}</span>
+          <span class="ct-title ct-title--full">{c.label && <span class="ct-kicker">{c.label}</span>}<Fragment set:html={titleHtml(c.title)} /></span>
         </a>
       </li>
     ))}
