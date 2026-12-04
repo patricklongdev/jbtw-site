@@ -23,7 +23,7 @@ const chapterIsCurrent = (c: any) =>
       <button type="button" class="book-sidebar__close" aria-label="Close contents">×</button>
     </div>
     <nav aria-label={`${book.title} contents`}>
-      <ul class="bs-list" style={`--bs-numw: ${numDigits}ch`}>
+      <ul class="bs-list" style={`--bs-numw: ${(numDigits * 0.62).toFixed(2)}em`}>
         {book.front.map((c: any, i: number) => (
           <li class:list={{ 'bs-front-last': i === book.front.length - 1 }}>
             <a class:list={['bs-link', { 'bs-parent': chapterIsCurrent(c) && !isCurrent(c.url) }]} href={c.url} aria-current={isCurrent(c.url) ? 'page' : undefined}>

@@ -852,7 +852,7 @@ body:has(.home-intro) > main { max-width: 60rem; padding-top: 3rem; padding-bott
 /* Every level has its current-page rule 0.6rem to the left of its own content: a chapter's rule sits just left of the number column,
    a sub-section's just left of its text. Unnumbered entries (Introduction, Sector 6 entries, Conclusion, Subject index) have their
    title in the title column with the number column left empty, so every title starts at the same x and the numbers hang to the left. */
-.bs-list { --bs-title-x: calc(2px + 0.6rem + var(--bs-numw, 1ch) + 0.5rem); }
+.bs-list { --bs-title-x: calc(2px + 0.6rem + var(--bs-numw, 0.62em) + 0.5rem); }
 /* sub-sections of the current chapter: quieter, indented to the title column, lighter guide line */
 .bs-subs { margin: 0.1rem 0 0.45rem var(--bs-title-x) !important; border-left: 1px solid var(--bs-rule); }
 .bs-subs a { padding-left: 0.6rem; font-size: 0.78rem; color: var(--bs-ink-2); }
@@ -860,7 +860,7 @@ body:has(.home-intro) > main { max-width: 60rem; padding-top: 3rem; padding-bott
 .bs-list > li:last-child { margin-top: 0.9rem; }
 
 /* chapter rows: number in a narrow fixed column; wrapped titles align under the title text */
-.bs-list a.bs-link { display: grid; grid-template-columns: var(--bs-numw, 1ch) minmax(0, 1fr); column-gap: 0.5rem; align-items: baseline; }
+.bs-list a.bs-link { display: grid; grid-template-columns: var(--bs-numw, 0.62em) minmax(0, 1fr); column-gap: 0.5rem; align-items: baseline; }
 .bs-num { text-align: right; font-weight: 500; color: var(--bs-mute); font-variant-numeric: tabular-nums; }
 .bs-link[aria-current="page"] .bs-num { color: var(--bs-navy); }
 .bs-title { min-width: 0; }
