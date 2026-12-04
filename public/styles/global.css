@@ -367,13 +367,17 @@ nav[aria-label="Sub-section navigation"] a[rel="next"] {
 }
 
 /* ── Footnotes ──────────────────────────────────────────────────────── */
+/* The Notes section comes after the prev/next navigation (rendered by ChapterNotes.astro, in document order), so it
+   reads as a separate reference section: its own hairline and more clear space than the nav's. */
 [data-footnotes] {
-  margin-top: 3rem;
+  margin-top: 4rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--rule-2);
   font-size: 0.833rem;
   color: var(--text-2);
 }
+
+[data-footnotes] > h2 { margin-top: 0; }
 
 [data-footnotes] ol {
   padding-left: 1.25rem;

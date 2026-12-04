@@ -52,7 +52,7 @@ const searchContext = [
   <slot />
 
   {kind === 'chapter' && subs.length > 0 && (
-    <section class="in-chapter" aria-labelledby="in-chapter-h" data-hoist-before-footnotes data-pagefind-ignore>
+    <section class="in-chapter" aria-labelledby="in-chapter-h" data-pagefind-ignore>
       <p class="chapter-label in-chapter__label" id="in-chapter-h">In this chapter</p>
       <ul class="toc-subs toc-subs--page">
         {subs.map((s: any) => <li><a href={s.url}>{displayTitle(s.title)}</a></li>)}
@@ -61,18 +61,12 @@ const searchContext = [
   )}
 
   {(prev || next) && (
-    <nav aria-label="Sub-section navigation" data-hoist-before-footnotes data-pagefind-ignore>
+    <nav aria-label="Sub-section navigation" data-pagefind-ignore>
       {prev && <a href={prev.href} rel="prev">← {prev.title}</a>}
       {next && <a href={next.href} rel="next">{next.title} →</a>}
     </nav>
   )}
 
-  <script is:inline>
-    // Keep "In this chapter" and prev/next above the footnotes when both exist
-    (function () {
-      var fn = document.querySelector('[data-footnotes]');
-      if (!fn) return;
-      document.querySelectorAll('[data-hoist-before-footnotes]').forEach(function (el) { fn.before(el); });
-    })();
-  </script>
+  <!-- Footnotes (book pages that have them) come last: text, then "In this chapter" / prev-next, then Notes. -->
+  <slot name="notes" />
 </BaseLayout>

@@ -1,0 +1,21 @@
+---
+import { render } from 'astro:content';
+import Aside from './Aside.astro';
+import PhotoWidget from './PhotoWidget.astro';
+import ChapterBody from './ChapterBody.astro';
+import ChapterNotes from './ChapterNotes.astro';
+import Nothing from './Nothing.astro';
+
+/**
+ * Renders one part of a book page's MDX: part="body" (the text) or part="notes" (the footnotes section).
+ * The MDX is split by src/lib/rehype-footnotes.mjs; the layout places the notes after prev/next.
+ */
+interface Props { entry: any; part: 'body' | 'notes' }
+const { entry, part } = Astro.props;
+const { Content } = await render(entry);
+const shared = { AsideNote: Aside, PhotoWidget };
+const components = part === 'notes'
+  ? { ...shared, ChapterBody: Nothing, ChapterNotes }
+  : { ...shared, ChapterBody, ChapterNotes: Nothing };
+---
+<Content components={components} />
