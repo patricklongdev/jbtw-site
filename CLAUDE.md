@@ -247,7 +247,7 @@ every difference from the archive.
 `ocr_scan.py` writes `ocr-review.csv` (report only); `build_corrections.py` / `build_dashes.py` turn approved review rows into
 corrections rows. Only Patrick's approval counts (`approved-by`). A text change can change titles, so also run the acceptance checks:
 identical URL set, the 34 merges, 912 old-URL redirects in one hop, 0 broken links (`npm run check:links` after a build; it also checks relative links and #fragments, and is the standard link check), visual regression vs production.
-  `build_corrections.py` turns reviewed `ocr-review.csv` rows into `corrections.csv` rows; a title row whose review context matches no title field is now reported as skipped (it used to be dropped silently, which left OCR0563 "Isoolation" unapplied: check the skipped list after every run).
+  `build_corrections.py` turns reviewed `ocr-review.csv` rows into `corrections.csv` rows. **An approved row that matches nothing is a failure, not a skip:** `build_corrections.py` exits 2 (writing nothing) unless the row is covered by `corrections.csv` or registered in `../jbtw-scraper/corrections-superseded.csv` with a reason (OCR0563 "Isoolation" was once dropped silently when its review context matched no title field); `apply_corrections.py` exits 1 on a row whose text is found in neither form. See the scraper's `CLAUDE.md`.
 
 ## Footnotes and prev/next (page order)
 On book pages with footnotes the order is: text → "In this chapter" / prev-next → Notes, **in document order** (no CSS reordering, no client script). The scraper's MDX ends a
@@ -406,6 +406,7 @@ was deleted; it is simply not built, linked or redirected-to. To bring it back:
   "National SHU Review Committee" 13, "Report to Parliament" 10, "Federal Court Act" 9, "Oswald and Cardinal" 9, "Legal Services Society" 8,
   "Annual Report of the Correctional Investigator" 6 (36 title strings in all; found by comparing italic and plain occurrences in `output/mdx`).
 - cid 12 ("Beyond the Ken of the Courts"): "(R.S.C. 1970 c.10 (2d Supp.))charted new depths" is missing a space in the original page ("))charted"); ask whether to add one ("(2d Supp.)) charted").
+- Case names in displayed titles (e.g. "McCann v The Queen", "McCann v. The Queen") are not italicised (only the book's own name is, via `titleHtml()`); ask Prof. Jackson whether case names in titles should be italic. The "v" / "v." form is also inconsistent across titles (cid 770 "McCann v The Queen" vs cids 114 and 777 "McCann v. The Queen").
 - cid 794, footnote 58: "LaJour, 5 April 1976" is the only occurrence (archive and MDX); probably Le Jour (Montreal daily); confirm.
 
 
