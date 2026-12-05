@@ -156,6 +156,17 @@ sub-sections); POI Acknowledgments and Introduction (pages; no Preface page). Ba
   books, incl. contents and subject index) have no visible breadcrumb; `BaseLayout` emits BreadcrumbList
   JSON-LD instead (absolute URLs use `site` in `astro.config.mjs`). Non-book pages keep visible
   breadcrumbs. Book body text column is `--book-measure: 33.8em` (not the ch unit): measured on real paragraphs this gives ~72 characters per line (p10–p90 68–78); sidebar + column are one centred block (checked at 1280/1440/1920). Other pages stay at 72ch.
+- **Titles as displayed** (display only; stored titles, slugs and URLs are never touched): `displayTitle()` (`book-structure.mjs`) also renders a hyphen between digits as an
+  en dash ("1972-92" → "1972–92") and curls quotes; `titleHtml()` is the same plus the book's own name ("Justice behind the Walls", "Prisoners of Isolation") in `<em>`,
+  for `set:html` wherever a title is visible (sidebar, contents pages, h1, "In this chapter", prev/next via `neighbours().html`, chapter label, subject index). Plain
+  `displayTitle()` stays for `<title>`, JSON-LD and attributes. Search result titles get the same italics client-side in `SearchPanel.astro`. A new place that shows a title
+  must use one of the two. The McCann case name is not italicised. Every approved title correction reaches all of these because they all read the frontmatter.
+- **Sidebar and contents-page alignment:** one shared left edge E = the left of the number column. Unnumbered entries (Acknowledgments, Introduction, Sector 6 entries, Conclusion,
+  Subject index), chapter numbers and the sector headings all start at E; chapter titles stay in their column after the number; only sub-sections are indented (to the title
+  column, with a hairline guide). The number column is as wide as the book's longest chapter number (`--bs-numw` / `--ct-numw`, set from the data). The current-page rule
+  (2px navy) sits 0.6rem left of E for chapters and unnumbered entries, and 0.6rem left of its text for sub-sections. Where there are no sector labels (POI) the last front-matter
+  entry gets extra space before chapter 1. Sector headings are sentence case ("Sector 1"), semibold, mid grey, no letter-spacing (sidebar 0.8rem, contents 0.9rem); the other
+  small labels (CHAPTER N, AUTHOR'S NOTE) stay in caps. Sub-section links keep their colour when visited (checked with `:visited` forced).
 - **Sidebar** (`BookSidebar.astro`, all book pages except the contents page, `data-pagefind-ignore`):
   book title, front matter, sector labels, chapters, back matter; only the current chapter is
   expanded; `aria-current="page"`, scrolls itself only as far as needed to show the current page, at ≥1024px it is anchored to the left viewport edge (16.5rem, hairline right border, sticky, height = viewport minus the visible header via `--hdr`, inner padding aligned with the logo inset); below
@@ -236,6 +247,7 @@ every difference from the archive.
 `ocr_scan.py` writes `ocr-review.csv` (report only); `build_corrections.py` / `build_dashes.py` turn approved review rows into
 corrections rows. Only Patrick's approval counts (`approved-by`). A text change can change titles, so also run the acceptance checks:
 identical URL set, the 34 merges, 912 old-URL redirects in one hop, 0 broken links (`npm run check:links` after a build; it also checks relative links and #fragments, and is the standard link check), visual regression vs production.
+  `build_corrections.py` turns reviewed `ocr-review.csv` rows into `corrections.csv` rows. **An approved row that matches nothing is a failure, not a skip:** `build_corrections.py` exits 2 (writing nothing) unless the row is covered by `corrections.csv` or registered in `../jbtw-scraper/corrections-superseded.csv` with a reason (OCR0563 "Isoolation" was once dropped silently when its review context matched no title field); `apply_corrections.py` exits 1 on a row whose text is found in neither form. See the scraper's `CLAUDE.md`.
 
 ## Footnotes and prev/next (page order)
 On book pages with footnotes the order is: text → "In this chapter" / prev-next → Notes, **in document order** (no CSS reordering, no client script). The scraper's MDX ends a
@@ -394,6 +406,7 @@ was deleted; it is simply not built, linked or redirected-to. To bring it back:
   "National SHU Review Committee" 13, "Report to Parliament" 10, "Federal Court Act" 9, "Oswald and Cardinal" 9, "Legal Services Society" 8,
   "Annual Report of the Correctional Investigator" 6 (36 title strings in all; found by comparing italic and plain occurrences in `output/mdx`).
 - cid 12 ("Beyond the Ken of the Courts"): "(R.S.C. 1970 c.10 (2d Supp.))charted new depths" is missing a space in the original page ("))charted"); ask whether to add one ("(2d Supp.)) charted").
+- Case names in displayed titles (e.g. "McCann v The Queen", "McCann v. The Queen") are not italicised (only the book's own name is, via `titleHtml()`); ask Prof. Jackson whether case names in titles should be italic. The "v" / "v." form is also inconsistent across titles (cid 770 "McCann v The Queen" vs cids 114 and 777 "McCann v. The Queen").
 - cid 794, footnote 58: "LaJour, 5 April 1976" is the only occurrence (archive and MDX); probably Le Jour (Montreal daily); confirm.
 
 
