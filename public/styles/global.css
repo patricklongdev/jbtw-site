@@ -1103,6 +1103,21 @@ main.page section:first-of-type > h2 { margin-top: 2rem; }
   .photo-widget { grid-template-columns: minmax(0, 1fr); row-gap: 0.7rem; }
 }
 
+/* Photo group: two or more photos at one spot. One row of thumbnails sharing a height (--group-h, the smallest thumbnail height in the group,
+   so none is enlarged), each with its caption beneath; wraps on narrow screens. Same hairlines as a single widget, drawn once around the row. */
+.photo-group {
+  margin: 1.6rem 0; padding: 1rem 0; border-top: 1px solid var(--bs-rule); border-bottom: 1px solid var(--bs-rule);
+  display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1.4rem 1.25rem;
+}
+.photo-group > .photo-widget {
+  margin: 0; padding: 0; border: 0; display: block; flex: 0 0 auto; width: fit-content; min-width: 9.5rem; max-width: 100%;   /* as wide as its thumbnail (the caption wraps to that width), never narrower than 9.5rem */
+}
+.photo-group .photo-widget img { height: var(--group-h, auto); width: auto; max-width: none; }   /* width follows the shared height; the thumbnails are <= 260px wide */
+.photo-group .photo-widget__caption { margin-top: 0.55rem; width: 0; min-width: 100%; }   /* adds no width of its own: the figure is as wide as its thumbnail and the caption wraps to it */
+@media (max-width: 640px) {
+  .photo-group { gap: 1.2rem 1rem; }
+}
+
 /* Overlay: native <dialog>, image fitted to the viewport (never enlarged), caption and credit beneath */
 .photo-overlay-open { overflow: hidden; }
 .photo-overlay {

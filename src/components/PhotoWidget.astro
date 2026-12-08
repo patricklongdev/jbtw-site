@@ -4,7 +4,7 @@
 // jbtw-scraper/photos.py from photos.csv. Sizes come from src/data/photos.json (made by scripts/build-photos.mjs).
 import manifest from '../data/photos.json';
 import { smartQuotes, smartQuotesHtml } from '../lib/typography.mjs';
-const { id, alt, credit } = Astro.props;
+const { id, alt, credit, group } = Astro.props;   // group: set when the photo is one of a group (see PhotoGroup.astro)
 const file = manifest.photos[id];
 const info = file && manifest.files[file];
 if (!info) throw new Error(`PhotoWidget: no photo "${id}" in src/data/photos.json (run scripts/build-photos.mjs with the scraper folder present)`);
@@ -13,7 +13,7 @@ const { thumb, full, zoomable } = info;   // zoomable: full size is >= 1.5x the 
 const captionHtml = smartQuotesHtml(await Astro.slots.render('default'));   // typographic quotes at render time
 const creditText = credit ? smartQuotes(credit) : '';
 ---
-<figure class:list={['photo-widget', { 'photo-widget--static': !zoomable }]} data-photo={id}>
+<figure class:list={['photo-widget', { 'photo-widget--static': !zoomable, 'photo-widget--grouped': !!group }]} data-photo={id} data-group={group || undefined}>
   {zoomable ? (
     <a class="photo-widget__link" href={full.src} data-full-width={full.width} data-full-height={full.height}>
       <img src={thumb.src} width={thumb.width} height={thumb.height} alt={alt} loading="lazy" decoding="async" />
@@ -29,7 +29,10 @@ const creditText = credit ? smartQuotes(credit) : '';
 
 <script>
   // One overlay per page, created on first use. Thumbnails stay plain links to the full-size image, so nothing here is needed without JavaScript.
-  const widgets = () => Array.from(document.querySelectorAll<HTMLElement>('.photo-widget:has(.photo-widget__link)'));   // static figures have no overlay
+  // The overlay steps through the photos of the clicked photo's group; a single photo steps through the page's other single photos.
+  let scope: string | null = null;                                                     // the group id of the opened photo, or null
+  const widgets = () => Array.from(document.querySelectorAll<HTMLElement>('.photo-widget:has(.photo-widget__link)'))   // static figures have no overlay
+    .filter((w) => (w.dataset.group ?? null) === scope);
   let dialog: HTMLDialogElement | null = null;
   let current = 0;
   let opener: HTMLElement | null = null;
@@ -91,7 +94,9 @@ const creditText = credit ? smartQuotes(credit) : '';
     if (typeof HTMLDialogElement === 'undefined') return;                                // no <dialog>: follow the link
     e.preventDefault();
     dialog ??= build();
-    show(widgets().indexOf(link.closest('.photo-widget') as HTMLElement));
+    const widget = link.closest('.photo-widget') as HTMLElement;
+    scope = widget.dataset.group ?? null;
+    show(widgets().indexOf(widget));
     opener = link;
     document.documentElement.classList.add('photo-overlay-open');
     dialog.showModal();                                                                  // modal: Escape closes, focus stays inside, page is inert

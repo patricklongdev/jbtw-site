@@ -45,7 +45,7 @@ function parseCsv(text) {
 export async function buildPhotos() {
   const csvPath = join(SCRAPER, 'photos.csv');
   if (!existsSync(csvPath)) { console.warn('build-photos: ../jbtw-scraper/photos.csv not found, skipping'); return; }
-  const rows = parseCsv(await readFile(csvPath, 'utf8'));
+  const rows = parseCsv(await readFile(csvPath, 'utf8')).filter((r) => (r.rights || '').trim() !== 'pending');   // rights pending: no widget in the MDX, so no thumbnail either
   let old = { files: {}, photos: {} };
   try { old = JSON.parse(await readFile(MANIFEST, 'utf8')); } catch { /* first run */ }
   await mkdir(OUT, { recursive: true });
