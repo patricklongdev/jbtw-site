@@ -11,7 +11,14 @@ if (!info) throw new Error(`PhotoWidget: no photo "${id}" in src/data/photos.jso
 if (!alt) throw new Error(`PhotoWidget "${id}": alt text is required`);
 const { thumb, full, zoomable } = info;   // zoomable: full size is >= 1.5x the thumbnail; otherwise a static figure (no link, no overlay)
 const captionHtml = smartQuotesHtml(await Astro.slots.render('default'));   // typographic quotes at render time
-const creditText = credit ? smartQuotes(credit) : '';
+// the credit may hold a link written [text](https://...) (the only markup allowed); everything else is escaped
+const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const creditHtml = credit
+  ? smartQuotes(credit).split(/(\[[^\[\]]+\]\(https?:\/\/[^\s()]+\))/).map((p: string) => {
+      const m = p.match(/^\[([^\[\]]+)\]\((https?:\/\/[^\s()]+)\)$/);
+      return m ? `<a href="${m[2]}" rel="external">${esc(m[1])}</a>` : esc(p);
+    }).join('')
+  : '';
 ---
 <figure class:list={['photo-widget', { 'photo-widget--static': !zoomable, 'photo-widget--grouped': !!group }]} data-photo={id} data-group={group || undefined}>
   {zoomable ? (
@@ -23,7 +30,7 @@ const creditText = credit ? smartQuotes(credit) : '';
   )}
   <figcaption class="photo-widget__caption">
     <div class="photo-widget__text" set:html={captionHtml} />
-    {creditText && <p class="photo-widget__credit">{creditText}</p>}
+    {creditHtml && <p class="photo-widget__credit" set:html={creditHtml} />}
   </figcaption>
 </figure>
 

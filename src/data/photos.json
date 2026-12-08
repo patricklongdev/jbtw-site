@@ -171,6 +171,63 @@
     "height": 240
    }
   },
+  "poi-mont-saint-michel-castle.jpg": {
+   "sha": "ebe9636e05e66d56a945fb323e238100f8618b7528196b74786cc07afeb9ce47",
+   "zoomable": false,
+   "zoomRatio": 1.42,
+   "original": {
+    "width": 369,
+    "height": 274
+   },
+   "thumb": {
+    "src": "/photos/poi-mont-saint-michel-castle-thumb.jpg",
+    "width": 260,
+    "height": 193
+   },
+   "full": {
+    "src": "/photos/poi-mont-saint-michel-castle-full.jpg",
+    "width": 369,
+    "height": 274
+   }
+  },
+  "poi-mont-saint-michel-facade.jpg": {
+   "sha": "563fc90f8ba631e3cb5599498aa607c8c8a70f786945b5288040e1d47fec0ef3",
+   "zoomable": false,
+   "zoomRatio": 1.42,
+   "original": {
+    "width": 369,
+    "height": 244
+   },
+   "thumb": {
+    "src": "/photos/poi-mont-saint-michel-facade-thumb.jpg",
+    "width": 260,
+    "height": 172
+   },
+   "full": {
+    "src": "/photos/poi-mont-saint-michel-facade-full.jpg",
+    "width": 369,
+    "height": 244
+   }
+  },
+  "poi-mont-saint-michel-staircase.jpg": {
+   "sha": "3d9d23f142ee95e2480c49078896d5c004d3d9e31c9247bd1f06310b3b085189",
+   "zoomable": true,
+   "zoomRatio": 2.73,
+   "original": {
+    "width": 437,
+    "height": 656
+   },
+   "thumb": {
+    "src": "/photos/poi-mont-saint-michel-staircase-thumb.jpg",
+    "width": 160,
+    "height": 240
+   },
+   "full": {
+    "src": "/photos/poi-mont-saint-michel-staircase-full.jpg",
+    "width": 437,
+    "height": 656
+   }
+  },
   "poi-penthouse-door-view.jpg": {
    "sha": "b7ccfc38af9a3ad9e58c31e25f864057a5a453211b1a85db6f55b614a32fe0c1",
    "zoomable": false,
@@ -247,6 +304,25 @@
     "height": 240
    }
   },
+  "poi-report-cover-1977.jpg": {
+   "sha": "1cc735ffa494e3ca476b1d9c4e683c938119e05351eba69732257a2211f07be6",
+   "zoomable": true,
+   "zoomRatio": 2.67,
+   "original": {
+    "width": 430,
+    "height": 640
+   },
+   "thumb": {
+    "src": "/photos/poi-report-cover-1977-thumb.jpg",
+    "width": 161,
+    "height": 240
+   },
+   "full": {
+    "src": "/photos/poi-report-cover-1977-full.jpg",
+    "width": 430,
+    "height": 640
+   }
+  },
   "poi-window-of-contempt.jpg": {
    "sha": "9c5cc189c9875a30f9bf818fee1a228df4a3ad6404cb470c1590e4ceecadf682",
    "zoomable": false,
@@ -277,10 +353,14 @@
   "poi-kent-j-unit-range": "poi-kent-j-unit-range.jpg",
   "poi-kent-segregation-cell": "poi-kent-segregation-cell.jpg",
   "poi-mccann-legal-team": "poi-mccann-legal-team.jpg",
+  "poi-mont-saint-michel-castle": "poi-mont-saint-michel-castle.jpg",
+  "poi-mont-saint-michel-facade": "poi-mont-saint-michel-facade.jpg",
+  "poi-mont-saint-michel-staircase": "poi-mont-saint-michel-staircase.jpg",
   "poi-penthouse-door-view": "poi-penthouse-door-view.jpg",
   "poi-penthouse-range": "poi-penthouse-range.jpg",
   "poi-penthouse-segregation-cell": "poi-penthouse-segregation-cell.jpg",
   "poi-penthouse-shower": "poi-penthouse-shower.jpg",
+  "poi-report-cover-1977": "poi-report-cover-1977.jpg",
   "poi-window-of-contempt": "poi-window-of-contempt.jpg"
  }
 }
