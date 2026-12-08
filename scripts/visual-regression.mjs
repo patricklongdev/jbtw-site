@@ -46,6 +46,7 @@ export const PAGES = [
   ['poi-footnotes', '/publications/prisoners-of-isolation/a-model-for-reform/the-criteria-for-segregation/'],   // PoI sub-section with footnotes: text, prev/next, then Notes
   ['poi-note-orphans', '/publications/prisoners-of-isolation/solitary-confinement-in-the-age-of-corrections/the-conditions-of-solitary-confinement/'],   // cid 772: footnotes incl. orphans (no back-link) and an author's note
   ['poi-hearing', '/publications/prisoners-of-isolation/a-model-for-reform/a-hearing-and-review-process-for-segregation/'],   // cid 792: long page with restored text, footnotes 34-40 and their back-links
+  ['poi-winds', '/publications/prisoners-of-isolation/the-penitentiaries-response-to-the-mccann-case/the-winds-of-change-or-the-window-of-contempt/'],   // cid 785: restored text, the closing-ceremony photo widget, notes 25 and 26
   ['gallery-video', '/gallery/video/'],
   ['about', '/about/'],
   ['contact', '/contact/'],
