@@ -1,5 +1,24 @@
 {
  "files": {
+  "bc-pen-closing-ceremony.jpg": {
+   "sha": "f1c11d80939f644f9e50067ac91b940f74ac01d7f7d0f4305f7b95528d5dec0e",
+   "zoomable": false,
+   "zoomRatio": 1.4,
+   "original": {
+    "width": 365,
+    "height": 240
+   },
+   "thumb": {
+    "src": "/photos/bc-pen-closing-ceremony-thumb.jpg",
+    "width": 260,
+    "height": 171
+   },
+   "full": {
+    "src": "/photos/bc-pen-closing-ceremony-full.jpg",
+    "width": 365,
+    "height": 240
+   }
+  },
   "penthouse-cell.jpg": {
    "sha": "7274ba05cdf12e6e56c37c5087e916de80293916a57ae6de9b3012700c4a0ca4",
    "zoomable": true,
@@ -40,6 +59,7 @@
   }
  },
  "photos": {
+  "bc-pen-closing-ceremony": "bc-pen-closing-ceremony.jpg",
   "penthouse-cell": "penthouse-cell.jpg",
   "penthouse-corridor-114": "penthouse-range.jpg",
   "penthouse-corridor-20": "penthouse-range.jpg"
