@@ -1150,32 +1150,16 @@ main.page section:first-of-type > h2 { margin-top: 2rem; }
   .photo-overlay__nav { width: 2rem; font-size: 2rem; }
 }
 
-/* UNLISTED home mock-ups with covers (src/components/HomeMock.astro, pages /home-mock/a|b|c/); remove when a layout is chosen.
-   Covers: fixed display height per variant (never upscaled; sources are 475 and 900 px high), 1px border like the Publications page. */
-.mock-cover { display: block; width: fit-content; }
-.mock-cover img { display: block; width: auto; border: 1px solid var(--bs-rule); }
-.mock-body { display: flex; flex-direction: column; }
-.mock-body .home-teaser__links { margin-top: auto; }
-.mock-teaser .mock-head .home-teaser__sub { margin-bottom: 0.85rem; }
-/* A: cover (120px) beside label/title/subtitle; blurb and links full width below. Same on phones. */
-.mock-a .mock-teaser { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1.1rem; grid-template-rows: auto 1fr; align-items: start; }
-.mock-a .mock-cover img { height: 120px; }
-.mock-a .mock-body { grid-column: 1 / -1; }
-.mock-a .mock-head .home-teaser__sub { margin-bottom: 0; }
-.mock-a .mock-body { padding-top: 1.1rem; align-self: stretch; }
-/* B: cover (180px) above the label */
-.mock-b .mock-cover { margin-bottom: 1.1rem; }
-.mock-b .mock-cover img { height: 180px; }
-.mock-b .mock-teaser { display: flex; flex-direction: column; }
-.mock-b .mock-body { flex: 1; }
-/* C: cover (200px) as a left column; phones: cover above */
-.mock-c .mock-cover { margin-bottom: 1.1rem; }
-.mock-c .mock-cover img { height: 200px; }
+/* Home teasers with a small cover beside the label/title/subtitle (BookTeaser `placement="beside"`); same on phones.
+   At 1024px+ the two articles share their rows (subgrid) so label/title/subtitle, blurbs and the Contents links line up. */
+.home-teaser--beside { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1.1rem; grid-template-rows: auto 1fr; align-items: start; }
+.home-teaser--beside .home-teaser__cover { margin: 0; grid-row: 1; }
+.home-teaser--beside .home-teaser__cover img { height: 136px; }
+.home-teaser--beside .home-teaser__head { grid-row: 1; grid-column: 2; min-width: 0; }
+.home-teaser--beside .home-teaser__sub { margin-bottom: 0; }
+.home-teaser--beside .home-teaser__body { grid-column: 1 / -1; padding-top: 1.1rem; align-self: stretch; display: flex; flex-direction: column; }
+.home-teaser--beside .home-teaser__links { margin-top: auto; padding-top: 0.25rem; }
 @media (min-width: 1024px) {
-  .home-teasers.mock-a .mock-teaser { display: grid; }
-  .home-teasers.mock-b .mock-teaser { display: flex; }
-  .home-teasers.mock-c .mock-teaser { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1.5rem; grid-template-rows: auto 1fr; align-items: start; }
-  .mock-c .mock-cover { grid-row: 1 / 3; margin-bottom: 0; }
-  .mock-c .mock-head, .mock-c .mock-body { grid-column: 2; }
-  .mock-c .mock-body { align-self: stretch; }
+  .home-teasers:has(.home-teaser--beside) { grid-template-rows: auto 1fr; }
+  .home-teasers .home-teaser--beside { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
 }

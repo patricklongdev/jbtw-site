@@ -15,10 +15,8 @@ interface Props {
   breadcrumbs?: Array<{ label: string; href?: string }>;
   /** Top-level page: shared container (same h1 position on About, Publications, Voices, Gallery, Resources, Contact). */
   page?: boolean;
-  /** Keep this page out of search engines (unlisted mock pages): <meta name="robots" content="noindex, nofollow">. Never combined with `search`. */
-  noindex?: boolean;
 }
-const { title, book, currentUrl, search, breadcrumbs, page, noindex } = Astro.props;
+const { title, book, currentUrl, search, breadcrumbs, page } = Astro.props;
 const mainAttrs = search ? {
   ...(page ? { class: 'page' } : {}),
   'data-pagefind-body': '',
@@ -38,7 +36,6 @@ const breadcrumbLd = breadcrumbs && JSON.stringify({
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <title>{title}</title>
     <link rel="stylesheet" href="/styles/global.css" />
     <Favicons />
