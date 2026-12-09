@@ -76,6 +76,44 @@
     "height": 947
    }
   },
+  "poi-cherry-hill.jpg": {
+   "sha": "e313f3fa0e48ef0f348dc8d25903aff9c5b26b369093a5f9c2531185294ccd77",
+   "zoomable": true,
+   "zoomRatio": 6.15,
+   "original": {
+    "width": 2000,
+    "height": 1691
+   },
+   "thumb": {
+    "src": "/photos/poi-cherry-hill-thumb.jpg",
+    "width": 260,
+    "height": 219
+   },
+   "full": {
+    "src": "/photos/poi-cherry-hill-full.jpg",
+    "width": 1600,
+    "height": 1353
+   }
+  },
+  "poi-coldbath-fields.jpg": {
+   "sha": "b36bc5c844bbdd17f3964daf18fa1296fece2a635e4d6437a13777fc58532675",
+   "zoomable": true,
+   "zoomRatio": 6.15,
+   "original": {
+    "width": 2784,
+    "height": 1930
+   },
+   "thumb": {
+    "src": "/photos/poi-coldbath-fields-thumb.jpg",
+    "width": 260,
+    "height": 180
+   },
+   "full": {
+    "src": "/photos/poi-coldbath-fields-full.jpg",
+    "width": 1600,
+    "height": 1109
+   }
+  },
   "poi-kent-exercise-yard.jpg": {
    "sha": "5538c6800f20a13c21eb62bc93d3bfc3a457d2a88cc0d08ce97207d9ca389de0",
    "zoomable": true,
@@ -304,6 +342,25 @@
     "height": 240
    }
   },
+  "poi-pentonville-plan.jpg": {
+   "sha": "e4713cbbf1b30effed0dfb05decc3d7edf0e8b109ff128d34afe31d0df3e5e22",
+   "zoomable": true,
+   "zoomRatio": 5.65,
+   "original": {
+    "width": 1468,
+    "height": 845
+   },
+   "thumb": {
+    "src": "/photos/poi-pentonville-plan-thumb.jpg",
+    "width": 260,
+    "height": 149
+   },
+   "full": {
+    "src": "/photos/poi-pentonville-plan-full.jpg",
+    "width": 1468,
+    "height": 845
+   }
+  },
   "poi-report-cover-1977.jpg": {
    "sha": "1cc735ffa494e3ca476b1d9c4e683c938119e05351eba69732257a2211f07be6",
    "zoomable": true,
@@ -321,6 +378,25 @@
     "src": "/photos/poi-report-cover-1977-full.jpg",
     "width": 430,
     "height": 640
+   }
+  },
+  "poi-walnut-street-jail.jpg": {
+   "sha": "0471038cc3fe6577e571a9579d8fd946caa3305b10a94cf54f02c4fd696230a8",
+   "zoomable": true,
+   "zoomRatio": 6.15,
+   "original": {
+    "width": 3598,
+    "height": 2457
+   },
+   "thumb": {
+    "src": "/photos/poi-walnut-street-jail-thumb.jpg",
+    "width": 260,
+    "height": 178
+   },
+   "full": {
+    "src": "/photos/poi-walnut-street-jail-full.jpg",
+    "width": 1600,
+    "height": 1093
    }
   },
   "poi-window-of-contempt.jpg": {
@@ -348,6 +424,8 @@
   "poi-bc-pen-gate-1977": "poi-bc-pen-gate-1977.jpg",
   "poi-bc-pen-looming": "poi-bc-pen-looming.jpg",
   "poi-bc-pen-wall-1977": "poi-bc-pen-wall-1977.jpg",
+  "poi-cherry-hill": "poi-cherry-hill.jpg",
+  "poi-coldbath-fields": "poi-coldbath-fields.jpg",
   "poi-kent-exercise-yard": "poi-kent-exercise-yard.jpg",
   "poi-kent-interview-room": "poi-kent-interview-room.jpg",
   "poi-kent-j-unit-range": "poi-kent-j-unit-range.jpg",
@@ -360,7 +438,9 @@
   "poi-penthouse-range": "poi-penthouse-range.jpg",
   "poi-penthouse-segregation-cell": "poi-penthouse-segregation-cell.jpg",
   "poi-penthouse-shower": "poi-penthouse-shower.jpg",
+  "poi-pentonville-plan": "poi-pentonville-plan.jpg",
   "poi-report-cover-1977": "poi-report-cover-1977.jpg",
+  "poi-walnut-street-jail": "poi-walnut-street-jail.jpg",
   "poi-window-of-contempt": "poi-window-of-contempt.jpg"
  }
 }
