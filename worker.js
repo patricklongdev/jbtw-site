@@ -244,7 +244,7 @@ const CID_MAP = {
   "244": "/publications/justice-behind-the-walls/sector-5/super-max-to-club-fed/march-31-the-rebuttal-to-the-involuntary-transfer-notice/",
   "245": "/publications/justice-behind-the-walls/sector-5/super-max-to-club-fed/march-31-april-8-the-sixty-day-review-some-little-things/",
   "246": "/publications/justice-behind-the-walls/sector-5/super-max-to-club-fed/a-petition-for-habeas-corpus/",
-  "247": "/publications/justice-behind-the-walls/sector-5/super-max-to-club-fed/april-28-release-from-segregation-2/",
+  "247": "/publications/justice-behind-the-walls/sector-5/super-max-to-club-fed/april-20-the-wardens-response-to-the-rebuttal/",
   "248": "/publications/justice-behind-the-walls/sector-5/super-max-to-club-fed/april-28-release-from-segregation-2/",
   "249": "/publications/justice-behind-the-walls/sector-5/super-max-to-club-fed/a-report-card-on-legal-compliance/",
   "250": "/publications/justice-behind-the-walls/sector-5/super-max-to-club-fed/the-gary-weaver-case-and-independent-adjudication/",

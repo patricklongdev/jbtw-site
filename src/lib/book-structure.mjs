@@ -242,6 +242,8 @@ export function buildBook(book, entries) {
 
   const all = [...front, ...sectors.flatMap(s => s.chapters), ...back];
 
+  assertUniqueUrls(book, all, `${meta.url}subject-index/`);
+
   // cid → { url, title } for index/contents-style links (merged intros link to their chapter)
   const infoByCid = new Map();
   for (const c of all) {
@@ -249,6 +251,29 @@ export function buildBook(book, entries) {
     for (const s of c.subs) infoByCid.set(s.cid, { url: s.url, title: s.title });
   }
   return { ...meta, front, sectors, back, subjectIndex, chapters: all, sequence, urlByCid, infoByCid, merged };
+}
+
+/**
+ * Fail the build if two pages of a book resolve to the same URL (the second would silently replace the first:
+ * cid 247 was dropped for months because it and cid 248 both had the slug april-28-release-from-segregation-2).
+ * Names both pages. Chapter pages count under their body cid (the merged intro), or their title when they have none.
+ */
+export function assertUniqueUrls(book, chapters, ...reserved) {
+  const seen = new Map();
+  const errors = [];
+  const claim = (url, who) => {
+    const key = url.toLowerCase();   // the Worker's lookups are case-insensitive
+    if (seen.has(key)) errors.push(`${url}\n    ${seen.get(key)}\n    ${who}`);
+    else seen.set(key, who);
+  };
+  for (const r of reserved) claim(r, 'reserved page');
+  for (const c of chapters) {
+    claim(c.url, c.bodyCid != null ? `cid ${c.bodyCid} "${c.title}" (chapter page)` : `chapter "${c.title}" (chapter page, no body text)`);
+    for (const s of c.subs) claim(s.url, `cid ${s.cid} "${s.title}" (slug ${s.slug}, chapter "${c.title}")`);
+  }
+  if (errors.length) {
+    throw new Error(`${book}: ${errors.length} URL${errors.length > 1 ? 's resolve' : ' resolves'} to more than one page; give one of each pair its own subsection_slug (manual edit + slugs.json + a redirect):\n  ${errors.join('\n  ')}`);
+  }
 }
 
 /** Prev/next links around a URL in the book's reading order. */
