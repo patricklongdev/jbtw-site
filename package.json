@@ -9,7 +9,8 @@
     "astro": "astro",
     "vr:shoot": "node scripts/visual-regression.mjs shoot",
     "vr:compare": "node scripts/visual-regression.mjs compare",
-    "check:links": "node scripts/check-links.mjs"
+    "check:links": "node scripts/check-links.mjs",
+    "test:overlay": "node scripts/test-overlay.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.0.0",
