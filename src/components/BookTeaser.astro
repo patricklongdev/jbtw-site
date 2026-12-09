@@ -1,5 +1,6 @@
 ---
 import { emphasiseBookTitles } from '../lib/titles';
+import { smartQuotesHtml } from '../lib/typography.mjs';
 // Book teaser used on the home page (short blurb) and the Publications page (full archived blurb).
 export interface Props {
   year: string;
@@ -12,16 +13,35 @@ export interface Props {
   biblio?: string;
   /** Publications page: cover image shown above the label (fixed display height); also moves Contents · Start reading under the subtitle. */
   cover?: { src: string; width: number; height: number; alt: string };
+  /** 'above' (Publications): cover above the label, links under the subtitle. 'beside' (home): small cover left of label/title/subtitle, blurb and links below, publisher left out of the label. */
+  placement?: 'above' | 'beside';
 }
-const { year, publisher, title, subtitle, url, start, paragraphs, biblio, cover } = Astro.props;
+const { year, publisher, title, subtitle, url, start, paragraphs, biblio, cover, placement = 'above' } = Astro.props;
+const beside = !!cover && placement === 'beside';
+const blurb = (t: string) => smartQuotesHtml(emphasiseBookTitles(t));
 ---
+{beside ? (
+<article class="home-teaser home-teaser--beside">
+  <a class="home-teaser__cover" href={url}><img src={cover.src} width={cover.width} height={cover.height} alt={cover.alt} loading="eager" decoding="async" data-pagefind-ignore /></a>
+  <div class="home-teaser__head">
+    <p class="chapter-label">Book · {year}</p>
+    <h2 class="home-teaser__title"><a href={url}>{title}</a></h2>
+    <p class="home-teaser__sub">{subtitle}</p>
+  </div>
+  <div class="home-teaser__body">
+    {paragraphs.map((t) => <p class="home-teaser__text" set:html={blurb(t)} />)}
+    <p class="home-teaser__links"><a href={url}>Contents</a> <span aria-hidden="true">·</span> <a href={start}>Start reading</a></p>
+  </div>
+</article>
+) : (
 <article class={cover ? 'home-teaser home-teaser--cover' : 'home-teaser'}>
   {cover && <a class="home-teaser__cover" href={url}><img src={cover.src} width={cover.width} height={cover.height} alt={cover.alt} loading="eager" decoding="async" data-pagefind-ignore /></a>}
   <p class="chapter-label">Book · {year}<span class="home-teaser__pub"> · {publisher}</span></p>
   <h2 class="home-teaser__title"><a href={url}>{title}</a></h2>
   <p class="home-teaser__sub">{subtitle}</p>
   {cover && <p class="home-teaser__links"><a href={url}>Contents</a> <span aria-hidden="true">·</span> <a href={start}>Start reading</a></p>}
-  {paragraphs.map((t) => <p class="home-teaser__text" set:html={emphasiseBookTitles(t)} />)}
+  {paragraphs.map((t) => <p class="home-teaser__text" set:html={blurb(t)} />)}
   {biblio && <p class="home-teaser__biblio">{biblio}</p>}
   {!cover && <p class="home-teaser__links"><a href={url}>Contents</a> <span aria-hidden="true">·</span> <a href={start}>Start reading</a></p>}
 </article>
+)}

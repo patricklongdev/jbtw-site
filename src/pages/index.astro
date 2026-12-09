@@ -11,6 +11,7 @@ const books = [
     subtitle: 'Human Rights in Canadian Prisons',
     url: '/publications/justice-behind-the-walls/',
     start: '/publications/justice-behind-the-walls/introduction/',
+    cover: { src: '/covers/justice-behind-the-walls.jpg', width: 91, height: 136, alt: 'Cover of Justice behind the Walls (Douglas & McIntyre, 2002)' },
     text: "Weaving together the threads of correctional history, penal philosophy, landmark court decisions, the Charter of Rights and Freedoms and legislative change, Justice behind the Walls describes the reality of reform against the backdrop of Jackson's years of observing disciplinary hearings and segregation review boards in federal penitentiaries and draws on hundreds of hours of interviews with prisoners, wardens and correctional staff.",
   },
   {
@@ -20,6 +21,7 @@ const books = [
     subtitle: 'Solitary Confinement in Canada',
     url: '/publications/prisoners-of-isolation/',
     start: '/publications/prisoners-of-isolation/introduction/',
+    cover: { src: '/covers/prisoners-of-isolation.jpg', width: 91, height: 136, alt: 'Cover of Prisoners of Isolation (University of Toronto Press, 1983)' },
     text: 'First published in 1983, Prisoners of Isolation charts the history of the Penitentiary as an institution of punishment, the role of solitary confinement as the centre-piece of penitentiary discipline, first in Europe, then in America, and the influence of this history on the Canadian penitentiary.',
   },
 ];
@@ -45,7 +47,7 @@ const books = [
   </section>
 
   <section class="home-teasers" aria-label="The books" data-pagefind-ignore>
-    {books.map(b => <BookTeaser year={b.year} publisher={b.publisher} title={b.title} subtitle={b.subtitle} url={b.url} start={b.start} paragraphs={[b.text]} />)}
+    {books.map(b => <BookTeaser year={b.year} publisher={b.publisher} title={b.title} subtitle={b.subtitle} url={b.url} start={b.start} paragraphs={[b.text]} cover={b.cover} placement="beside" />)}
   </section>
 
   <nav class="home-sections" aria-label="More on this site" data-pagefind-ignore>

@@ -1159,3 +1159,27 @@ main.page section:first-of-type > h2 { margin-top: 2rem; }
   .photo-overlay__img { max-width: calc(96vw - 1.2rem); }
   .photo-overlay__nav { width: 2rem; font-size: 2rem; }
 }
+
+/* Home teasers with a small cover beside the label/title/subtitle (BookTeaser `placement="beside"`); same on phones.
+   At 1024px+ the two articles share their rows (subgrid) so label/title/subtitle, blurbs and the Contents links line up. */
+.home-teaser--beside { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1.1rem; grid-template-rows: auto 1fr; align-items: start; }
+.home-teaser--beside .home-teaser__cover { margin: 0; grid-row: 1; }
+.home-teaser--beside .home-teaser__cover img { height: 136px; }
+.home-teaser--beside .home-teaser__head { grid-row: 1; grid-column: 2; min-width: 0; }
+.home-teaser--beside .home-teaser__sub { margin-bottom: 0; }
+.home-teaser--beside .home-teaser__body { grid-column: 1 / -1; padding-top: 1.1rem; align-self: stretch; display: flex; flex-direction: column; }
+.home-teaser--beside .home-teaser__links { margin-top: auto; padding-top: 0.25rem; }
+@media (min-width: 1024px) {
+  .home-teasers:has(.home-teaser--beside) { grid-template-rows: auto 1fr; }
+  .home-teasers .home-teaser--beside { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
+}
+/* Home teasers at 1024–1279px: slightly smaller titles so "Justice behind the Walls" stays on one line beside the cover and the subtitles line up */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .home-teaser--beside .home-teaser__title { font-size: 1.3rem; }
+}
+/* Phones (below 640px): beside the cover the title wraps to two lines and the subtitle to two more, so the cover goes above the label instead */
+@media (max-width: 639px) {
+  .home-teaser--beside { display: block; }
+  .home-teaser--beside .home-teaser__cover { margin-bottom: 1rem; }
+  .home-teaser--beside .home-teaser__body { padding-top: 1.1rem; }
+}
