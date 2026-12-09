@@ -1,8 +1,10 @@
 import data from '../data/gallery-captions.json';
 
-export interface GalleryImage { filename: string; caption: string; width: number; height: number }
+export interface GalleryImage { filename: string; caption: string; alt?: string; width: number; height: number }   // caption may be empty (the murals share one intro line); alt overrides the caption-derived alt text
 export interface GallerySection {
   id: string; slug: string; title: string; url: string;
+  /** optional line above the photos, for a set that shares one caption */
+  intro?: string;
   images: GalleryImage[];
   /** one representative photo for the landing page (see REPRESENTATIVE) */
   cover: { src: string; width: number; height: number; alt: string };
@@ -18,9 +20,9 @@ export const imageUrl = (sectionId: string, filename: string) => `/gallery/${sec
 export const sections: GallerySection[] = (data.sections as any[]).map((s) => {
   const pick = s.images.find((i: GalleryImage) => i.filename === REPRESENTATIVE[s.id]) ?? s.images[0];
   return {
-    id: s.id, slug: s.slug, title: s.title, url: `/gallery/${s.slug}/`,
+    id: s.id, slug: s.slug, title: s.title, url: `/gallery/${s.slug}/`, intro: s.intro,
     images: s.images,
-    cover: { src: imageUrl(s.id, pick.filename), width: pick.width, height: pick.height, alt: pick.caption.split('\n')[0] },
+    cover: { src: imageUrl(s.id, pick.filename), width: pick.width, height: pick.height, alt: pick.alt ?? pick.caption.split('\n')[0] },
     countLabel: `${s.images.length} photo${s.images.length === 1 ? '' : 's'}`,
   };
 });

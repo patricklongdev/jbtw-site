@@ -364,6 +364,11 @@ const LEGACY_STATIC = {
   "/04_gallery_01_03.html": "/gallery/matsqui/",
   "/04_gallery_01_04.html": "/gallery/people/",
   "/04_gallery_01_05.html": "/gallery/red-road/",
+  "/03_voices_02_01.html": "/gallery/aboriginal-murals/",
+  "/voices/art/aboriginal-murals/": "/gallery/aboriginal-murals/",
+  "/voices/art/aboriginal-murals": "/gallery/aboriginal-murals/",
+  "/voices/art/": "/gallery/aboriginal-murals/",
+  "/voices/art": "/gallery/aboriginal-murals/",
   "/04_gallery_video_01_01.html": "/gallery/video/",
   "/04_gallery_video_01_02.html": "/gallery/video/#part-1",
   "/04_gallery_video_01_03.html": "/gallery/video/#part-2",
@@ -394,8 +399,7 @@ const TEMP_STATIC = {
   "/03_voices_01_02_00.html": "/",
   "/03_voices_01_03_00.html": "/",
   "/03_voices_01_03_01.html": "/",
-  "/03_voices_01_03_02.html": "/",
-  "/03_voices_02_01.html": "/"
+  "/03_voices_01_03_02.html": "/"
 };
 const TEMP_PREFIXES = {
   "/voices": "/"
@@ -729,6 +733,7 @@ async function route(request, env) {
   const url = new URL(request.url);
   const path = url.pathname.toLowerCase();
 
+  if (LEGACY_STATIC[path]) return redirect(url, LEGACY_STATIC[path]);   // permanent moves first (e.g. the Voices murals, now in the Gallery)
   if (TEMP_STATIC[path]) return redirectTemp(url, TEMP_STATIC[path]);
   for (const prefix of Object.keys(TEMP_PREFIXES)) {
     if (path === prefix || path.startsWith(prefix + '/')) return redirectTemp(url, TEMP_PREFIXES[prefix]);

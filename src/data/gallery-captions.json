@@ -514,6 +514,77 @@
           "height": 240
         }
       ]
+    },
+    {
+      "id": "murals",
+      "slug": "aboriginal-murals",
+      "title": "Aboriginal Murals at Matsqui",
+      "intro": "Aboriginal murals at Matsqui Institution. Their cultural and symbolic meaning is explained in Sector 2, Chapter 1 of Justice behind the Walls.",
+      "images": [
+        {
+          "filename": "murals_01.jpg",
+          "caption": "",
+          "alt": "A mural of a women's sweat lodge: three women wrapped in red, orange and blue blankets stand beside a hide-covered lodge.",
+          "width": 290,
+          "height": 200
+        },
+        {
+          "filename": "murals_02.jpg",
+          "caption": "",
+          "alt": "A mural of a medicine wheel in the colours of the four directions, with a buffalo skull at its centre and buffalo running across the top.",
+          "width": 217,
+          "height": 200
+        },
+        {
+          "filename": "murals_03.jpg",
+          "caption": "",
+          "alt": "A mural of a Sundance: dancers stand either side of a tree of life while one man kneels in the foreground, exhausted.",
+          "width": 208,
+          "height": 200
+        },
+        {
+          "filename": "murals_04.jpg",
+          "caption": "",
+          "alt": "A mural of a death lodge: a platform on tall posts, with a rider on a horse beneath it.",
+          "width": 264,
+          "height": 200
+        },
+        {
+          "filename": "murals_05.jpg",
+          "caption": "",
+          "alt": "A mural landscape of a mountain, evergreen trees and a bald eagle circling in the sky.",
+          "width": 267,
+          "height": 200
+        },
+        {
+          "filename": "murals_06.jpg",
+          "caption": "",
+          "alt": "A mural of a double-headed sea serpent in the black and red formline style of the West Coast.",
+          "width": 257,
+          "height": 200
+        },
+        {
+          "filename": "murals_07.jpg",
+          "caption": "",
+          "alt": "A mural in the Ojibway style: an animal figure with a patterned body rising over a seated figure in a blue shape.",
+          "width": 176,
+          "height": 200
+        },
+        {
+          "filename": "murals_08.jpg",
+          "caption": "",
+          "alt": "A mural of three buffalo walking along a ledge beneath a red sun.",
+          "width": 341,
+          "height": 200
+        },
+        {
+          "filename": "murals_09.jpg",
+          "caption": "",
+          "alt": "A mural of a red and orange fire at the centre with faces rising in green wisps above it.",
+          "width": 233,
+          "height": 200
+        }
+      ]
     }
   ]
 }

@@ -52,6 +52,10 @@ export const PAGES = [
   ['poi-winds', '/publications/prisoners-of-isolation/the-penitentiaries-response-to-the-mccann-case/the-winds-of-change-or-the-window-of-contempt/'],   // cid 785: restored text, the closing-ceremony photo widget, notes 25 and 26
   ['poi-report-cover', '/publications/prisoners-of-isolation/the-penitentiaries-response-to-the-mccann-case/the-parliamentary-subcommittee-and-the-justice-model-of-corrections/'],   // cid 786: the report cover photo straight after the heading (a heading anchor)
   ['poi-ch1-photos', '/publications/prisoners-of-isolation/solitary-confinement-and-the-rise-of-the-penitentiary/'],   // cid 765: the Mont Saint-Michel group (links in the credit lines), the Walnut Street and Jebb photos
+  ['jbtw-murals', '/publications/justice-behind-the-walls/sector-2/life-inside-a-kaleidoscope/the-spaces-of-punishment-and-healing/'],   // cid 22: a mural sequence (one caption-less photo beside each describing paragraph, two groups) and the Matsqui segregation pair
+  ['jbtw-red-road', '/publications/justice-behind-the-walls/sector-2/along-the-red-road/'],   // cid 23: Red Road photos, single widgets with captions
+  ['jbtw-kent-group', '/publications/justice-behind-the-walls/sector-4/administrative-segregation-at-matsqui-and-kent/segregation-review-at-kent-the-law-and-operational-reality/'],   // cid 127: a group of four after a heading
+  ['gallery-murals', '/gallery/aboriginal-murals/'],   // the Gallery section built from the Voices murals: intro line, caption-less entries
   ['gallery-video', '/gallery/video/'],
   ['about', '/about/'],
   ['contact', '/contact/'],
@@ -72,6 +76,7 @@ SCROLLED.push(
   ['scroll-poi-photo-group', '/publications/prisoners-of-isolation/solitary-confinement-in-the-age-of-corrections/the-conditions-of-solitary-confinement/', '.photo-group'],   // cid 772: a photo group straight after a heading (1977 report photos)
   ['scroll-poi-kent-group', '/publications/prisoners-of-isolation/the-penitentiaries-response-to-the-mccann-case/segregation-at-kent-maximum-security-the-cadillac-of-canadian-penitentiaries/', '.photo-group'],   // cid 789: a group of four after a blockquote
   ['scroll-poi-orphans-notes', '/publications/prisoners-of-isolation/solitary-confinement-in-the-age-of-corrections/the-conditions-of-solitary-confinement/', 'nav[aria-label="Sub-section navigation"]'],
+  ['scroll-jbtw-mural-group', '/publications/justice-behind-the-walls/sector-2/life-inside-a-kaleidoscope/the-spaces-of-punishment-and-healing/', '.photo-group:has(img[alt*="sea serpent"])'],   // cid 22: two caption-less mural photos in a group
 );
 // the single-photo overlay, open (1440 and 390): the portrait photo of this sub-section (a group of one, so no previous/next)
 const OVERLAY = ['overlay-single', '/publications/prisoners-of-isolation/solitary-confinement-in-the-age-of-corrections/the-conditions-of-solitary-confinement/'];

@@ -28,7 +28,9 @@ export const PUBLIC_DIR = join(__dirname, '../../public');
 //
 // TEMPORARY (302) redirects: sections that are switched off for now and will return.
 // Voices (see CLAUDE.md "Restoring Voices"): the five old 03_voices_* pages, their continuation pages, and
-// everything under /voices/ go to the home page until the section is restored.
+// everything under /voices/ go to the home page until the section is restored. The one exception is the Aboriginal
+// murals: they now live in the Gallery (/gallery/aboriginal-murals/), so their old URLs are permanent redirects in
+// LEGACY_STATIC (the worker tries LEGACY_STATIC first, so these win over the /voices prefix).
 export const TEMPORARY_STATIC = {
   '/03_voices_00.html': '/',
   '/03_voices_01_01_00.html': '/',
@@ -38,7 +40,6 @@ export const TEMPORARY_STATIC = {
   '/03_voices_01_03_00.html': '/',
   '/03_voices_01_03_01.html': '/',
   '/03_voices_01_03_02.html': '/',
-  '/03_voices_02_01.html': '/',
 };
 export const TEMPORARY_PREFIXES = { '/voices': '/' };
 
@@ -53,6 +54,11 @@ export const LEGACY_STATIC = {
   '/04_gallery_01_03.html':     '/gallery/matsqui/',           // Matsqui Institution
   '/04_gallery_01_04.html':     '/gallery/people/',            // People
   '/04_gallery_01_05.html':     '/gallery/red-road/',          // The Red Road
+  '/03_voices_02_01.html':      '/gallery/aboriginal-murals/', // Voices > Art > Aboriginal Murals (moved to the Gallery)
+  '/voices/art/aboriginal-murals/': '/gallery/aboriginal-murals/', // the same page on the rebuilt site while Voices was staged
+  '/voices/art/aboriginal-murals':  '/gallery/aboriginal-murals/',
+  '/voices/art/':               '/gallery/aboriginal-murals/', // the Art group held only the murals
+  '/voices/art':                '/gallery/aboriginal-murals/',
   '/04_gallery_video_01_01.html': '/gallery/video/',          // Hanson interview: index
   '/04_gallery_video_01_02.html': '/gallery/video/#part-1',   // Parts 01-04 were one page each
   '/04_gallery_video_01_03.html': '/gallery/video/#part-2',
