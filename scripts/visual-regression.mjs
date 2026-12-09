@@ -91,6 +91,19 @@ async function settle(page) {
 // PNG height from the IHDR chunk (bytes 20-23), so a baseline shot need not be decoded
 function pngHeight(file) { try { return readFileSync(file).readUInt32BE(20); } catch { return null; } }
 
+// goto with up to 3 attempts when the host answers with an error status (the Workers preview host sometimes returns a 500 that would otherwise be photographed)
+const stats0 = { httpRetries: 0 };
+async function go(page, url) {
+  let res = null;
+  for (let k = 0; k < 3; k++) {
+    res = await page.goto(url, { waitUntil: 'load' });
+    if (res && res.status() < 400) break;
+    stats0.httpRetries++;
+    await page.waitForTimeout(1500 * (k + 1));
+  }
+  return res;
+}
+
 async function shoot(base, outDir, baselineDir) {
   mkdirSync(outDir, { recursive: true });
   // A shot whose height differs from the baseline's by more than 20% is taken once more before it is reported (flaky loads gave 900px-high shots).
@@ -108,7 +121,7 @@ async function shoot(base, outDir, baselineDir) {
       const page = await ctx.newPage();
       const list = width === 390 ? [...PAGES, DRAWER] : width === 1024 ? PAGES.filter(([n]) => PAGES_1024.includes(n)) : PAGES;
       for (const [name, path] of list) {
-        const res = await page.goto(base.replace(/\/$/, '') + path, { waitUntil: 'load' });
+        const res = await go(page, base.replace(/\/$/, '') + path);
         if (!res || res.status() >= 400) console.warn(`  ! ${name} @${width} ${scheme}: HTTP ${res?.status()}`);
         await settle(page);
         const file = join(outDir, `${name}-${width}${suffix}.png`);
@@ -126,7 +139,7 @@ async function shoot(base, outDir, baselineDir) {
           let h = await grab();
           if (baseH && Math.abs(h - baseH) / baseH > 0.2) {
             stats.retried++;
-            await page.goto(base.replace(/\/$/, '') + path, { waitUntil: 'load' });
+            await go(page, base.replace(/\/$/, '') + path);
             await settle(page);
             h = await grab();
             if (Math.abs(h - baseH) / baseH > 0.2) stats.stillOff.push(`${name}-${width}${suffix} (${baseH} -> ${h})`);
@@ -136,7 +149,7 @@ async function shoot(base, outDir, baselineDir) {
       }
       if (width !== 1024) {
         // overlay open: click the portrait photo's thumbnail, wait for the full image, shoot the viewport
-        await page.goto(base.replace(/\/$/, '') + OVERLAY[1], { waitUntil: 'load' });
+        await go(page, base.replace(/\/$/, '') + OVERLAY[1]);
         await settle(page);
         await page.evaluate(() => { const a = [...document.querySelectorAll('.photo-widget__link')].find((l) => Number(l.dataset.fullHeight) > Number(l.dataset.fullWidth)); a?.scrollIntoView({ block: 'center' }); });
         await page.evaluate(() => [...document.querySelectorAll('.photo-widget__link')].find((l) => Number(l.dataset.fullHeight) > Number(l.dataset.fullWidth))?.click());
@@ -148,7 +161,7 @@ async function shoot(base, outDir, baselineDir) {
       }
       for (const [name, path, sel] of (width === 1024 ? [] : SCROLLED)) {
         if (!sel) continue;
-        await page.goto(base.replace(/\/$/, '') + path, { waitUntil: 'load' });
+        await go(page, base.replace(/\/$/, '') + path);
         await settle(page);
         await page.evaluate((q) => { const e = document.querySelector(q); if (e) { e.scrollIntoView({ block: 'start' }); window.scrollBy(0, -20); } }, sel);
         await page.waitForTimeout(150);
@@ -160,7 +173,7 @@ async function shoot(base, outDir, baselineDir) {
   }
   await browser.close();
   console.log(`Wrote ${n} screenshots to ${resolve(outDir)}`);
-  if (baselineDir) console.log(`Height retries (shot differed from the baseline's height by >20%): ${stats.retried} of ${stats.shots} shots; still off after the retry: ${stats.stillOff.length ? stats.stillOff.join(', ') : 'none'}`);
+  if (baselineDir) console.log(`Height retries (shot differed from the baseline's height by >20%): ${stats.retried} of ${stats.shots} shots; still off after the retry: ${stats.stillOff.length ? stats.stillOff.join(', ') : 'none'}; HTTP error responses retried: ${stats0.httpRetries}`);
 }
 
 function readPng(file) { return PNG.sync.read(readFileSync(file)); }
