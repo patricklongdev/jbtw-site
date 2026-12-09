@@ -78,8 +78,6 @@ SCROLLED.push(
   ['scroll-poi-orphans-notes', '/publications/prisoners-of-isolation/solitary-confinement-in-the-age-of-corrections/the-conditions-of-solitary-confinement/', 'nav[aria-label="Sub-section navigation"]'],
   ['scroll-jbtw-mural-group', '/publications/justice-behind-the-walls/sector-2/life-inside-a-kaleidoscope/the-spaces-of-punishment-and-healing/', '.photo-group:has(img[alt*="sea serpent"])'],   // cid 22: two caption-less mural photos in a group
 );
-// the single-photo overlay, open (1440 and 390): the portrait photo of this sub-section (a group of one, so no previous/next)
-const OVERLAY = ['overlay-single', '/publications/prisoners-of-isolation/solitary-confinement-in-the-age-of-corrections/the-conditions-of-solitary-confinement/'];
 // 390 only: the book sidebar drawer, open
 const DRAWER = ['sub-drawer-open', CHAPTER + 'the-case-for-prisoner-representation/'];
 
@@ -130,12 +128,11 @@ async function shoot(base, outDir, baselineDir, { concurrency = 5, only = null }
     for (const width of WIDTHS) {
       const list = width === 390 ? [...PAGES, DRAWER] : width === 1024 ? PAGES.filter(([n]) => PAGES_1024.includes(n)) : PAGES;
       for (const [name, path] of list) if (want(name)) jobs.push({ kind: name === 'sub-drawer-open' ? 'drawer' : 'page', name, path, scheme, suffix, width });
-      if (width !== 1024 && want(OVERLAY[0])) jobs.push({ kind: 'overlay', name: OVERLAY[0], path: OVERLAY[1], scheme, suffix, width });
       for (const [name, path, sel] of (width === 1024 ? [] : SCROLLED)) if (sel && want(name)) jobs.push({ kind: 'scrolled', name, path, sel, scheme, suffix, width });
     }
   }
   if (only) {
-    const known = new Set([...PAGES.map((p) => p[0]), DRAWER[0], OVERLAY[0], ...SCROLLED.map((s) => s[0])]);
+    const known = new Set([...PAGES.map((p) => p[0]), DRAWER[0], ...SCROLLED.map((s) => s[0])]);
     const bad = only.filter((n) => !known.has(n));
     if (bad.length) { await browser.close(); throw new Error(`--only: unknown shot name(s): ${bad.join(', ')}`); }
   }
@@ -166,15 +163,6 @@ async function shoot(base, outDir, baselineDir, { concurrency = 5, only = null }
         h = await grab();
         if (Math.abs(h - baseH) / baseH > 0.2) stats.stillOff.push(`${name}-${width}${suffix} (${baseH} -> ${h})`);
       }
-      stats.shots++;
-    } else if (j.kind === 'overlay') {
-      // overlay open: click the portrait photo's thumbnail, wait for the full image, shoot the viewport
-      await page.evaluate(() => { const a = [...document.querySelectorAll('.photo-widget__link')].find((l) => Number(l.dataset.fullHeight) > Number(l.dataset.fullWidth)); a?.scrollIntoView({ block: 'center' }); });
-      await page.evaluate(() => [...document.querySelectorAll('.photo-widget__link')].find((l) => Number(l.dataset.fullHeight) > Number(l.dataset.fullWidth))?.click());
-      await page.waitForSelector('dialog.photo-overlay[open]');
-      await page.waitForFunction(() => { const i = document.querySelector('.photo-overlay__img'); return i && i.complete && i.naturalWidth > 0; });
-      await page.waitForTimeout(250);
-      await page.screenshot({ path: file });
       stats.shots++;
     } else {
       await page.evaluate((q) => { const e = document.querySelector(q); if (e) { e.scrollIntoView({ block: 'start' }); window.scrollBy(0, -20); } }, j.sel);

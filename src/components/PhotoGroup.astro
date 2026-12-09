@@ -1,7 +1,7 @@
 ---
-// Two or more photos at one spot in a book page (made by src/lib/rehype-photo-groups.mjs): a row of thumbnails, each with its caption
-// beneath, wrapping on narrow screens, between the same two hairlines as a single photo widget. All thumbnails share one height (the
-// smallest in the group, so none is enlarged); the overlay steps through the group's photos only (see PhotoWidget.astro's script).
+// Two or more photos at one spot in a book page (made by src/lib/rehype-photo-groups.mjs): a row of images, each with its caption
+// beneath, wrapping on narrow screens, between the same two hairlines as a single photo widget. All images share one height (the
+// smallest in the group, so none is enlarged). Nothing is clickable.
 const { height } = Astro.props;
 const style = height ? `--group-h:${height}px` : undefined;
 ---
