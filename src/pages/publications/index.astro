@@ -25,10 +25,14 @@ const books = [
 ];
 ---
 
-<BaseLayout title="Publications — Justice Behind the Walls" page>
+<BaseLayout title="Publications — Justice Behind the Walls" page search={{ source: 'Site pages', context: 'Publications' }}>
   <div class="pub-head measure">
     <h1>Publications</h1>
     <p class="pub-head__byline">By Michael Jackson, O.C., K.C.</p>
+    <!-- Intro text approved by Patrick, pending Prof. Jackson's review (see CLAUDE.md, "Copy log"). Same style as the Gallery intro. -->
+    <div class="page-intro">
+      <p>Michael Jackson has written two books on the law and reality of Canadian prisons, and both can be read here in full. <em>Prisoners of Isolation</em> (1983) traces the history of solitary confinement and the <em>McCann</em> case, in which prisoners at the BC Penitentiary challenged their conditions in the Federal Court. <em>Justice behind the Walls</em> (2002) follows the struggle to bring the rule of law into Canadian prisons, drawing on years spent observing disciplinary hearings and segregation reviews in federal penitentiaries. The online editions add photographs, the <a href="/resources/case-law/">court decisions</a> the books cite, and the author’s later notes.</p>
+    </div>
   </div>
 
   <div class="pub-books">

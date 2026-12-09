@@ -395,7 +395,11 @@ Verified bibliography: *Justice behind the Walls*, Vancouver: Douglas & McIntyre
 Solitary Confinement in Canada*, Toronto: University of Toronto Press, 1983 (checked against library catalogues).
 The audit of every piece of non-archive text is `../jbtw-scraper/copy-audit.md`.
 
+### Copy log (new site text, not from the archive)
+- **Publications intro and Resources intro** (`.page-intro` under the h1; `src/pages/publications/index.astro`, `src/pages/resources/index.astro`; both indexed by search under "Site pages"): text supplied by Patrick, **approved by Patrick, pending Prof. Jackson's review** (added 2026-12-09, branch `page-intros`). Wording is exact: change it only on Patrick's instruction. The Resources intro says "45 court decisions"; update it with the case-law count if that changes.
+
 ### TODO: text awaiting Prof. Jackson
+- Review of the Publications and Resources intros (copy log above).
 - Introductions for the Arbour Report page, the Case Law page and the West Coast Newsletter page (the archive has none beyond the
   newsletter's Acrobat note); short descriptions for the hosted papers on Resources, if wanted.
 - Gallery intro (draft supplied by Patrick, not archive text) and the home page intro: confirm wording.
