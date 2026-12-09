@@ -72,10 +72,13 @@ SCROLLED.push(
   ['scroll-poi-kent-group', '/publications/prisoners-of-isolation/the-penitentiaries-response-to-the-mccann-case/segregation-at-kent-maximum-security-the-cadillac-of-canadian-penitentiaries/', '.photo-group'],   // cid 789: a group of four after a blockquote
   ['scroll-poi-orphans-notes', '/publications/prisoners-of-isolation/solitary-confinement-in-the-age-of-corrections/the-conditions-of-solitary-confinement/', 'nav[aria-label="Sub-section navigation"]'],
 );
+// the single-photo overlay, open (1440 and 390): the portrait photo of this sub-section (a group of one, so no previous/next)
+const OVERLAY = ['overlay-single', '/publications/prisoners-of-isolation/solitary-confinement-in-the-age-of-corrections/the-conditions-of-solitary-confinement/'];
 // 390 only: the book sidebar drawer, open
 const DRAWER = ['sub-drawer-open', CHAPTER + 'the-case-for-prisoner-representation/'];
 
 async function settle(page) {
+  await page.waitForLoadState('networkidle').catch(() => {});
   await page.addStyleTag({ content: '*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}' });
   await page.evaluate(async () => {
     for (const img of document.images) img.loading = 'eager';
@@ -85,8 +88,26 @@ async function settle(page) {
   await page.waitForTimeout(250);
 }
 
-async function shoot(base, outDir) {
+// PNG height from the IHDR chunk (bytes 20-23), so a baseline shot need not be decoded
+function pngHeight(file) { try { return readFileSync(file).readUInt32BE(20); } catch { return null; } }
+
+// goto with up to 3 attempts when the host answers with an error status (the Workers preview host sometimes returns a 500 that would otherwise be photographed)
+const stats0 = { httpRetries: 0 };
+async function go(page, url) {
+  let res = null;
+  for (let k = 0; k < 3; k++) {
+    res = await page.goto(url, { waitUntil: 'load' });
+    if (res && res.status() < 400) break;
+    stats0.httpRetries++;
+    await page.waitForTimeout(1500 * (k + 1));
+  }
+  return res;
+}
+
+async function shoot(base, outDir, baselineDir) {
   mkdirSync(outDir, { recursive: true });
+  // A shot whose height differs from the baseline's by more than 20% is taken once more before it is reported (flaky loads gave 900px-high shots).
+  const stats = { retried: 0, stillOff: [], shots: 0 };
   const browser = await chromium.launch({
     executablePath: process.env.CHROME_PATH || undefined,
     channel: process.env.CHROME_PATH ? undefined : 'chrome',
@@ -100,23 +121,47 @@ async function shoot(base, outDir) {
       const page = await ctx.newPage();
       const list = width === 390 ? [...PAGES, DRAWER] : width === 1024 ? PAGES.filter(([n]) => PAGES_1024.includes(n)) : PAGES;
       for (const [name, path] of list) {
-        const res = await page.goto(base.replace(/\/$/, '') + path, { waitUntil: 'load' });
+        const res = await go(page, base.replace(/\/$/, '') + path);
         if (!res || res.status() >= 400) console.warn(`  ! ${name} @${width} ${scheme}: HTTP ${res?.status()}`);
         await settle(page);
         const file = join(outDir, `${name}-${width}${suffix}.png`);
+        const baseH = baselineDir ? pngHeight(join(baselineDir, `${name}-${width}${suffix}.png`)) : null;
         if (name === 'sub-drawer-open') {
           await page.click('.book-sidebar__toggle');
           await page.waitForTimeout(300);
           await page.screenshot({ path: file });
         } else {
-          const h = await page.evaluate(() => document.documentElement.scrollHeight);
-          await page.screenshot({ path: file, fullPage: true, clip: { x: 0, y: 0, width, height: Math.min(h, MAX_HEIGHT) } });
+          const grab = async () => {
+            const h = Math.min(await page.evaluate(() => document.documentElement.scrollHeight), MAX_HEIGHT);
+            await page.screenshot({ path: file, fullPage: true, clip: { x: 0, y: 0, width, height: h } });
+            return h;
+          };
+          let h = await grab();
+          if (baseH && Math.abs(h - baseH) / baseH > 0.2) {
+            stats.retried++;
+            await go(page, base.replace(/\/$/, '') + path);
+            await settle(page);
+            h = await grab();
+            if (Math.abs(h - baseH) / baseH > 0.2) stats.stillOff.push(`${name}-${width}${suffix} (${baseH} -> ${h})`);
+          }
         }
-        n++;
+        n++; stats.shots++;
+      }
+      if (width !== 1024) {
+        // overlay open: click the portrait photo's thumbnail, wait for the full image, shoot the viewport
+        await go(page, base.replace(/\/$/, '') + OVERLAY[1]);
+        await settle(page);
+        await page.evaluate(() => { const a = [...document.querySelectorAll('.photo-widget__link')].find((l) => Number(l.dataset.fullHeight) > Number(l.dataset.fullWidth)); a?.scrollIntoView({ block: 'center' }); });
+        await page.evaluate(() => [...document.querySelectorAll('.photo-widget__link')].find((l) => Number(l.dataset.fullHeight) > Number(l.dataset.fullWidth))?.click());
+        await page.waitForSelector('dialog.photo-overlay[open]');
+        await page.waitForFunction(() => { const i = document.querySelector('.photo-overlay__img'); return i && i.complete && i.naturalWidth > 0; });
+        await page.waitForTimeout(250);
+        await page.screenshot({ path: join(outDir, `${OVERLAY[0]}-${width}${suffix}.png`) });
+        n++; stats.shots++;
       }
       for (const [name, path, sel] of (width === 1024 ? [] : SCROLLED)) {
         if (!sel) continue;
-        await page.goto(base.replace(/\/$/, '') + path, { waitUntil: 'load' });
+        await go(page, base.replace(/\/$/, '') + path);
         await settle(page);
         await page.evaluate((q) => { const e = document.querySelector(q); if (e) { e.scrollIntoView({ block: 'start' }); window.scrollBy(0, -20); } }, sel);
         await page.waitForTimeout(150);
@@ -128,6 +173,7 @@ async function shoot(base, outDir) {
   }
   await browser.close();
   console.log(`Wrote ${n} screenshots to ${resolve(outDir)}`);
+  if (baselineDir) console.log(`Height retries (shot differed from the baseline's height by >20%): ${stats.retried} of ${stats.shots} shots; still off after the retry: ${stats.stillOff.length ? stats.stillOff.join(', ') : 'none'}; HTTP error responses retried: ${stats0.httpRetries}`);
 }
 
 function readPng(file) { return PNG.sync.read(readFileSync(file)); }
@@ -164,11 +210,16 @@ function compare(baseDir, candDir, threshold, fail) {
 }
 
 const [cmd, ...rest] = process.argv.slice(2);
-if (cmd === 'shoot' && rest.length >= 2) await shoot(rest[0], rest[1]);
+if (cmd === 'shoot' && rest.length >= 2) {
+  const bi = rest.indexOf('--baseline');
+  const dflt = join('vr', 'production');
+  const baselineDir = bi >= 0 ? rest[bi + 1] : (existsSync(dflt) && resolve(rest[1]) !== resolve(dflt) ? dflt : null);
+  await shoot(rest[0], rest[1], baselineDir);
+}
 else if (cmd === 'compare' && rest.length >= 2) {
   const t = rest.indexOf('--threshold');
   compare(rest[0], rest[1], t >= 0 ? parseFloat(rest[t + 1]) : 0.1, rest.includes('--fail'));
 } else {
-  console.log('Usage:\n  node scripts/visual-regression.mjs shoot <baseUrl> <outDir>\n  node scripts/visual-regression.mjs compare <baselineDir> <candidateDir> [--threshold 0.1] [--fail]');
+  console.log('Usage:\n  node scripts/visual-regression.mjs shoot <baseUrl> <outDir> [--baseline <dir>]   (default baseline vr/production)\n  node scripts/visual-regression.mjs compare <baselineDir> <candidateDir> [--threshold 0.1] [--fail]');
   process.exit(cmd ? 1 : 0);
 }
