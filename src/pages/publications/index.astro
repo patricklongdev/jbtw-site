@@ -10,6 +10,7 @@ const books = [
     year: '2002', publisher: 'Douglas & McIntyre',
     title: 'Justice behind the Walls', subtitle: 'Human Rights in Canadian Prisons',
     url: '/publications/justice-behind-the-walls/', start: '/publications/justice-behind-the-walls/introduction/',
+    cover: { src: '/covers/justice-behind-the-walls.jpg', width: 214, height: 320, alt: 'Cover of Justice behind the Walls (Douglas & McIntyre, 2002)' },
     paragraphs: blurbs.jbtw,
     biblio: 'Hardcover book published by: Douglas & McIntyre · ISBN: 155 054 893X',
   },
@@ -17,6 +18,7 @@ const books = [
     year: '1983', publisher: 'University of Toronto Press',
     title: 'Prisoners of Isolation', subtitle: 'Solitary Confinement in Canada',
     url: '/publications/prisoners-of-isolation/', start: '/publications/prisoners-of-isolation/introduction/',
+    cover: { src: '/covers/prisoners-of-isolation.jpg', width: 213, height: 320, alt: 'Cover of Prisoners of Isolation (University of Toronto Press, 1983)' },
     paragraphs: blurbs.poi,
   },
 ];
@@ -28,7 +30,7 @@ const books = [
     <p class="pub-head__byline">By Michael Jackson, O.C., K.C.</p>
   </div>
 
-  <div class="pub-books measure">
+  <div class="pub-books">
     {books.map(b => <BookTeaser {...b} />)}
   </div>
 </BaseLayout>

@@ -10,14 +10,18 @@ export interface Props {
   start: string;
   paragraphs: string[];
   biblio?: string;
+  /** Publications page: cover image shown above the label (fixed display height); also moves Contents · Start reading under the subtitle. */
+  cover?: { src: string; width: number; height: number; alt: string };
 }
-const { year, publisher, title, subtitle, url, start, paragraphs, biblio } = Astro.props;
+const { year, publisher, title, subtitle, url, start, paragraphs, biblio, cover } = Astro.props;
 ---
-<article class="home-teaser">
+<article class={cover ? 'home-teaser home-teaser--cover' : 'home-teaser'}>
+  {cover && <a class="home-teaser__cover" href={url}><img src={cover.src} width={cover.width} height={cover.height} alt={cover.alt} loading="eager" decoding="async" data-pagefind-ignore /></a>}
   <p class="chapter-label">Book · {year}<span class="home-teaser__pub"> · {publisher}</span></p>
   <h2 class="home-teaser__title"><a href={url}>{title}</a></h2>
   <p class="home-teaser__sub">{subtitle}</p>
+  {cover && <p class="home-teaser__links"><a href={url}>Contents</a> <span aria-hidden="true">·</span> <a href={start}>Start reading</a></p>}
   {paragraphs.map((t) => <p class="home-teaser__text" set:html={emphasiseBookTitles(t)} />)}
   {biblio && <p class="home-teaser__biblio">{biblio}</p>}
-  <p class="home-teaser__links"><a href={url}>Contents</a> <span aria-hidden="true">·</span> <a href={start}>Start reading</a></p>
+  {!cover && <p class="home-teaser__links"><a href={url}>Contents</a> <span aria-hidden="true">·</span> <a href={start}>Start reading</a></p>}
 </article>
