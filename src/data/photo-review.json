@@ -1,60 +1,6 @@
 [
  {
   "n": 1,
-  "section": "Identical picture found",
-  "title": "Coldbath Fields House of Correction",
-  "his": {
-   "where": "Ch. 1, after “Coldbath Fields, modelled after Gloucester, opened in 1794…”",
-   "doc": "image 11",
-   "caption": "Coldbath Fields",
-   "source": "London’s Bastille (The History Press), via a bookshop link",
-   "source_url": "https://uk.bookshop.org/a/13265/9781803998879",
-   "extra": ""
-  },
-  "candidates": [
-   {
-    "label": "",
-    "title": "Gezicht op de Coldbath Fields gevangenis, te Londen A view of the House of Correction in Cold Bath Fields (titel op object), RP-P-2018-2112.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Gezicht_op_de_Coldbath_Fields_gevangenis,_te_Londen_A_view_of_the_House_of_Correction_in_Cold_Bath_Fields_(titel_op_object),_RP-P-2018-2112.jpg",
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Gezicht_op_de_Coldbath_Fields_gevangenis%2C_te_Londen_A_view_of_the_House_of_Correction_in_Cold_Bath_Fields_%28titel_op_object%29%2C_RP-P-2018-2112.jpg/960px-Gezicht_op_de_Coldbath_Fields_gevangenis%2C_te_Londen_A_view_of_the_House_of_Correction_in_Cold_Bath_Fields_%28titel_op_object%29%2C_RP-P-2018-2112.jpg",
-    "licence": "CC0",
-    "size": "2784×1930 px",
-    "match": "The same engraving: “A View of the House of Correction in Cold Bath Fields”, European Magazine, published by J. Sewell, Cornhill, 1 September 1798 (the Rijksmuseum’s impression). Lettered identically.",
-    "note": "Rijksmuseum, via Wikimedia Commons"
-   }
-  ],
-  "needs": "",
-  "recommendation": "Swap: same picture, CC0 (no credit required; we would credit the Rijksmuseum anyway)."
- },
- {
-  "n": 2,
-  "section": "Identical picture found",
-  "title": "Cherry Hill State Prison, Philadelphia",
-  "his": {
-   "where": "Ch. 1, after “The other model, which in North America has become known…”",
-   "doc": "image 13",
-   "caption": "Cherry Hill State Prison",
-   "source": "University of Pittsburgh Digital Collections (Darlington)",
-   "source_url": "https://digital.library.pitt.edu/islandora/object/pitt:darimg1045",
-   "extra": ""
-  },
-  "candidates": [
-   {
-    "label": "",
-    "title": "The state penitentiary, for the eastern district of Pennsylvania, c1855. (4700659734).jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:The_state_penitentiary,_for_the_eastern_district_of_Pennsylvania,_c1855._(4700659734).jpg",
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/The_state_penitentiary%2C_for_the_eastern_district_of_Pennsylvania%2C_c1855._%284700659734%29.jpg/960px-The_state_penitentiary%2C_for_the_eastern_district_of_Pennsylvania%2C_c1855._%284700659734%29.jpg",
-    "licence": "No restrictions",
-    "size": "2000×1691 px",
-    "match": "The same lithograph: “The State Penitentiary for the Eastern District of Pennsylvania” (P. S. Duval, c. 1855, “drawn by a convict”), with the same descriptive text under it. Library Company of Philadelphia, via Flickr and Wikimedia Commons.",
-    "note": "The Commons page shows “No restrictions” (a Flickr “no known copyright restrictions” statement), not a Creative Commons licence."
-   }
-  ],
-  "needs": "",
-  "recommendation": "Swap: same picture, 2000 px, no known restrictions."
- },
- {
-  "n": 3,
   "section": "Same subject, a different picture",
   "title": "The Fleet Prison, London",
   "his": {
@@ -91,7 +37,7 @@
   "recommendation": "Swap (his is commercial stock and cannot be used)."
  },
  {
-  "n": 4,
+  "n": 2,
   "section": "Same subject, a different picture",
   "title": "Pentonville Prison, exterior view",
   "his": {
@@ -118,7 +64,7 @@
   "recommendation": "Swap (his is commercial stock and cannot be used)."
  },
  {
-  "n": 5,
+  "n": 3,
   "section": "Same subject, a different picture",
   "title": "A cell at Pentonville",
   "his": {
@@ -145,7 +91,7 @@
   "recommendation": "Swap, or drop (the cell is also described in the Ignatieff passage the photo follows)."
  },
  {
-  "n": 6,
+  "n": 4,
   "section": "Same subject, a different picture",
   "title": "John Howard",
   "his": {
@@ -182,7 +128,7 @@
   "recommendation": "Swap to the public-domain 1791 portrait, or keep his if the National Galleries of Scotland grants permission."
  },
  {
-  "n": 7,
+  "n": 5,
   "section": "Same subject, a different picture",
   "title": "The Octagon prison at Ghent",
   "his": {
@@ -219,7 +165,7 @@
   "recommendation": "Swap to the 1826 plan (larger, Ghent University Library), or keep his if its Gallica terms of reuse are confirmed."
  },
  {
-  "n": 8,
+  "n": 6,
   "section": "Same subject, a different picture",
   "title": "Kingston Penitentiary",
   "his": {
@@ -256,7 +202,7 @@
   "recommendation": "Swap, or keep his if Queen’s University Library confirms its terms."
  },
  {
-  "n": 9,
+  "n": 7,
   "section": "No open-licensed copy found",
   "title": "Newgate Prison",
   "his": {
@@ -303,7 +249,7 @@
   "recommendation": "Swap to one of the three engravings (choose a, b or c), or drop."
  },
  {
-  "n": 10,
+  "n": 8,
   "section": "No open-licensed copy found",
   "title": "Gloucester County Gaol",
   "his": {
@@ -319,7 +265,7 @@
   "recommendation": "Keep (once the Archives give permission) or drop."
  },
  {
-  "n": 11,
+  "n": 9,
   "section": "No open-licensed copy found",
   "title": "The Penitentiary or North Quadrangle of Gloucester Gaol",
   "his": {
@@ -335,7 +281,7 @@
   "recommendation": "Keep (once the Archives give permission) or drop."
  },
  {
-  "n": 12,
+  "n": 10,
   "section": "No open-licensed copy found",
   "title": "Kyd Wake in his cell",
   "his": {
@@ -351,7 +297,7 @@
   "recommendation": "Keep (once the Archives give permission) or drop."
  },
  {
-  "n": 13,
+  "n": 11,
   "section": "No open-licensed copy found",
   "title": "J. G. Moylan, Inspector of Penitentiaries",
   "his": {
@@ -367,7 +313,7 @@
   "recommendation": "Keep (once the LAC statement is confirmed)."
  },
  {
-  "n": 14,
+  "n": 12,
   "section": "No open-licensed copy found",
   "title": "The BC Penitentiary, close-up of the front",
   "his": {

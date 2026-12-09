@@ -5,9 +5,8 @@
 // Commons API by the migration team; delete this page once the choices are made).
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import items from '../../data/photo-review.json';
-const sections = ['Identical picture found', 'Same subject, a different picture', 'No open-licensed copy found'];
+const sections = ['Same subject, a different picture', 'No open-licensed copy found'];
 const intro = {
-  'Identical picture found': 'We found the very same picture in an open-licensed or public-domain collection. Swapping is a straight win: no permission needed.',
   'Same subject, a different picture': 'The picture you chose is commercial stock, or its rights are unclear; there is a public-domain or open-licensed equivalent of the same subject and period. Your choice stays out of the book until you decide.',
   'No open-licensed copy found': 'We found no copy we can use. Each item says what is needed (a permission, a confirmation) or proposes a replacement.',
 };
@@ -15,14 +14,14 @@ const intro = {
 <BaseLayout title="Photo choices — Prisoners of Isolation (review)" page noindex>
   <h1>Photo choices for <em>Prisoners of Isolation</em></h1>
   <div class="measure review-page">
-    <p><strong>For Prof. Jackson.</strong> The photos you sent are placed on the site, except those whose rights are not cleared. This page shows, for each of those, what you chose and the best open-licensed alternative we found. <strong>Please answer each numbered item with “keep”, “swap” or “drop”</strong> (for item 9, say which of a, b or c).</p>
+    <p><strong>For Prof. Jackson.</strong> The photos you sent are placed on the site, except those whose rights are not cleared. This page shows, for each of those, what you chose and the best open-licensed alternative we found. <strong>Please answer each numbered item with “keep”, “swap” or “drop”</strong> (for item 7, say which of a, b or c).</p>
     <ul>
       <li><strong>keep</strong>: use your image (where it says what is needed first).</li>
       <li><strong>swap</strong>: use the alternative shown.</li>
       <li><strong>drop</strong>: leave out any photo there.</li>
     </ul>
     <p class="review-note">Your own images are not shown here (their rights are not cleared); each links to the page you took it from. The alternatives are loaded from Wikimedia Commons.</p>
-    <p><strong>Already done, nothing to answer:</strong> the Walnut Street Jail print and the Jebb 1844 plan of Pentonville were swapped for identical public-domain copies from Wikimedia Commons.</p>
+    <p><strong>Already done, nothing to answer:</strong> four of your images were swapped for identical open-licensed copies: the Walnut Street Jail print, the Jebb 1844 plan of Pentonville, Coldbath Fields (Rijksmuseum, CC0) and Cherry Hill (Library Company of Philadelphia).</p>
 
     {sections.map((sec) => (
       <section class="review-section">
