@@ -76,6 +76,44 @@
     "height": 947
    }
   },
+  "poi-cherry-hill.jpg": {
+   "sha": "e313f3fa0e48ef0f348dc8d25903aff9c5b26b369093a5f9c2531185294ccd77",
+   "zoomable": true,
+   "zoomRatio": 6.15,
+   "original": {
+    "width": 2000,
+    "height": 1691
+   },
+   "thumb": {
+    "src": "/photos/poi-cherry-hill-thumb.jpg",
+    "width": 260,
+    "height": 219
+   },
+   "full": {
+    "src": "/photos/poi-cherry-hill-full.jpg",
+    "width": 1600,
+    "height": 1353
+   }
+  },
+  "poi-coldbath-fields.jpg": {
+   "sha": "b36bc5c844bbdd17f3964daf18fa1296fece2a635e4d6437a13777fc58532675",
+   "zoomable": true,
+   "zoomRatio": 6.15,
+   "original": {
+    "width": 2784,
+    "height": 1930
+   },
+   "thumb": {
+    "src": "/photos/poi-coldbath-fields-thumb.jpg",
+    "width": 260,
+    "height": 180
+   },
+   "full": {
+    "src": "/photos/poi-coldbath-fields-full.jpg",
+    "width": 1600,
+    "height": 1109
+   }
+  },
   "poi-kent-exercise-yard.jpg": {
    "sha": "5538c6800f20a13c21eb62bc93d3bfc3a457d2a88cc0d08ce97207d9ca389de0",
    "zoomable": true,
@@ -386,6 +424,8 @@
   "poi-bc-pen-gate-1977": "poi-bc-pen-gate-1977.jpg",
   "poi-bc-pen-looming": "poi-bc-pen-looming.jpg",
   "poi-bc-pen-wall-1977": "poi-bc-pen-wall-1977.jpg",
+  "poi-cherry-hill": "poi-cherry-hill.jpg",
+  "poi-coldbath-fields": "poi-coldbath-fields.jpg",
   "poi-kent-exercise-yard": "poi-kent-exercise-yard.jpg",
   "poi-kent-interview-room": "poi-kent-interview-room.jpg",
   "poi-kent-j-unit-range": "poi-kent-j-unit-range.jpg",

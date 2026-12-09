@@ -295,7 +295,6 @@ grey line), `alt` (**required**; the script fails without it). No `<`, `>`, `{`,
   unless Prof. Jackson supplies a larger original. Credits are not in the archive; leave `credit` empty until known.
 - **Credit and caption links.** A caption or credit may hold one link written `[text](https://...)` (the credit renders it as `rel="external"`); nothing else is markup.
 - **`alt-approved-by`** (last column): who approved the alt text; empty = a draft. `photos-applied.md` lists placed photos whose alt text is still a draft.
-- **Unlisted review pages.** `src/pages/photo-review/` holds pages that are not linked, not in search and `noindex` (`<BaseLayout noindex>`); the site has no sitemap. They exist to let the author choose between photos; delete them when done. Never embed rights-pending images there.
 - Component: `jbtw-site/src/components/PhotoWidget.astro` (styles under "Photo widget" in `public/styles/global.css`).
 - **Heading anchors.** An anchor written `heading: <heading text>` puts the photo at the start of that section, straight after the heading line (the whole heading text, markup and case ignored; must match exactly one heading of the cid; same loud failures as a paragraph anchor).
 - **Groups.** Two or more non-pending photos with the same cid and anchor form a group (csv order = display order). `photos.py` writes `group="<first photo_id>"` on each widget;
