@@ -21,7 +21,9 @@ import { mkdirSync, readFileSync, writeFileSync, readdirSync, existsSync } from 
 import { join, resolve } from 'node:path';
 
 const MAX_HEIGHT = 4500;
-const WIDTHS = [1440, 390];
+const WIDTHS = [1440, 390, 1024];
+// 1024 (the two-column breakpoint) is shot only for pages whose layout changes there; the scrolled shots and the drawer stay at 1440 and 390.
+const PAGES_1024 = ['home', 'publications'];
 const SCHEMES = ['light', 'dark'];
 const CHAPTER = '/publications/justice-behind-the-walls/sector-3/bringing-justice-to-the-disciplinary-process/';
 
@@ -96,7 +98,7 @@ async function shoot(base, outDir) {
     for (const width of WIDTHS) {
       const ctx = await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: 1, reducedMotion: 'reduce', colorScheme: scheme });
       const page = await ctx.newPage();
-      const list = width === 390 ? [...PAGES, DRAWER] : PAGES;
+      const list = width === 390 ? [...PAGES, DRAWER] : width === 1024 ? PAGES.filter(([n]) => PAGES_1024.includes(n)) : PAGES;
       for (const [name, path] of list) {
         const res = await page.goto(base.replace(/\/$/, '') + path, { waitUntil: 'load' });
         if (!res || res.status() >= 400) console.warn(`  ! ${name} @${width} ${scheme}: HTTP ${res?.status()}`);
@@ -112,7 +114,7 @@ async function shoot(base, outDir) {
         }
         n++;
       }
-      for (const [name, path, sel] of SCROLLED) {
+      for (const [name, path, sel] of (width === 1024 ? [] : SCROLLED)) {
         if (!sel) continue;
         await page.goto(base.replace(/\/$/, '') + path, { waitUntil: 'load' });
         await settle(page);

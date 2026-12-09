@@ -21,7 +21,7 @@ const beside = !!cover && placement === 'beside';
 const blurb = (t: string) => smartQuotesHtml(emphasiseBookTitles(t));
 ---
 {beside ? (
-<article class="home-teaser home-teaser--cover home-teaser--beside">
+<article class="home-teaser home-teaser--beside">
   <a class="home-teaser__cover" href={url}><img src={cover.src} width={cover.width} height={cover.height} alt={cover.alt} loading="eager" decoding="async" data-pagefind-ignore /></a>
   <div class="home-teaser__head">
     <p class="chapter-label">Book · {year}</p>
