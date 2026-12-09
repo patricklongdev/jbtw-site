@@ -1,6 +1,5 @@
 ---
-// A photo attached to a paragraph of a book page: compact thumbnail with its caption beside it; clicking opens the full-size
-// image in a <dialog> overlay (script below). MDX: <PhotoWidget id="..." alt="..." credit="...">caption</PhotoWidget>, inserted by
+// A photo attached to a paragraph of a book page: compact image with its caption beside it (no link, no overlay: nothing happens on click). MDX: <PhotoWidget id="..." alt="..." credit="...">caption</PhotoWidget>, inserted by
 // jbtw-scraper/photos.py from photos.csv. Sizes come from src/data/photos.json (made by scripts/build-photos.mjs).
 import manifest from '../data/photos.json';
 import { smartQuotes, smartQuotesHtml } from '../lib/typography.mjs';
@@ -9,7 +8,7 @@ const file = manifest.photos[id];
 const info = file && manifest.files[file];
 if (!info) throw new Error(`PhotoWidget: no photo "${id}" in src/data/photos.json (run scripts/build-photos.mjs with the scraper folder present)`);
 if (!alt) throw new Error(`PhotoWidget "${id}": alt text is required`);
-const { thumb, full, zoomable } = info;   // zoomable: full size is >= 1.5x the thumbnail; otherwise a static figure (no link, no overlay)
+const { image } = info;
 const captionHtml = Astro.slots.has('default') ? smartQuotesHtml(await Astro.slots.render('default')) : '';   // typographic quotes at render time; a photo placed with no caption is a self-closing widget
 // the credit may hold a link written [text](https://...) (the only markup allowed); everything else is escaped
 const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -20,14 +19,8 @@ const creditHtml = credit
     }).join('')
   : '';
 ---
-<figure class:list={['photo-widget', { 'photo-widget--static': !zoomable, 'photo-widget--grouped': !!group, 'photo-widget--nocap': !captionHtml && !creditHtml }]} data-photo={id} data-group={group || undefined}>
-  {zoomable ? (
-    <a class="photo-widget__link" href={full.src} data-full-width={full.width} data-full-height={full.height}>
-      <img src={thumb.src} width={thumb.width} height={thumb.height} alt={alt} loading="lazy" decoding="async" />
-    </a>
-  ) : (
-    <img class="photo-widget__img" src={thumb.src} width={thumb.width} height={thumb.height} alt={alt} loading="lazy" decoding="async" />
-  )}
+<figure class:list={['photo-widget', { 'photo-widget--grouped': !!group, 'photo-widget--nocap': !captionHtml && !creditHtml }]} data-photo={id} data-group={group || undefined}>
+  <img class="photo-widget__img" src={image.src} width={image.width} height={image.height} alt={alt} loading="lazy" decoding="async" />
   <figcaption class="photo-widget__caption">
     {captionHtml && <div class="photo-widget__text" set:html={captionHtml} />}
     {creditHtml && <p class="photo-widget__credit" set:html={creditHtml} />}

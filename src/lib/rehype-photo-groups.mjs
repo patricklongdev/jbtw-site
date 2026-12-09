@@ -1,6 +1,6 @@
-// Wraps consecutive <PhotoWidget group="x"> blocks that share a group id into one <PhotoGroup> (a row of thumbnails, see
+// Wraps consecutive <PhotoWidget group="x"> blocks that share a group id into one <PhotoGroup> (a row of images, see
 // PhotoGroup.astro). photos.py writes the group attribute when two or more photos share one anchor. The group's common
-// thumbnail height is the smallest thumbnail height in the group (so no thumbnail is ever enlarged); it is passed down as `height`.
+// image height is the smallest image height in the group (so no image is ever enlarged); it is passed down as `height`.
 import { readFileSync } from 'node:fs';
 const manifest = JSON.parse(readFileSync(new URL('../data/photos.json', import.meta.url), 'utf8'));
 const attrOf = (n, name) => (n.attributes || []).find((a) => a.type === 'mdxJsxAttribute' && a.name === name)?.value;
@@ -20,7 +20,7 @@ function wrapRuns(kids) {
       while (k < kids.length && blank(kids[k])) k++;
       if (k < kids.length && isWidget(kids[k]) && attrOf(kids[k], 'group') === g) { run.push(kids[k]); j = k + 1; } else break;
     }
-    const heights = run.map((w) => manifest.files[manifest.photos[attrOf(w, 'id')]]?.thumb?.height).filter(Boolean);
+    const heights = run.map((w) => manifest.files[manifest.photos[attrOf(w, 'id')]]?.image?.height).filter(Boolean);
     const attributes = [{ type: 'mdxJsxAttribute', name: 'data-group', value: g }];
     if (heights.length) attributes.push({ type: 'mdxJsxAttribute', name: 'height', value: String(Math.min(...heights)) });
     out.push({ type: 'mdxJsxFlowElement', name: 'PhotoGroup', attributes, children: run });

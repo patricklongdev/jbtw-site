@@ -10,7 +10,7 @@
     "vr:shoot": "node scripts/visual-regression.mjs shoot",
     "vr:compare": "node scripts/visual-regression.mjs compare",
     "check:links": "node scripts/check-links.mjs",
-    "test:overlay": "node scripts/test-overlay.mjs"
+    "test:photos": "node scripts/test-photos.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.0.0",
