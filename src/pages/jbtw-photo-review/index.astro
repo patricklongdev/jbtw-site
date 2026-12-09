@@ -1,0 +1,61 @@
+---
+// UNLISTED page for Prof. Jackson: the open questions about the photos in Justice behind the Walls (questions-for-michael.md, section 7,
+// items 50-56). Not linked from anywhere, noindex, not in Pagefind (no `search` prop), and the site has no sitemap. Question wording follows
+// that file; pictures are the ones now on the site (rights-pending images are NOT shown, only named). Delete the page once he has answered.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import manifest from '../../data/photos.json';
+const img = (id: string) => manifest.files[manifest.photos[id]].image;
+const pics = (ids: string[]) => ids.map((id) => ({ ...img(id), id }));
+---
+<BaseLayout title="Photos in Justice behind the Walls: questions (review)" page noindex>
+  <h1>Photos for <em>Justice behind the Walls</em>: questions</h1>
+  <div class="measure jreview">
+    <p><strong>For Prof. Jackson.</strong> The photos from your 4 December document are placed in the book pages. Seven points are still open. Please write your answer beside each numbered question and send it back.</p>
+
+    <article class="jreview-item" id="q50">
+      <h2><span class="jreview-n">50</span> “Derek” or “Dennis” Bigsky?</h2>
+      <div class="jreview-pics">{pics(['jbtw-dancer-bigsky', 'jbtw-dancer-bitternose']).map((p) => <img src={p.src} width={p.width} height={p.height} alt="" loading="lazy" decoding="async" />)}</div>
+      <p>Your caption for the two dancers in <a href="/publications/justice-behind-the-walls/sector-2/operation-big-scoop/sunday-august-29-dancing-in-the-shadow-of-razor-wire/">Sunday, August 29 — Dancing in the Shadow of Razor Wire</a> reads “Derek Bigsky and Cory Bitternose”; the text and the Gallery say Dennis. The two photos are placed with no caption until you say.</p>
+      <p class="jreview-answer">Your answer to 50:</p>
+    </article>
+
+    <article class="jreview-item" id="q51">
+      <h2><span class="jreview-n">51</span> The Matsqui “cell” caption</h2>
+      <div class="jreview-pics">{pics(['jbtw-matsqui-fence-53', 'jbtw-matsqui-cell-detail-53']).map((p) => <img src={p.src} width={p.width} height={p.height} alt="" loading="lazy" decoding="async" />)}</div>
+      <p>In <a href="/publications/justice-behind-the-walls/sector-3/the-disciplinary-process-1972-92/">The Disciplinary Process 1972–92</a> your caption “A cell in Matsqui Institution” sits on a photograph of the perimeter fence and main cell block (the Gallery’s “Perimeter fence and main cell block”); your second, 110-pixel photo was a cell window. We used the two Gallery originals (fence and cell block; detail of a standard cell) and placed both with no caption. Which caption goes with which, or should one photo go?</p>
+      <p class="jreview-answer">Your answer to 51:</p>
+    </article>
+
+    <article class="jreview-item" id="q52">
+      <h2><span class="jreview-n">52</span> Gary Weaver’s carvings</h2>
+      <div class="jreview-pics">{pics(['jbtw-weaver-moon-mask', 'jbtw-weaver-wolves']).map((p) => <img src={p.src} width={p.width} height={p.height} alt="" loading="lazy" decoding="async" />)}</div>
+      <p>The Moon Mask and the soap wolves in <em>Portrait of the Artist as a Young Prisoner</em> are taken from <em>Life of Law as Art</em> (“The Prisoner as Artist”) and carry a link to that page. Do we have Gary Weaver’s permission (his family’s, now) for reuse on this site?</p>
+      <p class="jreview-answer">Your answer to 52:</p>
+    </article>
+
+    <article class="jreview-item" id="q53">
+      <h2><span class="jreview-n">53</span> The buffalo mural</h2>
+      <div class="jreview-pics"><img src="/gallery/murals/murals_08.jpg" width="341" height="200" alt="" loading="lazy" decoding="async" /></div>
+      <p>The ninth mural photo (a row of buffalo under a red sun) is in the Gallery set but is not in the text of <a href="/publications/justice-behind-the-walls/sector-2/life-inside-a-kaleidoscope/the-spaces-of-punishment-and-healing/">The Spaces of Punishment and Healing</a>: no paragraph describes it. Is there one it belongs beside? The other eight sit after the paragraph that describes each (the sweat lodge after “On the right wall…”, the medicine wheel after “One of the great lessons…”, and so on; the landscape and the sea serpent follow the same paragraph, as do the wolf and the Iroquois fire).</p>
+      <p class="jreview-answer">Your answer to 53:</p>
+    </article>
+
+    <article class="jreview-item" id="q54">
+      <h2><span class="jreview-n">54</span> Credits we left empty</h2>
+      <p>Your document gives no credit for these, so none is shown: the Red Road photos in <a href="/publications/justice-behind-the-walls/sector-2/along-the-red-road/">Along the Red Road</a>; John Conroy (two uses), Bill Frederick, Glen Rosenthal, Kevin Derouchie, Gary Weaver; Michael Jackson and John Conroy; the McCann legal-team photo; the mural photos. Do you want “Photo: Michael Jackson” or “Photo: Shane Jackson” on any of them?</p>
+      <p class="jreview-answer">Your answer to 54:</p>
+    </article>
+
+    <article class="jreview-item" id="q55">
+      <h2><span class="jreview-n">55</span> Sources and permissions for pictures held back</h2>
+      <p>These are not on the site yet (their images are not shown here): Kingston Penitentiary (Queen’s University Library), Chief Justice Dickson (Supreme Court of Canada), the Governor General’s portrait of Justice Arbour (the link you give is the Supreme Court’s site), and the Charter poster photo at <a href="/publications/justice-behind-the-walls/sector-1/corrections-the-courts-and-the-constitution/the-charter-of-rights-and-freedoms/">The Charter of Rights and Freedoms</a> (204 × 192 pixels; where does the poster come from?). Can you send a larger file and the permission or source for each?</p>
+      <p class="jreview-answer">Your answer to 55:</p>
+    </article>
+
+    <article class="jreview-item" id="q56">
+      <h2><span class="jreview-n">56</span> Gallery spellings</h2>
+      <p>The Gallery captions spell “Hughie McDonald” (5 captions), “Bill Fredrick”, “Kevin Derochie” and “Q.C.” where the book has MacDonald, Frederick, Derouchie and K.C. Should the Gallery follow the book?</p>
+      <p class="jreview-answer">Your answer to 56:</p>
+    </article>
+  </div>
+</BaseLayout>
