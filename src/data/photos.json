@@ -19,8 +19,65 @@
     "height": 240
    }
   },
-  "penthouse-cell.jpg": {
-   "sha": "7274ba05cdf12e6e56c37c5087e916de80293916a57ae6de9b3012700c4a0ca4",
+  "poi-bc-pen-gate-1977.jpg": {
+   "sha": "f961e0a3d04ddf9a1625fca80aaf9e4c21f1ed91979aeadbd01cc525ddd23f66",
+   "zoomable": true,
+   "zoomRatio": 5.15,
+   "original": {
+    "width": 1338,
+    "height": 950
+   },
+   "thumb": {
+    "src": "/photos/poi-bc-pen-gate-1977-thumb.jpg",
+    "width": 260,
+    "height": 184
+   },
+   "full": {
+    "src": "/photos/poi-bc-pen-gate-1977-full.jpg",
+    "width": 1338,
+    "height": 950
+   }
+  },
+  "poi-bc-pen-looming.jpg": {
+   "sha": "70b9b3456c2f96e73141093fb54b8d4c92a84de06b81e0870b857908b235162d",
+   "zoomable": false,
+   "zoomRatio": 1.4,
+   "original": {
+    "width": 365,
+    "height": 240
+   },
+   "thumb": {
+    "src": "/photos/poi-bc-pen-looming-thumb.jpg",
+    "width": 260,
+    "height": 171
+   },
+   "full": {
+    "src": "/photos/poi-bc-pen-looming-full.jpg",
+    "width": 365,
+    "height": 240
+   }
+  },
+  "poi-bc-pen-wall-1977.jpg": {
+   "sha": "f5e06105af3073a795d9d0a43700cbc5988de124397276ce3711a99a1abdc3c1",
+   "zoomable": true,
+   "zoomRatio": 5.5,
+   "original": {
+    "width": 1431,
+    "height": 947
+   },
+   "thumb": {
+    "src": "/photos/poi-bc-pen-wall-1977-thumb.jpg",
+    "width": 260,
+    "height": 172
+   },
+   "full": {
+    "src": "/photos/poi-bc-pen-wall-1977-full.jpg",
+    "width": 1431,
+    "height": 947
+   }
+  },
+  "poi-kent-exercise-yard.jpg": {
+   "sha": "5538c6800f20a13c21eb62bc93d3bfc3a457d2a88cc0d08ce97207d9ca389de0",
    "zoomable": true,
    "zoomRatio": 1.52,
    "original": {
@@ -28,17 +85,169 @@
     "height": 365
    },
    "thumb": {
-    "src": "/photos/penthouse-cell-thumb.jpg",
+    "src": "/photos/poi-kent-exercise-yard-thumb.jpg",
     "width": 158,
     "height": 240
    },
    "full": {
-    "src": "/photos/penthouse-cell-full.jpg",
+    "src": "/photos/poi-kent-exercise-yard-full.jpg",
     "width": 240,
     "height": 365
    }
   },
-  "penthouse-range.jpg": {
+  "poi-kent-interview-room.jpg": {
+   "sha": "8f90a392a9b35e19118a207e4eb9c2857b183feadc1378b7dbfd4f2aa384fe8e",
+   "zoomable": true,
+   "zoomRatio": 1.52,
+   "original": {
+    "width": 240,
+    "height": 365
+   },
+   "thumb": {
+    "src": "/photos/poi-kent-interview-room-thumb.jpg",
+    "width": 158,
+    "height": 240
+   },
+   "full": {
+    "src": "/photos/poi-kent-interview-room-full.jpg",
+    "width": 240,
+    "height": 365
+   }
+  },
+  "poi-kent-j-unit-range.jpg": {
+   "sha": "316f5b44b311e2f1109e44910816e61111a4bb19195cc26c913546199d6ae5ed",
+   "zoomable": true,
+   "zoomRatio": 1.52,
+   "original": {
+    "width": 240,
+    "height": 365
+   },
+   "thumb": {
+    "src": "/photos/poi-kent-j-unit-range-thumb.jpg",
+    "width": 158,
+    "height": 240
+   },
+   "full": {
+    "src": "/photos/poi-kent-j-unit-range-full.jpg",
+    "width": 240,
+    "height": 365
+   }
+  },
+  "poi-kent-segregation-cell.jpg": {
+   "sha": "cc306f93accb3cf426bab9730aad3c6fc2c03a20662a2b926faaf8b40839fef5",
+   "zoomable": false,
+   "zoomRatio": 1.4,
+   "original": {
+    "width": 365,
+    "height": 240
+   },
+   "thumb": {
+    "src": "/photos/poi-kent-segregation-cell-thumb.jpg",
+    "width": 260,
+    "height": 171
+   },
+   "full": {
+    "src": "/photos/poi-kent-segregation-cell-full.jpg",
+    "width": 365,
+    "height": 240
+   }
+  },
+  "poi-mccann-legal-team.jpg": {
+   "sha": "6fc9b70245423bbca82e4c1ce3cf71f9478bccf280bd54b4f19ad99cd7c157f5",
+   "zoomable": false,
+   "zoomRatio": 1.4,
+   "original": {
+    "width": 365,
+    "height": 240
+   },
+   "thumb": {
+    "src": "/photos/poi-mccann-legal-team-thumb.jpg",
+    "width": 260,
+    "height": 171
+   },
+   "full": {
+    "src": "/photos/poi-mccann-legal-team-full.jpg",
+    "width": 365,
+    "height": 240
+   }
+  },
+  "poi-mont-saint-michel-castle.jpg": {
+   "sha": "ebe9636e05e66d56a945fb323e238100f8618b7528196b74786cc07afeb9ce47",
+   "zoomable": false,
+   "zoomRatio": 1.42,
+   "original": {
+    "width": 369,
+    "height": 274
+   },
+   "thumb": {
+    "src": "/photos/poi-mont-saint-michel-castle-thumb.jpg",
+    "width": 260,
+    "height": 193
+   },
+   "full": {
+    "src": "/photos/poi-mont-saint-michel-castle-full.jpg",
+    "width": 369,
+    "height": 274
+   }
+  },
+  "poi-mont-saint-michel-facade.jpg": {
+   "sha": "563fc90f8ba631e3cb5599498aa607c8c8a70f786945b5288040e1d47fec0ef3",
+   "zoomable": false,
+   "zoomRatio": 1.42,
+   "original": {
+    "width": 369,
+    "height": 244
+   },
+   "thumb": {
+    "src": "/photos/poi-mont-saint-michel-facade-thumb.jpg",
+    "width": 260,
+    "height": 172
+   },
+   "full": {
+    "src": "/photos/poi-mont-saint-michel-facade-full.jpg",
+    "width": 369,
+    "height": 244
+   }
+  },
+  "poi-mont-saint-michel-staircase.jpg": {
+   "sha": "3d9d23f142ee95e2480c49078896d5c004d3d9e31c9247bd1f06310b3b085189",
+   "zoomable": true,
+   "zoomRatio": 2.73,
+   "original": {
+    "width": 437,
+    "height": 656
+   },
+   "thumb": {
+    "src": "/photos/poi-mont-saint-michel-staircase-thumb.jpg",
+    "width": 160,
+    "height": 240
+   },
+   "full": {
+    "src": "/photos/poi-mont-saint-michel-staircase-full.jpg",
+    "width": 437,
+    "height": 656
+   }
+  },
+  "poi-penthouse-door-view.jpg": {
+   "sha": "b7ccfc38af9a3ad9e58c31e25f864057a5a453211b1a85db6f55b614a32fe0c1",
+   "zoomable": false,
+   "zoomRatio": 1.4,
+   "original": {
+    "width": 365,
+    "height": 240
+   },
+   "thumb": {
+    "src": "/photos/poi-penthouse-door-view-thumb.jpg",
+    "width": 260,
+    "height": 171
+   },
+   "full": {
+    "src": "/photos/poi-penthouse-door-view-full.jpg",
+    "width": 365,
+    "height": 240
+   }
+  },
+  "poi-penthouse-range.jpg": {
    "sha": "bdd4107e38fb8c00e74d60beba8d5a76cf82e5ed75952e6552f00f9235439b35",
    "zoomable": false,
    "zoomRatio": 1.4,
@@ -47,12 +256,88 @@
     "height": 240
    },
    "thumb": {
-    "src": "/photos/penthouse-range-thumb.jpg",
+    "src": "/photos/poi-penthouse-range-thumb.jpg",
     "width": 260,
     "height": 171
    },
    "full": {
-    "src": "/photos/penthouse-range-full.jpg",
+    "src": "/photos/poi-penthouse-range-full.jpg",
+    "width": 365,
+    "height": 240
+   }
+  },
+  "poi-penthouse-segregation-cell.jpg": {
+   "sha": "7274ba05cdf12e6e56c37c5087e916de80293916a57ae6de9b3012700c4a0ca4",
+   "zoomable": true,
+   "zoomRatio": 1.52,
+   "original": {
+    "width": 240,
+    "height": 365
+   },
+   "thumb": {
+    "src": "/photos/poi-penthouse-segregation-cell-thumb.jpg",
+    "width": 158,
+    "height": 240
+   },
+   "full": {
+    "src": "/photos/poi-penthouse-segregation-cell-full.jpg",
+    "width": 240,
+    "height": 365
+   }
+  },
+  "poi-penthouse-shower.jpg": {
+   "sha": "ce601e5d2c62b7942b737b562ba5b41e5655e870f78f355955ac983b5f015119",
+   "zoomable": false,
+   "zoomRatio": 1.4,
+   "original": {
+    "width": 365,
+    "height": 240
+   },
+   "thumb": {
+    "src": "/photos/poi-penthouse-shower-thumb.jpg",
+    "width": 260,
+    "height": 171
+   },
+   "full": {
+    "src": "/photos/poi-penthouse-shower-full.jpg",
+    "width": 365,
+    "height": 240
+   }
+  },
+  "poi-report-cover-1977.jpg": {
+   "sha": "1cc735ffa494e3ca476b1d9c4e683c938119e05351eba69732257a2211f07be6",
+   "zoomable": true,
+   "zoomRatio": 2.67,
+   "original": {
+    "width": 430,
+    "height": 640
+   },
+   "thumb": {
+    "src": "/photos/poi-report-cover-1977-thumb.jpg",
+    "width": 161,
+    "height": 240
+   },
+   "full": {
+    "src": "/photos/poi-report-cover-1977-full.jpg",
+    "width": 430,
+    "height": 640
+   }
+  },
+  "poi-window-of-contempt.jpg": {
+   "sha": "9c5cc189c9875a30f9bf818fee1a228df4a3ad6404cb470c1590e4ceecadf682",
+   "zoomable": false,
+   "zoomRatio": 1.4,
+   "original": {
+    "width": 365,
+    "height": 240
+   },
+   "thumb": {
+    "src": "/photos/poi-window-of-contempt-thumb.jpg",
+    "width": 260,
+    "height": 171
+   },
+   "full": {
+    "src": "/photos/poi-window-of-contempt-full.jpg",
     "width": 365,
     "height": 240
    }
@@ -60,8 +345,22 @@
  },
  "photos": {
   "bc-pen-closing-ceremony": "bc-pen-closing-ceremony.jpg",
-  "penthouse-cell": "penthouse-cell.jpg",
-  "penthouse-corridor-114": "penthouse-range.jpg",
-  "penthouse-corridor-20": "penthouse-range.jpg"
+  "poi-bc-pen-gate-1977": "poi-bc-pen-gate-1977.jpg",
+  "poi-bc-pen-looming": "poi-bc-pen-looming.jpg",
+  "poi-bc-pen-wall-1977": "poi-bc-pen-wall-1977.jpg",
+  "poi-kent-exercise-yard": "poi-kent-exercise-yard.jpg",
+  "poi-kent-interview-room": "poi-kent-interview-room.jpg",
+  "poi-kent-j-unit-range": "poi-kent-j-unit-range.jpg",
+  "poi-kent-segregation-cell": "poi-kent-segregation-cell.jpg",
+  "poi-mccann-legal-team": "poi-mccann-legal-team.jpg",
+  "poi-mont-saint-michel-castle": "poi-mont-saint-michel-castle.jpg",
+  "poi-mont-saint-michel-facade": "poi-mont-saint-michel-facade.jpg",
+  "poi-mont-saint-michel-staircase": "poi-mont-saint-michel-staircase.jpg",
+  "poi-penthouse-door-view": "poi-penthouse-door-view.jpg",
+  "poi-penthouse-range": "poi-penthouse-range.jpg",
+  "poi-penthouse-segregation-cell": "poi-penthouse-segregation-cell.jpg",
+  "poi-penthouse-shower": "poi-penthouse-shower.jpg",
+  "poi-report-cover-1977": "poi-report-cover-1977.jpg",
+  "poi-window-of-contempt": "poi-window-of-contempt.jpg"
  }
 }

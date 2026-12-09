@@ -35,7 +35,7 @@ export const PAGES = [
   ['chapter-list-only', CHAPTER],
   ['sub-footnotes', '/publications/justice-behind-the-walls/sector-1/corrections-the-courts-and-the-constitution/the-charter-of-rights-and-freedoms/'],
   ['sub-restored-note', CHAPTER + 'the-case-for-prisoner-representation/'],
-  ['sub-photos', '/publications/justice-behind-the-walls/sector-4/administrative-segregation/mccann-v-the-queen-1975-the-cruel-and-unusual-punishment-case/'],   // photo widgets: one static, one zoomable
+  ['sub-photos', '/publications/justice-behind-the-walls/sector-4/administrative-segregation/mccann-v-the-queen-1975-the-cruel-and-unusual-punishment-case/'],   // (the two test photo widgets were removed on michael-photos; kept as a page with no widget)
   ['appendix', '/resources/appendices/appendix-a/'],
   ['case-law', '/resources/case-law/martineau/'],
   ['arbour', '/resources/arbour-report/'],
@@ -64,6 +64,8 @@ SCROLLED.push(
   ['scroll-poi-nav-notes', '/publications/prisoners-of-isolation/a-model-for-reform/the-criteria-for-segregation/', 'nav[aria-label="Sub-section navigation"]'],
   ['scroll-poi-hearing-notes', '/publications/prisoners-of-isolation/a-model-for-reform/a-hearing-and-review-process-for-segregation/', 'nav[aria-label="Sub-section navigation"]'],   // cid 792: end of the page, prev/next, notes 34-40 with back-links
   ['scroll-poi-winds-photo', '/publications/prisoners-of-isolation/the-penitentiaries-response-to-the-mccann-case/the-winds-of-change-or-the-window-of-contempt/', '.photo-widget'],   // cid 785: the closing-ceremony photo widget (the full-page shot is capped before it)
+  ['scroll-poi-photo-group', '/publications/prisoners-of-isolation/solitary-confinement-in-the-age-of-corrections/the-conditions-of-solitary-confinement/', '.photo-group'],   // cid 772: a photo group straight after a heading (1977 report photos)
+  ['scroll-poi-kent-group', '/publications/prisoners-of-isolation/the-penitentiaries-response-to-the-mccann-case/segregation-at-kent-maximum-security-the-cadillac-of-canadian-penitentiaries/', '.photo-group'],   // cid 789: a group of four after a blockquote
   ['scroll-poi-orphans-notes', '/publications/prisoners-of-isolation/solitary-confinement-in-the-age-of-corrections/the-conditions-of-solitary-confinement/', 'nav[aria-label="Sub-section navigation"]'],
 );
 // 390 only: the book sidebar drawer, open
