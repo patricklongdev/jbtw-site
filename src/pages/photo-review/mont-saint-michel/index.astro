@@ -1,0 +1,20 @@
+---
+// UNLISTED page for Patrick (not for Prof. Jackson): the Mont Saint-Michel photos, the crops now on the site beside the whole page image.
+// noindex, not linked, not in Pagefind. The student is not named.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import manifest from '../../../data/photos.json';
+const ids = ['poi-mont-saint-michel-castle', 'poi-mont-saint-michel-facade', 'poi-mont-saint-michel-staircase'];
+const crops = ids.map((id) => manifest.files[manifest.photos[id]]);
+---
+<BaseLayout title="Mont Saint-Michel: crops or page (review)" page noindex>
+  <h1>Mont Saint-Michel: the three crops, or the whole page</h1>
+  <div class="measure review-page">
+    <p>The Life of Law as Art project holds only the page photograph from the student’s book (1200×827 px), not the three photos separately. Option A (now on the site) is three crops cut from it. Option B is the whole page as one figure, with the student’s own captions as printed.</p>
+    <h2>Option A: three crops (now on the site)</h2>
+    <div class="review-cands">
+      {crops.map((c, k) => (<figure class="review-cand" style="flex:0 0 auto"><img src={c.thumb.src} width={c.thumb.width} height={c.thumb.height} alt="" style="width:auto;max-width:100%" /><figcaption><p>Crop {k + 1}: {c.original.width}×{c.original.height} px original.</p></figcaption></figure>))}
+    </div>
+    <h2>Option B: the whole page, one figure</h2>
+    <figure class="review-cand"><img src="/photo-review/mont-saint-michel-page.jpg" width="1200" height="827" alt="A book page with three captioned photographs of Mont Saint Michel: the island castle, its facade, and an arched staircase to cells." style="max-width:100%;height:auto" /><figcaption><p>1200×827 px. The page photograph itself, captions included.</p></figcaption></figure>
+  </div>
+</BaseLayout>

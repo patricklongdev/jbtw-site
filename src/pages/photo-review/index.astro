@@ -1,0 +1,62 @@
+---
+// UNLISTED review page for Prof. Jackson (photo choices for Prisoners of Isolation). Not linked from anywhere, noindex, not in Pagefind
+// (no `search` prop), and the site has no sitemap. Candidate images are hotlinked from Wikimedia Commons thumbnails; the author's own
+// rights-pending images are NOT embedded here (links to his sources instead). Data: src/data/photo-review.json (made from photos.csv + the
+// Commons API by the migration team; delete this page once the choices are made).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import items from '../../data/photo-review.json';
+const sections = ['Identical picture found', 'Same subject, a different picture', 'No open-licensed copy found'];
+const intro = {
+  'Identical picture found': 'We found the very same picture in an open-licensed or public-domain collection. Swapping is a straight win: no permission needed.',
+  'Same subject, a different picture': 'The picture you chose is commercial stock, or its rights are unclear; there is a public-domain or open-licensed equivalent of the same subject and period. Your choice stays out of the book until you decide.',
+  'No open-licensed copy found': 'We found no copy we can use. Each item says what is needed (a permission, a confirmation) or proposes a replacement.',
+};
+---
+<BaseLayout title="Photo choices — Prisoners of Isolation (review)" page noindex>
+  <h1>Photo choices for <em>Prisoners of Isolation</em></h1>
+  <div class="measure review-page">
+    <p><strong>For Prof. Jackson.</strong> The photos you sent are placed on the site, except those whose rights are not cleared. This page shows, for each of those, what you chose and the best open-licensed alternative we found. <strong>Please answer each numbered item with “keep”, “swap” or “drop”</strong> (for item 9, say which of a, b or c).</p>
+    <ul>
+      <li><strong>keep</strong>: use your image (where it says what is needed first).</li>
+      <li><strong>swap</strong>: use the alternative shown.</li>
+      <li><strong>drop</strong>: leave out any photo there.</li>
+    </ul>
+    <p class="review-note">Your own images are not shown here (their rights are not cleared); each links to the page you took it from. The alternatives are loaded from Wikimedia Commons.</p>
+    <p><strong>Already done, nothing to answer:</strong> the Walnut Street Jail print and the Jebb 1844 plan of Pentonville were swapped for identical public-domain copies from Wikimedia Commons.</p>
+
+    {sections.map((sec) => (
+      <section class="review-section">
+        <h2>{sec}</h2>
+        <p>{intro[sec]}</p>
+        {items.filter((i) => i.section === sec).map((i) => (
+          <article class="review-item" id={`item-${i.n}`}>
+            <h3><span class="review-n">{i.n}</span> {i.title}</h3>
+            <div class="review-his">
+              <p class="review-label">Your choice ({i.his.doc} in your document)</p>
+              <p>{i.his.where}.</p>
+              <p><strong>Your caption:</strong> {i.his.caption}</p>
+              <p>Source: {i.his.source_url ? <a href={i.his.source_url} rel="external">{i.his.source}</a> : i.his.source}.{i.his.extra ? ' ' + i.his.extra : ''}</p>
+            </div>
+            {i.candidates.length > 0 ? (
+              <div class="review-cands">
+                {i.candidates.map((c, k) => (
+                  <figure class="review-cand">
+                    <p class="review-label">{i.title === 'Newgate Prison' ? `Option ${'abc'[k]}` : (k === 0 ? 'Best alternative' : 'Another alternative')}</p>
+                    <a href={c.page} rel="external"><img src={c.thumb} alt={`Alternative: ${c.title}`} loading="lazy" decoding="async" /></a>
+                    <figcaption>
+                      <p>{c.match}</p>
+                      <p><strong>Licence:</strong> {c.licence}. <strong>Size:</strong> {c.size}. <a href={c.page} rel="external">Source page</a></p>
+                      {c.note && <p>{c.note}</p>}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            ) : null}
+            {i.needs && <p class="review-needs"><strong>What is needed:</strong> {i.needs}</p>}
+            <p class="review-rec"><strong>Recommendation:</strong> {i.recommendation} <span class="review-answer">Your answer to {i.n}: keep / swap / drop</span></p>
+          </article>
+        ))}
+      </section>
+    ))}
+  </div>
+</BaseLayout>

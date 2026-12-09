@@ -1,0 +1,396 @@
+[
+ {
+  "n": 1,
+  "section": "Identical picture found",
+  "title": "Coldbath Fields House of Correction",
+  "his": {
+   "where": "Ch. 1, after “Coldbath Fields, modelled after Gloucester, opened in 1794…”",
+   "doc": "image 11",
+   "caption": "Coldbath Fields",
+   "source": "London’s Bastille (The History Press), via a bookshop link",
+   "source_url": "https://uk.bookshop.org/a/13265/9781803998879",
+   "extra": ""
+  },
+  "candidates": [
+   {
+    "label": "",
+    "title": "Gezicht op de Coldbath Fields gevangenis, te Londen A view of the House of Correction in Cold Bath Fields (titel op object), RP-P-2018-2112.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Gezicht_op_de_Coldbath_Fields_gevangenis,_te_Londen_A_view_of_the_House_of_Correction_in_Cold_Bath_Fields_(titel_op_object),_RP-P-2018-2112.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Gezicht_op_de_Coldbath_Fields_gevangenis%2C_te_Londen_A_view_of_the_House_of_Correction_in_Cold_Bath_Fields_%28titel_op_object%29%2C_RP-P-2018-2112.jpg/960px-Gezicht_op_de_Coldbath_Fields_gevangenis%2C_te_Londen_A_view_of_the_House_of_Correction_in_Cold_Bath_Fields_%28titel_op_object%29%2C_RP-P-2018-2112.jpg",
+    "licence": "CC0",
+    "size": "2784×1930 px",
+    "match": "The same engraving: “A View of the House of Correction in Cold Bath Fields”, European Magazine, published by J. Sewell, Cornhill, 1 September 1798 (the Rijksmuseum’s impression). Lettered identically.",
+    "note": "Rijksmuseum, via Wikimedia Commons"
+   }
+  ],
+  "needs": "",
+  "recommendation": "Swap: same picture, CC0 (no credit required; we would credit the Rijksmuseum anyway)."
+ },
+ {
+  "n": 2,
+  "section": "Identical picture found",
+  "title": "Cherry Hill State Prison, Philadelphia",
+  "his": {
+   "where": "Ch. 1, after “The other model, which in North America has become known…”",
+   "doc": "image 13",
+   "caption": "Cherry Hill State Prison",
+   "source": "University of Pittsburgh Digital Collections (Darlington)",
+   "source_url": "https://digital.library.pitt.edu/islandora/object/pitt:darimg1045",
+   "extra": ""
+  },
+  "candidates": [
+   {
+    "label": "",
+    "title": "The state penitentiary, for the eastern district of Pennsylvania, c1855. (4700659734).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:The_state_penitentiary,_for_the_eastern_district_of_Pennsylvania,_c1855._(4700659734).jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/The_state_penitentiary%2C_for_the_eastern_district_of_Pennsylvania%2C_c1855._%284700659734%29.jpg/960px-The_state_penitentiary%2C_for_the_eastern_district_of_Pennsylvania%2C_c1855._%284700659734%29.jpg",
+    "licence": "No restrictions",
+    "size": "2000×1691 px",
+    "match": "The same lithograph: “The State Penitentiary for the Eastern District of Pennsylvania” (P. S. Duval, c. 1855, “drawn by a convict”), with the same descriptive text under it. Library Company of Philadelphia, via Flickr and Wikimedia Commons.",
+    "note": "The Commons page shows “No restrictions” (a Flickr “no known copyright restrictions” statement), not a Creative Commons licence."
+   }
+  ],
+  "needs": "",
+  "recommendation": "Swap: same picture, 2000 px, no known restrictions."
+ },
+ {
+  "n": 3,
+  "section": "Same subject, a different picture",
+  "title": "The Fleet Prison, London",
+  "his": {
+   "where": "Ch. 1, after “There were three major institutions of confinement…”",
+   "doc": "image 1",
+   "caption": "The Fleet Prison",
+   "source": "Alamy (commercial stock)",
+   "source_url": "",
+   "extra": "Not placed: the Word file’s alt text names Alamy."
+  },
+  "candidates": [
+   {
+    "label": "",
+    "title": "Microcosm of London Plate 036 - Fleet Prison, Ackermann.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Microcosm_of_London_Plate_036_-_Fleet_Prison,_Ackermann.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Microcosm_of_London_Plate_036_-_Fleet_Prison%2C_Ackermann.jpg/960px-Microcosm_of_London_Plate_036_-_Fleet_Prison%2C_Ackermann.jpg",
+    "licence": "Public domain",
+    "size": "3309×2702 px",
+    "match": "Same prison, a different view (the rackets ground, Pugin and Rowlandson, 1808).",
+    "note": "Public domain per Commons."
+   },
+   {
+    "label": "",
+    "title": "Thomas Rowlandson - Fleet Prison - B1977.14.17807 - Yale Center for British Art.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Thomas_Rowlandson_-_Fleet_Prison_-_B1977.14.17807_-_Yale_Center_for_British_Art.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Thomas_Rowlandson_-_Fleet_Prison_-_B1977.14.17807_-_Yale_Center_for_British_Art.jpg/960px-Thomas_Rowlandson_-_Fleet_Prison_-_B1977.14.17807_-_Yale_Center_for_British_Art.jpg",
+    "licence": "CC0",
+    "size": "1920×1580 px",
+    "match": "Same prison, Rowlandson, 1808; I did not confirm which view it is.",
+    "note": ""
+   }
+  ],
+  "needs": "",
+  "recommendation": "Swap (his is commercial stock and cannot be used)."
+ },
+ {
+  "n": 4,
+  "section": "Same subject, a different picture",
+  "title": "Pentonville Prison, exterior view",
+  "his": {
+   "where": "Ch. 1, after “Crawford’s counsel was influential…” (the second of two photos)",
+   "doc": "image 15",
+   "caption": "View of Pentonville Prison stock image | Look and Learn (his source line; no caption of his own)",
+   "source": "Look and Learn (commercial stock)",
+   "source_url": "https://www.lookandlearn.com/history-images/U301871/View-of-Pentonville-Prison",
+   "extra": "Not placed."
+  },
+  "candidates": [
+   {
+    "label": "",
+    "title": "Illustrirte Zeitung (1843) 05 004 1 Aeußere Ansicht des Pentonville-Gefängnisses.PNG",
+    "page": "https://commons.wikimedia.org/wiki/File:Illustrirte_Zeitung_(1843)_05_004_1_Aeu%C3%9Fere_Ansicht_des_Pentonville-Gef%C3%A4ngnisses.PNG",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Illustrirte_Zeitung_%281843%29_05_004_1_Aeu%C3%9Fere_Ansicht_des_Pentonville-Gef%C3%A4ngnisses.PNG/960px-Illustrirte_Zeitung_%281843%29_05_004_1_Aeu%C3%9Fere_Ansicht_des_Pentonville-Gef%C3%A4ngnisses.PNG",
+    "licence": "Public domain",
+    "size": "1195×825 px",
+    "match": "A different engraving of the same view, from the Illustrated London News of 7 January 1843 as reprinted in the Illustrirte Zeitung.",
+    "note": ""
+   }
+  ],
+  "needs": "",
+  "recommendation": "Swap (his is commercial stock and cannot be used)."
+ },
+ {
+  "n": 5,
+  "section": "Same subject, a different picture",
+  "title": "A cell at Pentonville",
+  "his": {
+   "where": "Ch. 1, after “Michael Ignatieff’s account of Pentonville…”",
+   "doc": "image 16",
+   "caption": "Pentonville Prison Cell Stock Photo - Alamy (his source line; no caption of his own)",
+   "source": "Alamy (commercial stock)",
+   "source_url": "https://www.alamy.com/pentonville-prison-cell-image5543256.html",
+   "extra": "Not placed."
+  },
+  "candidates": [
+   {
+    "label": "",
+    "title": "Illustrirte Zeitung (1843) 05 004 3 Das Innere einer Zelle.PNG",
+    "page": "https://commons.wikimedia.org/wiki/File:Illustrirte_Zeitung_(1843)_05_004_3_Das_Innere_einer_Zelle.PNG",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/4/40/Illustrirte_Zeitung_%281843%29_05_004_3_Das_Innere_einer_Zelle.PNG",
+    "licence": "Public domain",
+    "size": "620×850 px",
+    "match": "The ILN of 7 January 1843, “Interior of a cell”, in the German reprint.",
+    "note": "Low resolution (620 px). A higher-resolution plate from Mayhew and Binny’s The Criminal Prisons of London (1862, public domain on Commons) may exist; it would have to be cropped from a scanned page."
+   }
+  ],
+  "needs": "",
+  "recommendation": "Swap, or drop (the cell is also described in the Ignatieff passage the photo follows)."
+ },
+ {
+  "n": 6,
+  "section": "Same subject, a different picture",
+  "title": "John Howard",
+  "his": {
+   "where": "Ch. 1, after “It was in the context of a continuing crisis…”",
+   "doc": "image 3",
+   "caption": "John Howard",
+   "source": "National Galleries of Scotland (J. Wooding print)",
+   "source_url": "https://www.nationalgalleries.org/art-and-artists/31973",
+   "extra": ""
+  },
+  "candidates": [
+   {
+    "label": "",
+    "title": "John Howard. Line engraving by Hawkins, 1787. Wellcome V0002891.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:John_Howard._Line_engraving_by_Hawkins,_1787._Wellcome_V0002891.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/John_Howard._Line_engraving_by_Hawkins%2C_1787._Wellcome_V0002891.jpg/960px-John_Howard._Line_engraving_by_Hawkins%2C_1787._Wellcome_V0002891.jpg",
+    "licence": "CC BY 4.0",
+    "size": "2125×3420 px",
+    "match": "A different 18th-century engraved portrait of Howard (Hawkins, 1787), Wellcome Collection.",
+    "note": "CC BY 4.0: credit to the Wellcome Collection required."
+   },
+   {
+    "label": "",
+    "title": "Portrait of John Howard Esqr (4672911).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Portrait_of_John_Howard_Esqr_(4672911).jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Portrait_of_John_Howard_Esqr_%284672911%29.jpg/960px-Portrait_of_John_Howard_Esqr_%284672911%29.jpg",
+    "licence": "Public domain",
+    "size": "1200×2350 px",
+    "match": "A different engraved portrait (Thomas Holloway, 1791), National Library of Wales; public domain.",
+    "note": ""
+   }
+  ],
+  "needs": "",
+  "recommendation": "Swap to the public-domain 1791 portrait, or keep his if the National Galleries of Scotland grants permission."
+ },
+ {
+  "n": 7,
+  "section": "Same subject, a different picture",
+  "title": "The Octagon prison at Ghent",
+  "his": {
+   "where": "Ch. 1, after the paragraph containing “The concept behind the prison at San Michele…”",
+   "doc": "image 7",
+   "caption": "The Octagon at Ghent",
+   "source": "ResearchGate figure (Malfaison and Kluchman, U.S. Bureau of Prisons, 1949)",
+   "source_url": "https://www.researchgate.net/figure/Malfaison-and-Kluchman-Ghent-Prison-1772-US-Bureau-of-Prisons-1949-p-22_fig6_318010854",
+   "extra": "His image carries a Bibliothèque nationale de France (Gallica) stamp, so it is probably a plate from a French book rather than the 1949 diagram."
+  },
+  "candidates": [
+   {
+    "label": "",
+    "title": "Gent STAM Plan en dwarsdoorsnede Rasphuis (ca.1772) 12-10-2010 12-16-30.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Gent_STAM_Plan_en_dwarsdoorsnede_Rasphuis_(ca.1772)_12-10-2010_12-16-30.JPG",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Gent_STAM_Plan_en_dwarsdoorsnede_Rasphuis_%28ca.1772%29_12-10-2010_12-16-30.JPG/960px-Gent_STAM_Plan_en_dwarsdoorsnede_Rasphuis_%28ca.1772%29_12-10-2010_12-16-30.JPG",
+    "licence": "Public domain",
+    "size": "2401×2391 px",
+    "match": "A plan and cross-section of the Ghent Rasphuis, c. 1772 (STAM, Ghent city museum).",
+    "note": "Public domain per Commons; no reason is given for the tag, so it should be confirmed."
+   },
+   {
+    "label": "",
+    "title": "Gand. Maison de Force. Grandplan van gevangenisvleugel 1826 barcode 000010839012.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Gand._Maison_de_Force._Grandplan_van_gevangenisvleugel_1826_barcode_000010839012.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Gand._Maison_de_Force._Grandplan_van_gevangenisvleugel_1826_barcode_000010839012.jpg/960px-Gand._Maison_de_Force._Grandplan_van_gevangenisvleugel_1826_barcode_000010839012.jpg",
+    "licence": "Public domain",
+    "size": "4000×2667 px",
+    "match": "A ground plan of the Maison de Force, 1826 (Ghent University Library).",
+    "note": "Public domain per Commons."
+   }
+  ],
+  "needs": "",
+  "recommendation": "Swap to the 1826 plan (larger, Ghent University Library), or keep his if its Gallica terms of reuse are confirmed."
+ },
+ {
+  "n": 8,
+  "section": "Same subject, a different picture",
+  "title": "Kingston Penitentiary",
+  "his": {
+   "where": "Ch. 2, after “The commissioners’ report resulted in the passage of Canada’s first Penitentiary Act…”",
+   "doc": "image 17",
+   "caption": "Kingston Penitentiary",
+   "source": "Queen’s University Library Digital Collections",
+   "source_url": "https://digital.library.queensu.ca/kingston-penitentiary-exterior-v23-pub-kingston-pen-13",
+   "extra": ""
+  },
+  "candidates": [
+   {
+    "label": "",
+    "title": "Souvenir views of the city of Kingston Ontario, Canada, and the Thousand Islands, River St. Lawrence (1901) (14595608869).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Souvenir_views_of_the_city_of_Kingston_Ontario,_Canada,_and_the_Thousand_Islands,_River_St._Lawrence_(1901)_(14595608869).jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Souvenir_views_of_the_city_of_Kingston_Ontario%2C_Canada%2C_and_the_Thousand_Islands%2C_River_St._Lawrence_%281901%29_%2814595608869%29.jpg/960px-Souvenir_views_of_the_city_of_Kingston_Ontario%2C_Canada%2C_and_the_Thousand_Islands%2C_River_St._Lawrence_%281901%29_%2814595608869%29.jpg",
+    "licence": "No restrictions",
+    "size": "2210×1700 px",
+    "match": "The same building, a different photograph (front view, 1901); from a book digitised by Queen’s University Library.",
+    "note": "Commons shows “No restrictions” (no known copyright restrictions)."
+   },
+   {
+    "label": "",
+    "title": "Kingston Penitentiary (c. 1901).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Kingston_Penitentiary_(c._1901).jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Kingston_Penitentiary_%28c._1901%29.jpg/960px-Kingston_Penitentiary_%28c._1901%29.jpg",
+    "licence": "CC BY-SA 2.0",
+    "size": "2193×1282 px",
+    "match": "A wide crop of the same 1901 photograph.",
+    "note": "CC BY-SA 2.0 on a retouched derivative; the uncropped page above is the cleaner choice."
+   }
+  ],
+  "needs": "",
+  "recommendation": "Swap, or keep his if Queen’s University Library confirms its terms."
+ },
+ {
+  "n": 9,
+  "section": "No open-licensed copy found",
+  "title": "Newgate Prison",
+  "his": {
+   "where": "Ch. 1, after “The theory behind the bridewell was that prisoners…”",
+   "doc": "image 2",
+   "caption": "Riddled with disease, filthy and unhealthy, Newgate prison was demolished in the early 1900s and is said to have been one of the worst and most notorious prisons in London’s history.",
+   "source": "historific.co.uk (a c. 1900 photograph of the exterior wall)",
+   "source_url": "https://www.historific.co.uk/newgate-prison-hell-earth/",
+   "extra": ""
+  },
+  "candidates": [
+   {
+    "label": "",
+    "title": "Engraving Of Newgate Prison.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Engraving_Of_Newgate_Prison.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Engraving_Of_Newgate_Prison.jpg/960px-Engraving_Of_Newgate_Prison.jpg",
+    "licence": "Public domain",
+    "size": "2480×4000 px",
+    "match": "An engraving of the old Newgate gate (17th-century title-page, “Herba Parietis or the Wall Flower”).",
+    "note": "Public domain per Commons; date not given there."
+   },
+   {
+    "label": "",
+    "title": "Image taken from page 1032 of 'Old and New London, etc' (11289085934).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Image_taken_from_page_1032_of_%27Old_and_New_London,_etc%27_(11289085934).jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Image_taken_from_page_1032_of_%27Old_and_New_London%2C_etc%27_%2811289085934%29.jpg/960px-Image_taken_from_page_1032_of_%27Old_and_New_London%2C_etc%27_%2811289085934%29.jpg",
+    "licence": "Public domain",
+    "size": "1037×1328 px",
+    "match": "An engraving of the old Newgate gate from Old and New London (1873).",
+    "note": "Public domain per Commons."
+   },
+   {
+    "label": "",
+    "title": "An exact representation of the Burning, Plundering and Destruction of Newgate by the rioters, on the memorable 7th of June 1780 (BM 1880,1113.4252).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:An_exact_representation_of_the_Burning,_Plundering_and_Destruction_of_Newgate_by_the_rioters,_on_the_memorable_7th_of_June_1780_(BM_1880,1113.4252).jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/An_exact_representation_of_the_Burning%2C_Plundering_and_Destruction_of_Newgate_by_the_rioters%2C_on_the_memorable_7th_of_June_1780_%28BM_1880%2C1113.4252%29.jpg/960px-An_exact_representation_of_the_Burning%2C_Plundering_and_Destruction_of_Newgate_by_the_rioters%2C_on_the_memorable_7th_of_June_1780_%28BM_1880%2C1113.4252%29.jpg",
+    "licence": "Public domain",
+    "size": "1600×1168 px",
+    "match": "“The Burning, Plundering and Destruction of Newgate by the rioters”, 7 June 1780 (British Museum).",
+    "note": "Public domain per Commons."
+   }
+  ],
+  "needs": "No open-licensed copy of a c. 1900 photograph of the exterior was found (the holders — Historic England, London Metropolitan Archives, London Museum — do not offer free reuse). A replacement engraving is proposed instead (three options shown).",
+  "recommendation": "Swap to one of the three engravings (choose a, b or c), or drop."
+ },
+ {
+  "n": 10,
+  "section": "No open-licensed copy found",
+  "title": "Gloucester County Gaol",
+  "his": {
+   "where": "Ch. 1, after “Of the new institutions built following the suspension of transportation…”",
+   "doc": "image 8",
+   "caption": "Gloucester County Gaol",
+   "source": "Gloucestershire Archives, “Throw away the key” exhibition, display 9 of 22",
+   "source_url": "https://www.gloucestershire.gov.uk/archives/learning-for-all/online-exhibitions/throw-away-the-key-a-history-of-gloucestershire-prisons-prisoners/throw-away-the-key-a-history-of-gloucestershire-prisons-prisoners-display/display-9-of-22/",
+   "extra": "Archive reference SRprints/GL30.4GS."
+  },
+  "candidates": [],
+  "needs": "Needs Gloucestershire Archives’ permission to reproduce the print. (The only open image found is a later, different view, “Gloucester Castle and Gaol, 1819”, public domain: not recommended.)",
+  "recommendation": "Keep (once the Archives give permission) or drop."
+ },
+ {
+  "n": 11,
+  "section": "No open-licensed copy found",
+  "title": "The Penitentiary or North Quadrangle of Gloucester Gaol",
+  "his": {
+   "where": "Ch. 1, same spot as the previous item",
+   "doc": "image 9",
+   "caption": "The Penitentiary or North Quadrangle of Gloucester Gaol was where the most dangerous inmates – those serving deferred death sentences or awaiting transportation to the penal colonies – were held.",
+   "source": "Gloucestershire Archives, same exhibition page",
+   "source_url": "https://www.gloucestershire.gov.uk/archives/learning-for-all/online-exhibitions/throw-away-the-key-a-history-of-gloucestershire-prisons-prisoners/throw-away-the-key-a-history-of-gloucestershire-prisons-prisoners-display/display-9-of-22/",
+   "extra": "Archive reference SRPrints/GL30.6."
+  },
+  "candidates": [],
+  "needs": "Needs Gloucestershire Archives’ permission to reproduce the print.",
+  "recommendation": "Keep (once the Archives give permission) or drop."
+ },
+ {
+  "n": 12,
+  "section": "No open-licensed copy found",
+  "title": "Kyd Wake in his cell",
+  "his": {
+   "where": "Ch. 1, after “Five years’ confinement, even in common gaols…”",
+   "doc": "image 10",
+   "caption": "Engraving of Kyd Wake",
+   "source": "London Radical Histories (the image has “Kyd Wake in his cell” overlaid)",
+   "source_url": "https://pasttense.co.uk/2017/02/20/today-in-londons-legal-history-kyd-wake-found-guilty-of-heckling-the-king-1796/",
+   "extra": "Catalogued by Gloucestershire Archives as “Kidd Wake, 1796”, reference D2454/1/9. Wake served his sentence at Gloucester Penitentiary."
+  },
+  "candidates": [],
+  "needs": "Needs Gloucestershire Archives’ permission (reference D2454/1/9) and a clean copy without the green overlaid text.",
+  "recommendation": "Keep (once the Archives give permission) or drop."
+ },
+ {
+  "n": 13,
+  "section": "No open-licensed copy found",
+  "title": "J. G. Moylan, Inspector of Penitentiaries",
+  "his": {
+   "where": "Ch. 2, after the quotation “No one will deny that society has the right…”",
+   "doc": "image 18",
+   "caption": "J.G. Moylan, Inspector of Penitentiaries",
+   "source": "Library and Archives Canada, MIKAN 3451886; Dictionary of Canadian Biography",
+   "source_url": "https://www.biographi.ca/en/bio/moylan_james_george_13E.html",
+   "extra": ""
+  },
+  "candidates": [],
+  "needs": "Needs confirmation of Library and Archives Canada’s rights statement for MIKAN 3451886. Moylan died in 1902, so the portrait is likely in the public domain in Canada (a photograph made before 1949), but the record’s own statement has not been read.",
+  "recommendation": "Keep (once the LAC statement is confirmed)."
+ },
+ {
+  "n": 14,
+  "section": "No open-licensed copy found",
+  "title": "The BC Penitentiary, close-up of the front",
+  "his": {
+   "where": "Ch. 3, after the heading “The Conditions of Solitary Confinement”",
+   "doc": "image 21",
+   "caption": "BC Penitentiary",
+   "source": "Alchetron, “British Columbia Penitentiary”",
+   "source_url": "https://alchetron.com/British-Columbia-Penitentiary",
+   "extra": "The image appears to come from a news article, not from Commons; its original source is not stated."
+  },
+  "candidates": [
+   {
+    "label": "",
+    "title": "BCPenitentiaryConstruction1877.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:BCPenitentiaryConstruction1877.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/BCPenitentiaryConstruction1877.jpg/960px-BCPenitentiaryConstruction1877.jpg",
+    "licence": "Public domain",
+    "size": "1656×1308 px",
+    "match": "Not the same view: the penitentiary under construction, c. 1877 (New Westminster Museum and Archives).",
+    "note": "Public domain per Commons."
+   }
+  ],
+  "needs": "The original photographer and holder are unknown, so rights cannot be cleared. The page already has three other BC Penitentiary exterior photos (the looming view from the Gallery and the two 1977 report photos).",
+  "recommendation": "Drop (recommended)."
+ }
+]
