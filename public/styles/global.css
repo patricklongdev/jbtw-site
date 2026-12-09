@@ -1163,3 +1163,13 @@ main.page section:first-of-type > h2 { margin-top: 2rem; }
   .home-teasers:has(.home-teaser--beside) { grid-template-rows: auto 1fr; }
   .home-teasers .home-teaser--beside { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
 }
+/* Home teasers at 1024–1279px: slightly smaller titles so "Justice behind the Walls" stays on one line beside the cover and the subtitles line up */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .home-teaser--beside .home-teaser__title { font-size: 1.3rem; }
+}
+/* Phones (below 640px): beside the cover the title wraps to two lines and the subtitle to two more, so the cover goes above the label instead */
+@media (max-width: 639px) {
+  .home-teaser--beside { display: block; }
+  .home-teaser--beside .home-teaser__cover { margin-bottom: 1rem; }
+  .home-teaser--beside .home-teaser__body { padding-top: 1.1rem; }
+}
