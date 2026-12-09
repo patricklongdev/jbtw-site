@@ -2,7 +2,7 @@
 /**
  * Visual regression check: screenshot a set of representative pages at 1440 and 390 px, then compare two runs.
  *
- *   node scripts/visual-regression.mjs shoot <baseUrl> <outDir>
+ *   node scripts/visual-regression.mjs shoot <baseUrl> <outDir> [--baseline <dir>] [--concurrency N] [--only name,name]
  *   node scripts/visual-regression.mjs compare <baselineDir> <candidateDir> [--threshold 0.1] [--fail]
  *
  * `shoot` writes <outDir>/<page>-<width>.png (light) and <page>-<width>-dark.png (prefers-color-scheme: dark emulated),
@@ -105,8 +105,10 @@ async function go(page, url) {
   return res;
 }
 
-async function shoot(base, outDir, baselineDir) {
+async function shoot(base, outDir, baselineDir, { concurrency = 5, only = null } = {}) {
   mkdirSync(outDir, { recursive: true });
+  const started = Date.now();
+  const root = base.replace(/\/$/, '');
   // A shot whose height differs from the baseline's by more than 20% is taken once more before it is reported (flaky loads gave 900px-high shots).
   const stats = { retried: 0, stillOff: [], shots: 0 };
   const browser = await chromium.launch({
@@ -114,66 +116,88 @@ async function shoot(base, outDir, baselineDir) {
     channel: process.env.CHROME_PATH ? undefined : 'chrome',
     headless: true,
   });
-  let n = 0;
+  const want = (name) => !only || only.includes(name);
+
+  // every shot is one job; a pool of `concurrency` pages takes jobs from the queue (each page keeps one browser context per colour scheme and width)
+  const jobs = [];
   for (const scheme of SCHEMES) {
     const suffix = scheme === 'dark' ? '-dark' : '';
     for (const width of WIDTHS) {
-      const ctx = await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: 1, reducedMotion: 'reduce', colorScheme: scheme });
-      const page = await ctx.newPage();
       const list = width === 390 ? [...PAGES, DRAWER] : width === 1024 ? PAGES.filter(([n]) => PAGES_1024.includes(n)) : PAGES;
-      for (const [name, path] of list) {
-        const res = await go(page, base.replace(/\/$/, '') + path);
-        if (!res || res.status() >= 400) console.warn(`  ! ${name} @${width} ${scheme}: HTTP ${res?.status()}`);
-        await settle(page);
-        const file = join(outDir, `${name}-${width}${suffix}.png`);
-        const baseH = baselineDir ? pngHeight(join(baselineDir, `${name}-${width}${suffix}.png`)) : null;
-        if (name === 'sub-drawer-open') {
-          await page.click('.book-sidebar__toggle');
-          await page.waitForTimeout(300);
-          await page.screenshot({ path: file });
-        } else {
-          const grab = async () => {
-            const h = Math.min(await page.evaluate(() => document.documentElement.scrollHeight), MAX_HEIGHT);
-            await page.screenshot({ path: file, fullPage: true, clip: { x: 0, y: 0, width, height: h } });
-            return h;
-          };
-          let h = await grab();
-          if (baseH && Math.abs(h - baseH) / baseH > 0.2) {
-            stats.retried++;
-            await go(page, base.replace(/\/$/, '') + path);
-            await settle(page);
-            h = await grab();
-            if (Math.abs(h - baseH) / baseH > 0.2) stats.stillOff.push(`${name}-${width}${suffix} (${baseH} -> ${h})`);
-          }
-        }
-        n++; stats.shots++;
-      }
-      if (width !== 1024) {
-        // overlay open: click the portrait photo's thumbnail, wait for the full image, shoot the viewport
-        await go(page, base.replace(/\/$/, '') + OVERLAY[1]);
-        await settle(page);
-        await page.evaluate(() => { const a = [...document.querySelectorAll('.photo-widget__link')].find((l) => Number(l.dataset.fullHeight) > Number(l.dataset.fullWidth)); a?.scrollIntoView({ block: 'center' }); });
-        await page.evaluate(() => [...document.querySelectorAll('.photo-widget__link')].find((l) => Number(l.dataset.fullHeight) > Number(l.dataset.fullWidth))?.click());
-        await page.waitForSelector('dialog.photo-overlay[open]');
-        await page.waitForFunction(() => { const i = document.querySelector('.photo-overlay__img'); return i && i.complete && i.naturalWidth > 0; });
-        await page.waitForTimeout(250);
-        await page.screenshot({ path: join(outDir, `${OVERLAY[0]}-${width}${suffix}.png`) });
-        n++; stats.shots++;
-      }
-      for (const [name, path, sel] of (width === 1024 ? [] : SCROLLED)) {
-        if (!sel) continue;
-        await go(page, base.replace(/\/$/, '') + path);
-        await settle(page);
-        await page.evaluate((q) => { const e = document.querySelector(q); if (e) { e.scrollIntoView({ block: 'start' }); window.scrollBy(0, -20); } }, sel);
-        await page.waitForTimeout(150);
-        await page.screenshot({ path: join(outDir, `${name}-${width}${suffix}.png`) });
-        n++;
-      }
-      await ctx.close();
+      for (const [name, path] of list) if (want(name)) jobs.push({ kind: name === 'sub-drawer-open' ? 'drawer' : 'page', name, path, scheme, suffix, width });
+      if (width !== 1024 && want(OVERLAY[0])) jobs.push({ kind: 'overlay', name: OVERLAY[0], path: OVERLAY[1], scheme, suffix, width });
+      for (const [name, path, sel] of (width === 1024 ? [] : SCROLLED)) if (sel && want(name)) jobs.push({ kind: 'scrolled', name, path, sel, scheme, suffix, width });
     }
   }
+  if (only) {
+    const known = new Set([...PAGES.map((p) => p[0]), DRAWER[0], OVERLAY[0], ...SCROLLED.map((s) => s[0])]);
+    const bad = only.filter((n) => !known.has(n));
+    if (bad.length) { await browser.close(); throw new Error(`--only: unknown shot name(s): ${bad.join(', ')}`); }
+  }
+
+  const runJob = async (page, j) => {
+    const { name, path, scheme, suffix, width } = j;
+    const url = root + path;
+    const file = join(outDir, `${name}-${width}${suffix}.png`);
+    const res = await go(page, url);
+    if (!res || res.status() >= 400) console.warn(`  ! ${name} @${width} ${scheme}: HTTP ${res?.status()}`);
+    await settle(page);
+    if (j.kind === 'drawer') {
+      await page.click('.book-sidebar__toggle');
+      await page.waitForTimeout(300);
+      await page.screenshot({ path: file });
+    } else if (j.kind === 'page') {
+      const baseH = baselineDir ? pngHeight(join(baselineDir, `${name}-${width}${suffix}.png`)) : null;
+      const grab = async () => {
+        const h = Math.min(await page.evaluate(() => document.documentElement.scrollHeight), MAX_HEIGHT);
+        await page.screenshot({ path: file, fullPage: true, clip: { x: 0, y: 0, width, height: h } });
+        return h;
+      };
+      let h = await grab();
+      if (baseH && Math.abs(h - baseH) / baseH > 0.2) {
+        stats.retried++;
+        await go(page, url);
+        await settle(page);
+        h = await grab();
+        if (Math.abs(h - baseH) / baseH > 0.2) stats.stillOff.push(`${name}-${width}${suffix} (${baseH} -> ${h})`);
+      }
+      stats.shots++;
+    } else if (j.kind === 'overlay') {
+      // overlay open: click the portrait photo's thumbnail, wait for the full image, shoot the viewport
+      await page.evaluate(() => { const a = [...document.querySelectorAll('.photo-widget__link')].find((l) => Number(l.dataset.fullHeight) > Number(l.dataset.fullWidth)); a?.scrollIntoView({ block: 'center' }); });
+      await page.evaluate(() => [...document.querySelectorAll('.photo-widget__link')].find((l) => Number(l.dataset.fullHeight) > Number(l.dataset.fullWidth))?.click());
+      await page.waitForSelector('dialog.photo-overlay[open]');
+      await page.waitForFunction(() => { const i = document.querySelector('.photo-overlay__img'); return i && i.complete && i.naturalWidth > 0; });
+      await page.waitForTimeout(250);
+      await page.screenshot({ path: file });
+      stats.shots++;
+    } else {
+      await page.evaluate((q) => { const e = document.querySelector(q); if (e) { e.scrollIntoView({ block: 'start' }); window.scrollBy(0, -20); } }, j.sel);
+      await page.waitForTimeout(150);
+      await page.screenshot({ path: file });
+    }
+  };
+
+  let next = 0, written = 0;
+  const worker = async () => {
+    const ctxs = new Map();
+    for (;;) {
+      const j = jobs[next++];
+      if (!j) break;
+      const key = `${j.scheme}-${j.width}`;
+      if (!ctxs.has(key)) {
+        const ctx = await browser.newContext({ viewport: { width: j.width, height: 900 }, deviceScaleFactor: 1, reducedMotion: 'reduce', colorScheme: j.scheme });
+        ctxs.set(key, { ctx, page: await ctx.newPage() });
+      }
+      await runJob(ctxs.get(key).page, j);
+      written++;
+    }
+    for (const { ctx } of ctxs.values()) await ctx.close();
+  };
+  await Promise.all(Array.from({ length: Math.max(1, Math.min(concurrency, jobs.length)) }, worker));
   await browser.close();
-  console.log(`Wrote ${n} screenshots to ${resolve(outDir)}`);
+  const secs = ((Date.now() - started) / 1000).toFixed(0);
+  console.log(`Wrote ${written} screenshots to ${resolve(outDir)} in ${secs}s (${concurrency} at a time)`);
   if (baselineDir) console.log(`Height retries (shot differed from the baseline's height by >20%): ${stats.retried} of ${stats.shots} shots; still off after the retry: ${stats.stillOff.length ? stats.stillOff.join(', ') : 'none'}; HTTP error responses retried: ${stats0.httpRetries}`);
 }
 
@@ -215,12 +239,14 @@ if (cmd === 'shoot' && rest.length >= 2) {
   const bi = rest.indexOf('--baseline');
   const dflt = join('vr', 'production');
   const baselineDir = bi >= 0 ? rest[bi + 1] : (existsSync(dflt) && resolve(rest[1]) !== resolve(dflt) ? dflt : null);
-  await shoot(rest[0], rest[1], baselineDir);
+  const ci = rest.indexOf('--concurrency');
+  const oi = rest.indexOf('--only');
+  await shoot(rest[0], rest[1], baselineDir, { concurrency: ci >= 0 ? Math.max(1, parseInt(rest[ci + 1], 10) || 5) : 5, only: oi >= 0 ? rest[oi + 1].split(',').map((s) => s.trim()).filter(Boolean) : null });
 }
 else if (cmd === 'compare' && rest.length >= 2) {
   const t = rest.indexOf('--threshold');
   compare(rest[0], rest[1], t >= 0 ? parseFloat(rest[t + 1]) : 0.1, rest.includes('--fail'));
 } else {
-  console.log('Usage:\n  node scripts/visual-regression.mjs shoot <baseUrl> <outDir> [--baseline <dir>]   (default baseline vr/production)\n  node scripts/visual-regression.mjs compare <baselineDir> <candidateDir> [--threshold 0.1] [--fail]');
+  console.log('Usage:\n  node scripts/visual-regression.mjs shoot <baseUrl> <outDir> [--baseline <dir>] [--concurrency N] [--only name,name]   (default baseline vr/production; 5 pages at a time)\n  node scripts/visual-regression.mjs compare <baselineDir> <candidateDir> [--threshold 0.1] [--fail]');
   process.exit(cmd ? 1 : 0);
 }

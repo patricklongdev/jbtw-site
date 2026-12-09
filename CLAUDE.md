@@ -352,14 +352,17 @@ footnotes, a sub-section with a restored note, an appendix, a case-law page, the
 video page, About, Contact, plus the book sidebar drawer open at 390) and compares two runs. Full pages are capped at 4500 px.
 ```
 npm run build && npx astro preview --port 4321 &            # or use the branch's preview URL
-node scripts/visual-regression.mjs shoot https://jbtw-site.patrickdavidlong.workers.dev vr/production   # baseline (main in production)
-node scripts/visual-regression.mjs shoot http://localhost:4321 vr/branch
+node scripts/visual-regression.mjs shoot http://localhost:4321 vr/branch                  # full set, 5 pages at a time (--concurrency N)
+node scripts/visual-regression.mjs shoot <preview-url> vr/branch --only name,name        # only those shots (names as in PAGES / SCROLLED; unknown names fail)
 node scripts/visual-regression.mjs compare vr/production vr/branch --threshold 0.1   # lists pages over 0.1 % differing pixels, writes vr/branch/diff/*.png
 ```
-**Capture reliability:** each shot waits for fonts, images and network idle; `shoot` compares each full-page shot's height with the baseline's (`--baseline <dir>`, default `vr/production`) and, if it differs by more than 20%, re-takes it once before reporting; the run prints how many retries were needed and which shots were still off.
-**Workflow:** on every branch, before asking for review, shoot production and the branch and run the comparison. Report **every page that
-changed, with whether the change was intended**; look at the diff images, not only the percentages. Anything unintended is fixed before review.
-`vr/` is git-ignored but lives **on disk in this repo** (`jbtw-site/vr/production` = the baseline, `vr/branch` = the candidate): keep the baseline there, never in a temporary or scratch folder, so it survives between sessions. Re-shoot `vr/production` after each merge deploy (delete the old folder first). The run is deterministic (two production runs differ by 0 pages).
+**Capture reliability:** each shot waits for fonts, images and network idle; `shoot` compares each full-page shot's height with the baseline's (`--baseline <dir>`, default `vr/production`) and, if it differs by more than 20%, re-takes it once before reporting; the run prints how many retries were needed and which shots were still off. Pages are shot in parallel (a pool of 5, each with its own browser context per colour scheme and width); the waits and retries are per shot, unchanged. A full run (158 shots) took **194 s one at a time and 48 s five at a time** (2026-12-09, against production); the two runs compared at 0 changed pages.
+**Which branches get which run:**
+- A branch that changes **CSS, layouts, components, scripts or the build** runs the **full comparison** (and `npm run test:overlay` if it touches the overlay or photo widgets).
+- A **content-only** branch (MDX text, corrections, notes, `photos.csv`) shoots **only the pages it changes plus one page of each type they appear in** (`--only`); every changed page is reported as intended or not. A changed page that is not already in the set may be added to it (as `jbtw-april-20` was).
+- Report **every page that changed, with whether the change was intended**; look at the diff images, not only the percentages. Anything unintended is fixed before review.
+**After a merge: do not re-shoot production.** Once the deploy is live, **smoke-check** it (the changed pages return 200 and show the change, old URLs still redirect in one hop), then **copy the branch's preview shots to `vr/production`** as the new baseline (`rm -rf vr/production && cp -R vr/branch vr/production`; valid when the branch was merged as it stood, with no other change in the merge, so the preview is the same build as production). If the branch shots were a partial (`--only`) run, shoot the rest of the set from the live production site instead, once, so the baseline is always complete (158 files).
+`vr/` is git-ignored but lives **on disk in this repo** (`jbtw-site/vr/production` = the baseline, `vr/branch` = the candidate): keep the baseline there, never in a temporary or scratch folder, so it survives between sessions. The run is deterministic (two production runs differ by 0 pages).
 **Check deletions in CSS diffs.** Commit `2941c63` (gallery restructure) deleted unrelated CSS: the Contents/Index tab rules and the
 Appendix legislative-text indentation (`.appendix …`, `.leg-1/2/3`), because a slice of `global.css` was replaced between two markers.
 Both pages looked broken in production until the next branch restored them. When a diff removes lines of `global.css`, read every removed
