@@ -764,6 +764,7 @@ body:has(.home-intro) > main { max-width: 60rem; padding-top: 3rem; padding-bott
 @media (max-width: 640px) {
   .gallery-entry { grid-template-columns: minmax(0, 1fr); row-gap: 0.75rem; }
 }
+.gallery-set-intro { max-width: var(--book-measure); margin: 1.25rem 0 0; }   /* a set of photos that shares one caption (the murals) */
 .gallery-pager { margin-top: 3rem; }
 
 /* Landing page */
@@ -1106,6 +1107,9 @@ main.page section:first-of-type > h2 { margin-top: 2rem; }
 .photo-widget img { display: block; width: auto; max-width: 100%; height: auto; }
 .photo-widget--static { /* too small to enlarge: a plain figure, no link, no overlay */ }
 .photo-widget__caption { font-size: 0.833rem; line-height: 1.55; color: var(--text-2); overflow-wrap: break-word; }
+/* a photo placed with no caption and no credit (held captions; the murals): just the thumbnail between the hairlines */
+.photo-widget--nocap { grid-template-columns: auto; }
+.photo-widget--nocap .photo-widget__caption { display: none; }
 .photo-widget__text { margin: 0; }
 .photo-widget__text p { margin: 0; }
 .photo-widget__credit { margin: 0.3rem 0 0; font: 400 0.75rem/1.4 system-ui, -apple-system, sans-serif; color: var(--bs-mute); }

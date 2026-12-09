@@ -19,6 +19,861 @@
     "height": 240
    }
   },
+  "gallery-bill-fredrick-01.jpg": {
+   "sha": "1ce40330508be37f43eab19048de2f30cc475fc408cd8785cf759a0f95043665",
+   "zoomable": true,
+   "zoomRatio": 1.52,
+   "original": {
+    "width": 240,
+    "height": 365
+   },
+   "thumb": {
+    "src": "/photos/gallery-bill-fredrick-01-thumb.jpg",
+    "width": 158,
+    "height": 240
+   },
+   "full": {
+    "src": "/photos/gallery-bill-fredrick-01-full.jpg",
+    "width": 240,
+    "height": 365
+   }
+  },
+  "gallery-gary-weaver-01.jpg": {
+   "sha": "c54c0ff81811c318e7f6eb8e757472e3d162f3a74230519028a33cdc07b790ee",
+   "zoomable": false,
+   "zoomRatio": 1.4,
+   "original": {
+    "width": 365,
+    "height": 240
+   },
+   "thumb": {
+    "src": "/photos/gallery-gary-weaver-01-thumb.jpg",
+    "width": 260,
+    "height": 171
+   },
+   "full": {
+    "src": "/photos/gallery-gary-weaver-01-full.jpg",
+    "width": 365,
+    "height": 240
+   }
+  },
+  "gallery-glen-rosenthal-01.jpg": {
+   "sha": "4c548b884d80d89dfcb6bd6ac3303bb05032685da31be5bb21ae195b93e643b1",
+   "zoomable": false,
+   "zoomRatio": 1.4,
+   "original": {
+    "width": 365,
+    "height": 240
+   },
+   "thumb": {
+    "src": "/photos/gallery-glen-rosenthal-01-thumb.jpg",
+    "width": 260,
+    "height": 171
+   },
+   "full": {
+    "src": "/photos/gallery-glen-rosenthal-01-full.jpg",
+    "width": 365,
+    "height": 240
+   }
+  },
+  "gallery-greg-hanson-01.jpg": {
+   "sha": "eef100cd64e8a7466135f6b0e33cec506e121c8d9bd8e02ddfa48da48f1c8c4b",
+   "zoomable": true,
+   "zoomRatio": 1.52,
+   "original": {
+    "width": 240,
+    "height": 365
+   },
+   "thumb": {
+    "src": "/photos/gallery-greg-hanson-01-thumb.jpg",
+    "width": 158,
+    "height": 240
+   },
+   "full": {
+    "src": "/photos/gallery-greg-hanson-01-full.jpg",
+    "width": 240,
+    "height": 365
+   }
+  },
+  "gallery-hughie-mcdonald-01.jpg": {
+   "sha": "46ce6937d26394561a5d388e8636810cdf39f95787217cdea1b41f4365bcf46d",
+   "zoomable": true,
+   "zoomRatio": 1.52,
+   "original": {
+    "width": 240,
+    "height": 365
+   },
+   "thumb": {
+    "src": "/photos/gallery-hughie-mcdonald-01-thumb.jpg",
+    "width": 158,
+    "height": 240
+   },
+   "full": {
+    "src": "/photos/gallery-hughie-mcdonald-01-full.jpg",
+    "width": 240,
+    "height": 365
+   }
+  },
+  "gallery-john-conroy-01.jpg": {
+   "sha": "68490bd3d83f74461a0e6a1d9b5d06b36b46b3c91a189ef4e8ed30b59e225877",
+   "zoomable": false,
+   "zoomRatio": 1.4,
+   "original": {
+    "width": 365,
+    "height": 240
+   },
+   "thumb": {
+    "src": "/photos/gallery-john-conroy-01-thumb.jpg",
+    "width": 260,
+    "height": 171
+   },
+   "full": {
+    "src": "/photos/gallery-john-conroy-01-full.jpg",
+    "width": 365,
+    "height": 240
+   }
+  },
+  "gallery-john-conroy-02.jpg": {
+   "sha": "048b6be263b43f22a9500c7b06a121be36f2443befbc98b174c4641227bbcff4",
+   "zoomable": false,
+   "zoomRatio": 1.4,
+   "original": {
+    "width": 365,
+    "height": 240
+   },
+   "thumb": {
+    "src": "/photos/gallery-john-conroy-02-thumb.jpg",
+    "width": 260,
+    "height": 171
+   },
+   "full": {
+    "src": "/photos/gallery-john-conroy-02-full.jpg",
+    "width": 365,
+    "height": 240
+   }
+  },
+  "gallery-keith-jago-01.jpg": {
+   "sha": "8c8b2b997ad1fa3cd86ba7887e0940e24d3630c9ee219405d6ee59e1c645c199",
+   "zoomable": true,
+   "zoomRatio": 1.52,
+   "original": {
+    "width": 240,
+    "height": 365
+   },
+   "thumb": {
+    "src": "/photos/gallery-keith-jago-01-thumb.jpg",
+    "width": 158,
+    "height": 240
+   },
+   "full": {
+    "src": "/photos/gallery-keith-jago-01-full.jpg",
+    "width": 240,
+    "height": 365
+   }
+  },
+  "gallery-keith-routley-01.jpg": {
+   "sha": "42d47364d1cda32c7f64d49f2491bd4b090bcd2dc57987594b832b1ef8e27c76",
+   "zoomable": false,
+   "zoomRatio": 1.4,
+   "original": {
+    "width": 365,
+    "height": 240
+   },
+   "thumb": {
+    "src": "/photos/gallery-keith-routley-01-thumb.jpg",
+    "width": 260,
+    "height": 171
+   },
+   "full": {
+    "src": "/photos/gallery-keith-routley-01-full.jpg",
+    "width": 365,
+    "height": 240
+   }
+  },
+  "gallery-kent-05.jpg": {
+   "sha": "9f64666b9917494ce7851cb64f4b15e9d68876d56ebaa2a170d3d7ec90ae20b2",
+   "zoomable": true,
+   "zoomRatio": 1.52,
+   "original": {
+    "width": 240,
+    "height": 365
+   },
+   "thumb": {
+    "src": "/photos/gallery-kent-05-thumb.jpg",
+    "width": 158,
+    "height": 240
+   },
+   "full": {
+    "src": "/photos/gallery-kent-05-full.jpg",
+    "width": 240,
+    "height": 365
+   }
+  },
+  "gallery-kent-06.jpg": {
+   "sha": "6f3cd8645e459b3de7757fd0dd0204caba84e05a2fd3ed4d2aead256cc3282aa",
+   "zoomable": true,
+   "zoomRatio": 1.52,
+   "original": {
+    "width": 240,
+    "height": 365
+   },
+   "thumb": {
+    "src": "/photos/gallery-kent-06-thumb.jpg",
+    "width": 158,
+    "height": 240
+   },
+   "full": {
+    "src": "/photos/gallery-kent-06-full.jpg",
+    "width": 240,
+    "height": 365
+   }
+  },
+  "gallery-kevin-deroches-02.jpg": {
+   "sha": "151d8e0ba9c5405207da5ce3b2700b11ec5941ae2972c60e81e01284308413ba",
+   "zoomable": false,
+   "zoomRatio": 1.4,
+   "original": {
+    "width": 365,
+    "height": 240
+   },
+   "thumb": {
+    "src": "/photos/gallery-kevin-deroches-02-thumb.jpg",
+    "width": 260,
+    "height": 171
+   },
+   "full": {
+    "src": "/photos/gallery-kevin-deroches-02-full.jpg",
+    "width": 365,
+    "height": 240
+   }
+  },
+  "gallery-mark-noon-ward-01.jpg": {
+   "sha": "01b3586a3845a6ca253684c9c8089a83b1b58f79f8d7cd9694c70324944855c0",
+   "zoomable": true,
+   "zoomRatio": 1.52,
+   "original": {
+    "width": 240,
+    "height": 365
+   },
+   "thumb": {
+    "src": "/photos/gallery-mark-noon-ward-01-thumb.jpg",
+    "width": 158,
+    "height": 240
+   },
+   "full": {
+    "src": "/photos/gallery-mark-noon-ward-01-full.jpg",
+    "width": 240,
+    "height": 365
+   }
+  },
+  "gallery-matsqui-05.jpg": {
+   "sha": "3838203f6a0a6c0d80cbcb5562d9df8b17fdd87c8ae58a4b952f971936f44984",
+   "zoomable": true,
+   "zoomRatio": 1.52,
+   "original": {
+    "width": 240,
+    "height": 365
+   },
+   "thumb": {
+    "src": "/photos/gallery-matsqui-05-thumb.jpg",
+    "width": 158,
+    "height": 240
+   },
+   "full": {
+    "src": "/photos/gallery-matsqui-05-full.jpg",
+    "width": 240,
+    "height": 365
+   }
+  },
+  "gallery-matsqui-06.jpg": {
+   "sha": "16c6ed6786bd03abf4b4864544423efb6a2a1d77dbe52184a0ae50e4b749a494",
+   "zoomable": true,
+   "zoomRatio": 1.52,
+   "original": {
+    "width": 240,
+    "height": 365
+   },
+   "thumb": {
+    "src": "/photos/gallery-matsqui-06-thumb.jpg",
+    "width": 158,
+    "height": 240
+   },
+   "full": {
+    "src": "/photos/gallery-matsqui-06-full.jpg",
+    "width": 240,
+    "height": 365
+   }
+  },
+  "gallery-matsqui-08.jpg": {
+   "sha": "11c64901eed5cae5262bc62cd04f68b047bd1bdccb54bdfe768441abd4acb4c3",
+   "zoomable": true,
+   "zoomRatio": 1.52,
+   "original": {
+    "width": 240,
+    "height": 365
+   },
+   "thumb": {
+    "src": "/photos/gallery-matsqui-08-thumb.jpg",
+    "width": 158,
+    "height": 240
+   },
+   "full": {
+    "src": "/photos/gallery-matsqui-08-full.jpg",
+    "width": 240,
+    "height": 365
+   }
+  },
+  "gallery-matsqui-10.jpg": {
+   "sha": "90621c380454d219ef9c8e1586b5ec2e7c8f3271bc725c0224e841fc889156e4",
+   "zoomable": false,
+   "zoomRatio": 1.4,
+   "original": {
+    "width": 365,
+    "height": 240
+   },
+   "thumb": {
+    "src": "/photos/gallery-matsqui-10-thumb.jpg",
+    "width": 260,
+    "height": 171
+   },
+   "full": {
+    "src": "/photos/gallery-matsqui-10-full.jpg",
+    "width": 365,
+    "height": 240
+   }
+  },
+  "gallery-matsqui-12.jpg": {
+   "sha": "f4b7ac3dbdb23252fb0db9de54aa6f8954968d4302e199418e9b56cb3824f72b",
+   "zoomable": false,
+   "zoomRatio": 1.4,
+   "original": {
+    "width": 365,
+    "height": 240
+   },
+   "thumb": {
+    "src": "/photos/gallery-matsqui-12-thumb.jpg",
+    "width": 260,
+    "height": 171
+   },
+   "full": {
+    "src": "/photos/gallery-matsqui-12-full.jpg",
+    "width": 365,
+    "height": 240
+   }
+  },
+  "gallery-mike-csoka-01.jpg": {
+   "sha": "310136a204989cc9a2270eca64af8c1750cbda1b6ce769dc4f15d4d0478bdd21",
+   "zoomable": false,
+   "zoomRatio": 1.4,
+   "original": {
+    "width": 365,
+    "height": 240
+   },
+   "thumb": {
+    "src": "/photos/gallery-mike-csoka-01-thumb.jpg",
+    "width": 260,
+    "height": 171
+   },
+   "full": {
+    "src": "/photos/gallery-mike-csoka-01-full.jpg",
+    "width": 365,
+    "height": 240
+   }
+  },
+  "gallery-mike-miller-01.jpg": {
+   "sha": "1bdd22bc3bf729008457e1369fdcab41ee835aaa24385e939ec7b5de3c73ba90",
+   "zoomable": true,
+   "zoomRatio": 1.52,
+   "original": {
+    "width": 240,
+    "height": 365
+   },
+   "thumb": {
+    "src": "/photos/gallery-mike-miller-01-thumb.jpg",
+    "width": 158,
+    "height": 240
+   },
+   "full": {
+    "src": "/photos/gallery-mike-miller-01-full.jpg",
+    "width": 240,
+    "height": 365
+   }
+  },
+  "gallery-red-road-01.jpg": {
+   "sha": "0e315194de67eb68d5ffb85355dab97bd47bec665c3baf6a60cf218da75f17bd",
+   "zoomable": false,
+   "zoomRatio": 1.4,
+   "original": {
+    "width": 365,
+    "height": 240
+   },
+   "thumb": {
+    "src": "/photos/gallery-red-road-01-thumb.jpg",
+    "width": 260,
+    "height": 171
+   },
+   "full": {
+    "src": "/photos/gallery-red-road-01-full.jpg",
+    "width": 365,
+    "height": 240
+   }
+  },
+  "gallery-red-road-04.jpg": {
+   "sha": "58298aa7a12d328621474818eb1c9a7b9fc6c6083b95447e07b9022ee3a1cfd5",
+   "zoomable": false,
+   "zoomRatio": 1.4,
+   "original": {
+    "width": 365,
+    "height": 240
+   },
+   "thumb": {
+    "src": "/photos/gallery-red-road-04-thumb.jpg",
+    "width": 260,
+    "height": 171
+   },
+   "full": {
+    "src": "/photos/gallery-red-road-04-full.jpg",
+    "width": 365,
+    "height": 240
+   }
+  },
+  "gallery-red-road-05.jpg": {
+   "sha": "3c728b86105fc2a6f95c0d271b7031dec6e9c324b9f155c84ad8fe66b733802b",
+   "zoomable": false,
+   "zoomRatio": 1.4,
+   "original": {
+    "width": 365,
+    "height": 240
+   },
+   "thumb": {
+    "src": "/photos/gallery-red-road-05-thumb.jpg",
+    "width": 260,
+    "height": 171
+   },
+   "full": {
+    "src": "/photos/gallery-red-road-05-full.jpg",
+    "width": 365,
+    "height": 240
+   }
+  },
+  "gallery-red-road-08.jpg": {
+   "sha": "7826e3f994338fb6bcd757a8910990b32d3df30591d5241f4b277bd279a7b3d6",
+   "zoomable": true,
+   "zoomRatio": 1.52,
+   "original": {
+    "width": 240,
+    "height": 365
+   },
+   "thumb": {
+    "src": "/photos/gallery-red-road-08-thumb.jpg",
+    "width": 158,
+    "height": 240
+   },
+   "full": {
+    "src": "/photos/gallery-red-road-08-full.jpg",
+    "width": 240,
+    "height": 365
+   }
+  },
+  "gallery-red-road-10.jpg": {
+   "sha": "db323b7cd8b7732550c28b5eca0f73a190f668af0efd6b9f65db4619dddfc3ee",
+   "zoomable": true,
+   "zoomRatio": 1.52,
+   "original": {
+    "width": 240,
+    "height": 365
+   },
+   "thumb": {
+    "src": "/photos/gallery-red-road-10-thumb.jpg",
+    "width": 158,
+    "height": 240
+   },
+   "full": {
+    "src": "/photos/gallery-red-road-10-full.jpg",
+    "width": 240,
+    "height": 365
+   }
+  },
+  "gallery-red-road-11.jpg": {
+   "sha": "72737456078595092e21ff807de52b3cdfc7e1885936f818204f3a42ecda7de0",
+   "zoomable": true,
+   "zoomRatio": 1.52,
+   "original": {
+    "width": 240,
+    "height": 365
+   },
+   "thumb": {
+    "src": "/photos/gallery-red-road-11-thumb.jpg",
+    "width": 158,
+    "height": 240
+   },
+   "full": {
+    "src": "/photos/gallery-red-road-11-full.jpg",
+    "width": 240,
+    "height": 365
+   }
+  },
+  "gallery-red-road-17.jpg": {
+   "sha": "f757c4e516c0a5330b3550b64ee5f247cfd14e1a06d27c00c2573304e8e83a74",
+   "zoomable": false,
+   "zoomRatio": 1.4,
+   "original": {
+    "width": 365,
+    "height": 240
+   },
+   "thumb": {
+    "src": "/photos/gallery-red-road-17-thumb.jpg",
+    "width": 260,
+    "height": 171
+   },
+   "full": {
+    "src": "/photos/gallery-red-road-17-full.jpg",
+    "width": 365,
+    "height": 240
+   }
+  },
+  "gallery-red-road-18.jpg": {
+   "sha": "2edd10afec57e300e299c1679b58979685b0d1d789fe17fc7a473c15854c3c06",
+   "zoomable": false,
+   "zoomRatio": 1.4,
+   "original": {
+    "width": 365,
+    "height": 240
+   },
+   "thumb": {
+    "src": "/photos/gallery-red-road-18-thumb.jpg",
+    "width": 260,
+    "height": 171
+   },
+   "full": {
+    "src": "/photos/gallery-red-road-18-full.jpg",
+    "width": 365,
+    "height": 240
+   }
+  },
+  "gallery-red-road-20.jpg": {
+   "sha": "d51f8820171922b3a5d7c7142bf0bb28e1c1fa3d5fe7fdf3fc6c655cacf436c3",
+   "zoomable": true,
+   "zoomRatio": 1.52,
+   "original": {
+    "width": 240,
+    "height": 365
+   },
+   "thumb": {
+    "src": "/photos/gallery-red-road-20-thumb.jpg",
+    "width": 158,
+    "height": 240
+   },
+   "full": {
+    "src": "/photos/gallery-red-road-20-full.jpg",
+    "width": 240,
+    "height": 365
+   }
+  },
+  "gallery-red-road-21.jpg": {
+   "sha": "1673e5fc428d22452c0e511ab6d2d36fe2c9b49f4123fc3fd33ea04b07e5deb9",
+   "zoomable": true,
+   "zoomRatio": 1.52,
+   "original": {
+    "width": 240,
+    "height": 365
+   },
+   "thumb": {
+    "src": "/photos/gallery-red-road-21-thumb.jpg",
+    "width": 158,
+    "height": 240
+   },
+   "full": {
+    "src": "/photos/gallery-red-road-21-full.jpg",
+    "width": 240,
+    "height": 365
+   }
+  },
+  "gallery-roger-brock-01.jpg": {
+   "sha": "1eab6029a932077dccc561de44933f63bfc7ded8ac0c13e917574fe0b2cb0678",
+   "zoomable": false,
+   "zoomRatio": 1.4,
+   "original": {
+    "width": 365,
+    "height": 240
+   },
+   "thumb": {
+    "src": "/photos/gallery-roger-brock-01-thumb.jpg",
+    "width": 260,
+    "height": 171
+   },
+   "full": {
+    "src": "/photos/gallery-roger-brock-01-full.jpg",
+    "width": 365,
+    "height": 240
+   }
+  },
+  "gallery-stan-beacon-01.jpg": {
+   "sha": "5f99bc850502e38b31981b6919f5033d6a9ff390c9bcb5afbad6e905d602ea4f",
+   "zoomable": true,
+   "zoomRatio": 1.52,
+   "original": {
+    "width": 240,
+    "height": 365
+   },
+   "thumb": {
+    "src": "/photos/gallery-stan-beacon-01-thumb.jpg",
+    "width": 158,
+    "height": 240
+   },
+   "full": {
+    "src": "/photos/gallery-stan-beacon-01-full.jpg",
+    "width": 240,
+    "height": 365
+   }
+  },
+  "jbtw-arbour-plate-1.gif": {
+   "sha": "c278b6d99ddc604dd29164a205996bdc4f43be56faee59531497c91438bc1db4",
+   "zoomable": false,
+   "zoomRatio": 1.35,
+   "original": {
+    "width": 225,
+    "height": 324
+   },
+   "thumb": {
+    "src": "/photos/jbtw-arbour-plate-1-thumb.jpg",
+    "width": 167,
+    "height": 240
+   },
+   "full": {
+    "src": "/photos/jbtw-arbour-plate-1-full.jpg",
+    "width": 225,
+    "height": 324
+   }
+  },
+  "jbtw-arbour-plate-3.gif": {
+   "sha": "01b555aa0311911bc68f31740a9f273eb3c50c37020d19bc0436c540f451f5aa",
+   "zoomable": false,
+   "zoomRatio": 1.27,
+   "original": {
+    "width": 212,
+    "height": 306
+   },
+   "thumb": {
+    "src": "/photos/jbtw-arbour-plate-3-thumb.jpg",
+    "width": 166,
+    "height": 240
+   },
+   "full": {
+    "src": "/photos/jbtw-arbour-plate-3-full.jpg",
+    "width": 212,
+    "height": 306
+   }
+  },
+  "jbtw-arbour-plate-6.gif": {
+   "sha": "cfcadd8d994c377a62dcd009af32a9dce6be1a5abed1b3c824a9056fdfeca570",
+   "zoomable": false,
+   "zoomRatio": 1.27,
+   "original": {
+    "width": 221,
+    "height": 306
+   },
+   "thumb": {
+    "src": "/photos/jbtw-arbour-plate-6-thumb.jpg",
+    "width": 173,
+    "height": 240
+   },
+   "full": {
+    "src": "/photos/jbtw-arbour-plate-6-full.jpg",
+    "width": 221,
+    "height": 306
+   }
+  },
+  "jbtw-arbour-report-cover.jpg": {
+   "sha": "cdd633df53ff96b260cffb900b668dabc6a6dcae0e1ac70a9b1c824c9ae793a5",
+   "zoomable": true,
+   "zoomRatio": 3.03,
+   "original": {
+    "width": 466,
+    "height": 726
+   },
+   "thumb": {
+    "src": "/photos/jbtw-arbour-report-cover-thumb.jpg",
+    "width": 154,
+    "height": 240
+   },
+   "full": {
+    "src": "/photos/jbtw-arbour-report-cover-full.jpg",
+    "width": 466,
+    "height": 726
+   }
+  },
+  "jbtw-mural-01.jpg": {
+   "sha": "ed89af4d91709f2020a9d74070c30f431250cf9e6abc33d1a8633398a3685ee9",
+   "zoomable": false,
+   "zoomRatio": 1.12,
+   "original": {
+    "width": 290,
+    "height": 200
+   },
+   "thumb": {
+    "src": "/photos/jbtw-mural-01-thumb.jpg",
+    "width": 260,
+    "height": 179
+   },
+   "full": {
+    "src": "/photos/jbtw-mural-01-full.jpg",
+    "width": 290,
+    "height": 200
+   }
+  },
+  "jbtw-mural-02.jpg": {
+   "sha": "c24b2cb4319ca72698b6b0165ffcdf38e1531a7b4c246b85a141f636bbd1703f",
+   "zoomable": false,
+   "zoomRatio": 1,
+   "original": {
+    "width": 217,
+    "height": 200
+   },
+   "thumb": {
+    "src": "/photos/jbtw-mural-02-thumb.jpg",
+    "width": 217,
+    "height": 200
+   },
+   "full": {
+    "src": "/photos/jbtw-mural-02-full.jpg",
+    "width": 217,
+    "height": 200
+   }
+  },
+  "jbtw-mural-03.jpg": {
+   "sha": "8accc47392008c264af3a8a86085a7a0f0cc583257011658bf6ef67c9f78428c",
+   "zoomable": false,
+   "zoomRatio": 1,
+   "original": {
+    "width": 208,
+    "height": 200
+   },
+   "thumb": {
+    "src": "/photos/jbtw-mural-03-thumb.jpg",
+    "width": 208,
+    "height": 200
+   },
+   "full": {
+    "src": "/photos/jbtw-mural-03-full.jpg",
+    "width": 208,
+    "height": 200
+   }
+  },
+  "jbtw-mural-04.jpg": {
+   "sha": "fc7705ae900580df72cc31b8172af66b5d9ae340ebdcdbd6ffd528a9b5bacf8b",
+   "zoomable": false,
+   "zoomRatio": 1.02,
+   "original": {
+    "width": 264,
+    "height": 200
+   },
+   "thumb": {
+    "src": "/photos/jbtw-mural-04-thumb.jpg",
+    "width": 260,
+    "height": 197
+   },
+   "full": {
+    "src": "/photos/jbtw-mural-04-full.jpg",
+    "width": 264,
+    "height": 200
+   }
+  },
+  "jbtw-mural-05.jpg": {
+   "sha": "98a7a2ff906a0fadfcc25c82a0cf845fd5f13a41325bb8fb28877039d9487b55",
+   "zoomable": false,
+   "zoomRatio": 1.03,
+   "original": {
+    "width": 267,
+    "height": 200
+   },
+   "thumb": {
+    "src": "/photos/jbtw-mural-05-thumb.jpg",
+    "width": 260,
+    "height": 195
+   },
+   "full": {
+    "src": "/photos/jbtw-mural-05-full.jpg",
+    "width": 267,
+    "height": 200
+   }
+  },
+  "jbtw-mural-06.jpg": {
+   "sha": "23d98497f3be56f4f99f3db9e6dd4a7befd7b23b1c1c3ff2f90a95c17956733d",
+   "zoomable": false,
+   "zoomRatio": 1,
+   "original": {
+    "width": 257,
+    "height": 200
+   },
+   "thumb": {
+    "src": "/photos/jbtw-mural-06-thumb.jpg",
+    "width": 257,
+    "height": 200
+   },
+   "full": {
+    "src": "/photos/jbtw-mural-06-full.jpg",
+    "width": 257,
+    "height": 200
+   }
+  },
+  "jbtw-mural-07.jpg": {
+   "sha": "b0de63f86275b71506103689847d3f6de684d85905e9e5a2e40d549df6a49dc3",
+   "zoomable": false,
+   "zoomRatio": 1,
+   "original": {
+    "width": 176,
+    "height": 200
+   },
+   "thumb": {
+    "src": "/photos/jbtw-mural-07-thumb.jpg",
+    "width": 176,
+    "height": 200
+   },
+   "full": {
+    "src": "/photos/jbtw-mural-07-full.jpg",
+    "width": 176,
+    "height": 200
+   }
+  },
+  "jbtw-mural-09.jpg": {
+   "sha": "5a7b8a335e3fa0852d5baf933484e4e32b4ce881473afadd959173de64c9d46c",
+   "zoomable": false,
+   "zoomRatio": 1,
+   "original": {
+    "width": 233,
+    "height": 200
+   },
+   "thumb": {
+    "src": "/photos/jbtw-mural-09-thumb.jpg",
+    "width": 233,
+    "height": 200
+   },
+   "full": {
+    "src": "/photos/jbtw-mural-09-full.jpg",
+    "width": 233,
+    "height": 200
+   }
+  },
+  "jbtw-our-story-cover.jpg": {
+   "sha": "3bf545f306dd12a172945307b75d7e466e2009aed22c898fb07f58e1e90d4302",
+   "zoomable": true,
+   "zoomRatio": 2.67,
+   "original": {
+    "width": 458,
+    "height": 640
+   },
+   "thumb": {
+    "src": "/photos/jbtw-our-story-cover-thumb.jpg",
+    "width": 172,
+    "height": 240
+   },
+   "full": {
+    "src": "/photos/jbtw-our-story-cover-full.jpg",
+    "width": 458,
+    "height": 640
+   }
+  },
   "poi-bc-pen-gate-1977.jpg": {
    "sha": "f961e0a3d04ddf9a1625fca80aaf9e4c21f1ed91979aeadbd01cc525ddd23f66",
    "zoomable": true,
@@ -417,10 +1272,117 @@
     "width": 365,
     "height": 240
    }
+  },
+  "weaver-moon-mask.jpg": {
+   "sha": "48ef84d60520b12a2502eda9b7de3ad389de914ae434e1609e67f50953bb661c",
+   "zoomable": true,
+   "zoomRatio": 4.27,
+   "original": {
+    "width": 904,
+    "height": 1024
+   },
+   "thumb": {
+    "src": "/photos/weaver-moon-mask-thumb.jpg",
+    "width": 212,
+    "height": 240
+   },
+   "full": {
+    "src": "/photos/weaver-moon-mask-full.jpg",
+    "width": 904,
+    "height": 1024
+   }
+  },
+  "weaver-wolves-soap-sculpture.jpg": {
+   "sha": "c27f8bcff9abf894b88f9b79134f93c6c46e5ed46af9890b9888900461dabf55",
+   "zoomable": true,
+   "zoomRatio": 3.94,
+   "original": {
+    "width": 1024,
+    "height": 783
+   },
+   "thumb": {
+    "src": "/photos/weaver-wolves-soap-sculpture-thumb.jpg",
+    "width": 260,
+    "height": 199
+   },
+   "full": {
+    "src": "/photos/weaver-wolves-soap-sculpture-full.jpg",
+    "width": 1024,
+    "height": 783
+   }
   }
  },
  "photos": {
   "bc-pen-closing-ceremony": "bc-pen-closing-ceremony.jpg",
+  "jbtw-arbour-cover": "jbtw-arbour-report-cover.jpg",
+  "jbtw-arbour-plate-1": "jbtw-arbour-plate-1.gif",
+  "jbtw-arbour-plate-3": "jbtw-arbour-plate-3.gif",
+  "jbtw-arbour-plate-6": "jbtw-arbour-plate-6.gif",
+  "jbtw-bc-pen-gate-1977-53": "poi-bc-pen-gate-1977.jpg",
+  "jbtw-bc-pen-looming-53": "poi-bc-pen-looming.jpg",
+  "jbtw-bc-pen-wall-1977-53": "poi-bc-pen-wall-1977.jpg",
+  "jbtw-beacon-182": "gallery-stan-beacon-01.jpg",
+  "jbtw-bill-frederick": "gallery-bill-fredrick-01.jpg",
+  "jbtw-conroy-defence": "gallery-john-conroy-01.jpg",
+  "jbtw-conroy-duty-to-act-fairly": "gallery-john-conroy-01.jpg",
+  "jbtw-csoka-170": "gallery-mike-csoka-01.jpg",
+  "jbtw-csoka-65": "gallery-mike-csoka-01.jpg",
+  "jbtw-csoka-78": "gallery-mike-csoka-01.jpg",
+  "jbtw-dancer-bigsky": "gallery-red-road-20.jpg",
+  "jbtw-dancer-bitternose": "gallery-red-road-21.jpg",
+  "jbtw-derouchie-203": "gallery-kevin-deroches-02.jpg",
+  "jbtw-hanson-217": "gallery-greg-hanson-01.jpg",
+  "jbtw-hughie-macdonald": "gallery-hughie-mcdonald-01.jpg",
+  "jbtw-jackson-conroy-103": "gallery-john-conroy-02.jpg",
+  "jbtw-jago-99": "gallery-keith-jago-01.jpg",
+  "jbtw-kent-cell-127": "poi-kent-segregation-cell.jpg",
+  "jbtw-kent-interview-127": "poi-kent-interview-room.jpg",
+  "jbtw-kent-j-range-127": "poi-kent-j-unit-range.jpg",
+  "jbtw-kent-open-visits-208": "gallery-kent-06.jpg",
+  "jbtw-kent-screened-visits-208": "gallery-kent-05.jpg",
+  "jbtw-kent-yard-127": "poi-kent-exercise-yard.jpg",
+  "jbtw-kent-yard-133": "poi-kent-exercise-yard.jpg",
+  "jbtw-matsqui-cell-125": "gallery-matsqui-06.jpg",
+  "jbtw-matsqui-cell-detail-53": "gallery-matsqui-10.jpg",
+  "jbtw-matsqui-fence-53": "gallery-matsqui-12.jpg",
+  "jbtw-matsqui-range-125": "gallery-matsqui-08.jpg",
+  "jbtw-matsqui-seg-cell-22": "gallery-matsqui-06.jpg",
+  "jbtw-matsqui-seg-unit-22": "gallery-matsqui-08.jpg",
+  "jbtw-matsqui-yard-125": "gallery-matsqui-05.jpg",
+  "jbtw-mccann-legal-team-114": "poi-mccann-legal-team.jpg",
+  "jbtw-miller-71": "gallery-mike-miller-01.jpg",
+  "jbtw-mural-death-lodge": "jbtw-mural-04.jpg",
+  "jbtw-mural-iroquois-fire": "jbtw-mural-09.jpg",
+  "jbtw-mural-landscape": "jbtw-mural-05.jpg",
+  "jbtw-mural-medicine-wheel": "jbtw-mural-02.jpg",
+  "jbtw-mural-sea-serpent": "jbtw-mural-06.jpg",
+  "jbtw-mural-sundance": "jbtw-mural-03.jpg",
+  "jbtw-mural-sweat-lodge": "jbtw-mural-01.jpg",
+  "jbtw-mural-wolf": "jbtw-mural-07.jpg",
+  "jbtw-noon-ward-173": "gallery-mark-noon-ward-01.jpg",
+  "jbtw-noon-ward-217": "gallery-mark-noon-ward-01.jpg",
+  "jbtw-our-story-cover": "jbtw-our-story-cover.jpg",
+  "jbtw-penthouse-cell-114": "poi-penthouse-segregation-cell.jpg",
+  "jbtw-penthouse-door-114": "poi-penthouse-door-view.jpg",
+  "jbtw-penthouse-range-114": "poi-penthouse-range.jpg",
+  "jbtw-penthouse-shower-114": "poi-penthouse-shower.jpg",
+  "jbtw-powwow-drummers": "gallery-red-road-18.jpg",
+  "jbtw-powwow-matsqui": "gallery-red-road-17.jpg",
+  "jbtw-red-road-fishing-camps": "gallery-red-road-04.jpg",
+  "jbtw-red-road-four-brothers": "gallery-red-road-08.jpg",
+  "jbtw-red-road-lava-rock": "gallery-red-road-05.jpg",
+  "jbtw-red-road-sage": "gallery-red-road-11.jpg",
+  "jbtw-red-road-travellers": "gallery-red-road-01.jpg",
+  "jbtw-red-road-yarrow": "gallery-red-road-10.jpg",
+  "jbtw-report-cover-1977": "poi-report-cover-1977.jpg",
+  "jbtw-roger-brock-big-scoop": "gallery-roger-brock-01.jpg",
+  "jbtw-roger-brock-keepers": "gallery-roger-brock-01.jpg",
+  "jbtw-rosenthal": "gallery-glen-rosenthal-01.jpg",
+  "jbtw-routley": "gallery-keith-routley-01.jpg",
+  "jbtw-weaver-224": "gallery-gary-weaver-01.jpg",
+  "jbtw-weaver-moon-mask": "weaver-moon-mask.jpg",
+  "jbtw-weaver-wolves": "weaver-wolves-soap-sculpture.jpg",
+  "jbtw-window-contempt-114": "poi-window-of-contempt.jpg",
   "poi-bc-pen-gate-1977": "poi-bc-pen-gate-1977.jpg",
   "poi-bc-pen-looming": "poi-bc-pen-looming.jpg",
   "poi-bc-pen-wall-1977": "poi-bc-pen-wall-1977.jpg",

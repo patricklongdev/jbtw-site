@@ -57,6 +57,7 @@ async function route(request, env) {
   const url = new URL(request.url);
   const path = url.pathname.toLowerCase();
 
+  if (LEGACY_STATIC[path]) return redirect(url, LEGACY_STATIC[path]);   // permanent moves first (e.g. the Voices murals, now in the Gallery)
   if (TEMP_STATIC[path]) return redirectTemp(url, TEMP_STATIC[path]);
   for (const prefix of Object.keys(TEMP_PREFIXES)) {
     if (path === prefix || path.startsWith(prefix + '/')) return redirectTemp(url, TEMP_PREFIXES[prefix]);
