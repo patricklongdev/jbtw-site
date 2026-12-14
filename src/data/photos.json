@@ -884,6 +884,19 @@
     "height": 239
    }
   },
+  "poi-newgate-old-gate.jpg": {
+   "sha": "39352eafd7641de2b63f5161c67e7d62cc8f80c013dbd2c1e9c62325752451ab",
+   "box": "320x240",
+   "original": {
+    "width": 1037,
+    "height": 1328
+   },
+   "image": {
+    "src": "/photos/poi-newgate-old-gate.jpg",
+    "width": 187,
+    "height": 240
+   }
+  },
   "poi-penthouse-door-view.jpg": {
    "sha": "b7ccfc38af9a3ad9e58c31e25f864057a5a453211b1a85db6f55b614a32fe0c1",
    "box": "320x240",
@@ -1135,6 +1148,7 @@
   "poi-mont-saint-michel-facade": "poi-mont-saint-michel-facade.jpg",
   "poi-mont-saint-michel-staircase": "poi-mont-saint-michel-staircase.jpg",
   "poi-moylan": "poi-moylan.jpg",
+  "poi-newgate-prison": "poi-newgate-old-gate.jpg",
   "poi-penthouse-door-view": "poi-penthouse-door-view.jpg",
   "poi-penthouse-range": "poi-penthouse-range.jpg",
   "poi-penthouse-segregation-cell": "poi-penthouse-segregation-cell.jpg",
