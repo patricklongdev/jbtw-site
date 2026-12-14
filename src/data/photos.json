@@ -598,6 +598,19 @@
     "height": 240
    }
   },
+  "poi-bc-pen-front.jpg": {
+   "sha": "c4217fd8e13d2db8d2e5307f566f30bbf962adef529dda3d4283641a54d8c583",
+   "box": "320x240",
+   "original": {
+    "width": 640,
+    "height": 415
+   },
+   "image": {
+    "src": "/photos/poi-bc-pen-front.jpg",
+    "width": 320,
+    "height": 208
+   }
+  },
   "poi-bc-pen-gate-1977.jpg": {
    "sha": "f961e0a3d04ddf9a1625fca80aaf9e4c21f1ed91979aeadbd01cc525ddd23f66",
    "box": "320x240",
@@ -663,6 +676,71 @@
     "height": 222
    }
   },
+  "poi-fleet-prison.jpg": {
+   "sha": "b80e2d5341fe4ff4cc166a679598d3021b2ee2748f4650548ac99b95ab79595a",
+   "box": "320x240",
+   "original": {
+    "width": 3309,
+    "height": 2702
+   },
+   "image": {
+    "src": "/photos/poi-fleet-prison.jpg",
+    "width": 294,
+    "height": 240
+   }
+  },
+  "poi-ghent-rasphuis-stam.jpg": {
+   "sha": "8a20fe58a7ba7253fa3974090f18653bcca464ad8ada2dca66ad2fe76a7b8f55",
+   "box": "320x240",
+   "original": {
+    "width": 2401,
+    "height": 2391
+   },
+   "image": {
+    "src": "/photos/poi-ghent-rasphuis-stam.jpg",
+    "width": 241,
+    "height": 239
+   }
+  },
+  "poi-gloucester-gaol.jpg": {
+   "sha": "e762f5f929ed916815bb7179f6b9d087c0070a43590d8571f756d90616a3cd14",
+   "box": "320x240",
+   "original": {
+    "width": 500,
+    "height": 385
+   },
+   "image": {
+    "src": "/photos/poi-gloucester-gaol.jpg",
+    "width": 312,
+    "height": 240
+   }
+  },
+  "poi-gloucester-penitentiary.jpg": {
+   "sha": "cfdb14886d1d78d441868d3346b3e57dd96742455ed3bd6c0695e71e4dd59638",
+   "box": "320x240",
+   "original": {
+    "width": 500,
+    "height": 388
+   },
+   "image": {
+    "src": "/photos/poi-gloucester-penitentiary.jpg",
+    "width": 309,
+    "height": 240
+   }
+  },
+  "poi-john-howard-hawkins.jpg": {
+   "sha": "c6528ed0cadc0a02b0ede87201a542b988c8c0ebaf06982ccdc620adc965a3c5",
+   "box": "320x240",
+   "original": {
+    "width": 2125,
+    "height": 3420
+   },
+   "image": {
+    "src": "/photos/poi-john-howard-hawkins.jpg",
+    "width": 149,
+    "height": 240
+   }
+  },
   "poi-kent-exercise-yard.jpg": {
    "sha": "5538c6800f20a13c21eb62bc93d3bfc3a457d2a88cc0d08ce97207d9ca389de0",
    "box": "320x240",
@@ -713,6 +791,32 @@
     "src": "/photos/poi-kent-segregation-cell.jpg",
     "width": 319,
     "height": 210
+   }
+  },
+  "poi-kingston-penitentiary-1901.jpg": {
+   "sha": "7752fec5554afb389466561592b3ab28f59c69f7f5778ae038cde1728b27faa2",
+   "box": "320x240",
+   "original": {
+    "width": 2210,
+    "height": 1700
+   },
+   "image": {
+    "src": "/photos/poi-kingston-penitentiary-1901.jpg",
+    "width": 312,
+    "height": 240
+   }
+  },
+  "poi-kyd-wake.jpg": {
+   "sha": "aadb4d6b670b1c1d2c2c828277af9c1a879dc83d487f9ebe17b45c12ce872b58",
+   "box": "320x240",
+   "original": {
+    "width": 253,
+    "height": 340
+   },
+   "image": {
+    "src": "/photos/poi-kyd-wake.jpg",
+    "width": 179,
+    "height": 240
    }
   },
   "poi-mccann-legal-team.jpg": {
@@ -767,6 +871,19 @@
     "height": 240
    }
   },
+  "poi-moylan.jpg": {
+   "sha": "01bdfbc3637a212585a21c23bf02e0ed99a833d0699e5fe5cca35388a19d47c5",
+   "box": "320x240",
+   "original": {
+    "width": 361,
+    "height": 491
+   },
+   "image": {
+    "src": "/photos/poi-moylan.jpg",
+    "width": 176,
+    "height": 239
+   }
+  },
   "poi-penthouse-door-view.jpg": {
    "sha": "b7ccfc38af9a3ad9e58c31e25f864057a5a453211b1a85db6f55b614a32fe0c1",
    "box": "320x240",
@@ -817,6 +934,32 @@
     "src": "/photos/poi-penthouse-shower.jpg",
     "width": 319,
     "height": 210
+   }
+  },
+  "poi-pentonville-cell.png": {
+   "sha": "08a157a844a42c26a3f82042c38a56c6d18e5f71e83cc650c9fd9b8e0e6df079",
+   "box": "320x240",
+   "original": {
+    "width": 620,
+    "height": 850
+   },
+   "image": {
+    "src": "/photos/poi-pentonville-cell.jpg",
+    "width": 175,
+    "height": 240
+   }
+  },
+  "poi-pentonville-exterior.png": {
+   "sha": "2156e125736623db96720e626204627d93f515a15c7c247cbeeaab18589f2b2f",
+   "box": "320x240",
+   "original": {
+    "width": 1195,
+    "height": 825
+   },
+   "image": {
+    "src": "/photos/poi-pentonville-exterior.jpg",
+    "width": 320,
+    "height": 221
    }
   },
   "poi-pentonville-plan.jpg": {
@@ -928,6 +1071,7 @@
   "jbtw-kent-screened-visits-208": "gallery-kent-05.jpg",
   "jbtw-kent-yard-127": "poi-kent-exercise-yard.jpg",
   "jbtw-kent-yard-133": "poi-kent-exercise-yard.jpg",
+  "jbtw-kingston-penitentiary": "poi-kingston-penitentiary-1901.jpg",
   "jbtw-matsqui-cell-125": "gallery-matsqui-06.jpg",
   "jbtw-matsqui-cell-detail-53": "gallery-matsqui-10.jpg",
   "jbtw-matsqui-fence-53": "gallery-matsqui-12.jpg",
@@ -969,23 +1113,34 @@
   "jbtw-weaver-moon-mask": "weaver-moon-mask.jpg",
   "jbtw-weaver-wolves": "weaver-wolves-soap-sculpture.jpg",
   "jbtw-window-contempt-114": "poi-window-of-contempt.jpg",
+  "poi-bc-pen-front": "poi-bc-pen-front.jpg",
   "poi-bc-pen-gate-1977": "poi-bc-pen-gate-1977.jpg",
   "poi-bc-pen-looming": "poi-bc-pen-looming.jpg",
   "poi-bc-pen-wall-1977": "poi-bc-pen-wall-1977.jpg",
   "poi-cherry-hill": "poi-cherry-hill.jpg",
   "poi-coldbath-fields": "poi-coldbath-fields.jpg",
+  "poi-fleet-prison": "poi-fleet-prison.jpg",
+  "poi-ghent-octagon": "poi-ghent-rasphuis-stam.jpg",
+  "poi-gloucester-gaol": "poi-gloucester-gaol.jpg",
+  "poi-gloucester-penitentiary": "poi-gloucester-penitentiary.jpg",
+  "poi-john-howard": "poi-john-howard-hawkins.jpg",
   "poi-kent-exercise-yard": "poi-kent-exercise-yard.jpg",
   "poi-kent-interview-room": "poi-kent-interview-room.jpg",
   "poi-kent-j-unit-range": "poi-kent-j-unit-range.jpg",
   "poi-kent-segregation-cell": "poi-kent-segregation-cell.jpg",
+  "poi-kingston-penitentiary": "poi-kingston-penitentiary-1901.jpg",
+  "poi-kyd-wake": "poi-kyd-wake.jpg",
   "poi-mccann-legal-team": "poi-mccann-legal-team.jpg",
   "poi-mont-saint-michel-castle": "poi-mont-saint-michel-castle.jpg",
   "poi-mont-saint-michel-facade": "poi-mont-saint-michel-facade.jpg",
   "poi-mont-saint-michel-staircase": "poi-mont-saint-michel-staircase.jpg",
+  "poi-moylan": "poi-moylan.jpg",
   "poi-penthouse-door-view": "poi-penthouse-door-view.jpg",
   "poi-penthouse-range": "poi-penthouse-range.jpg",
   "poi-penthouse-segregation-cell": "poi-penthouse-segregation-cell.jpg",
   "poi-penthouse-shower": "poi-penthouse-shower.jpg",
+  "poi-pentonville-cell": "poi-pentonville-cell.png",
+  "poi-pentonville-exterior": "poi-pentonville-exterior.png",
   "poi-pentonville-plan": "poi-pentonville-plan.jpg",
   "poi-report-cover-1977": "poi-report-cover-1977.jpg",
   "poi-walnut-street-jail": "poi-walnut-street-jail.jpg",

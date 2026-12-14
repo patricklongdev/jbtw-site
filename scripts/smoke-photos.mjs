@@ -7,6 +7,10 @@ const pages = [
   ['Red Road', J + 'sector-2/along-the-red-road/'],
   ['murals', J + 'sector-2/life-inside-a-kaleidoscope/the-spaces-of-punishment-and-healing/'],
   ['Kent group', J + 'sector-4/administrative-segregation-at-matsqui-and-kent/segregation-review-at-kent-the-law-and-operational-reality/'],
+  ['POI ch. 1 (cid 765)', '/publications/prisoners-of-isolation/solitary-confinement-and-the-rise-of-the-penitentiary/'],
+  ['POI Kingston (cid 767)', '/publications/prisoners-of-isolation/the-evolution-of-penitentiary-discipline-in-canada/canadas-first-penitentiary-cruel-and-unusual-punishment-in-the-nineteenth-centur/'],
+  ['POI Moylan (cid 768)', '/publications/prisoners-of-isolation/the-evolution-of-penitentiary-discipline-in-canada/solitary-confinement-after-1850-the-prison-of-isoolation-canadas-radical-reform/'],
+  ['JBTW Kingston (cid 7)', J + 'sector-1/change-and-continuity-in-the-canadian-prison/'],
 ];
 const b = await chromium.launch({ channel: 'chrome', headless: true });
 let bad = 0;
