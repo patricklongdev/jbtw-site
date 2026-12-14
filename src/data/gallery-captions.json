@@ -55,9 +55,10 @@
         },
         {
           "filename": "bc_pen_09.jpg",
-          "caption": "The legal team and the plaintiffs in the McCann case. From left to right: Jake Quiring, Ralph Cockrane, Bryan Williams (later Chief Justice of the BC Supreme Court), Michael Jackson, Mel Miller, Jack McCann, Don Sorochan and John Rubenstein. Not shown are the plaintiffs Andy Bruce, Walter Dudoward and Donny Oag.",
+          "caption": "The legal team and the plaintiffs in the McCann case. From left to right: Jake Quiring, Ralph Cochrane, Bryan Williams (later Chief Justice of the BC Supreme Court), Michael Jackson, Mel Miller, Jack McCann, Don Sorochan and John Rubenstein. Not shown are the plaintiffs Andy Bruce, Walter Dudoward and Donny Oag.",
           "width": 365,
-          "height": 240
+          "height": 240,
+          "credit": "Photo: Michael Jackson"
         }
       ]
     },
@@ -159,13 +160,13 @@
       "images": [
         {
           "filename": "matsqui_02.jpg",
-          "caption": "A personal note in Hughie McDonald’s cell.",
+          "caption": "A personal note in Hughie MacDonald’s cell.",
           "width": 365,
           "height": 240
         },
         {
           "filename": "matsqui_03.jpg",
-          "caption": "Hughie McDonald’s view of inside out.",
+          "caption": "Hughie MacDonald’s view of inside out.",
           "width": 240,
           "height": 365
         },
@@ -244,33 +245,38 @@
       "images": [
         {
           "filename": "bill_fredrick_01.jpg",
-          "caption": "Bill Fredrick whose experiences in segregation at Kent Institution in 1983 are set out in Sector 4, Chapter 1 of Justice behind the Walls. The picture was taken at Renous Institution in 1987.",
+          "caption": "Bill Frederick whose experiences in segregation at Kent Institution in 1983 are set out in Sector 4, Chapter 1 of Justice behind the Walls. The picture was taken at Renous Institution in 1987.",
           "width": 240,
-          "height": 365
+          "height": 365,
+          "credit": "Photo provided to the author by Mr. Frederick"
         },
         {
           "filename": "gary_weaver_01.jpg",
           "caption": "Gary Weaver (right) and Bobo Dere at Millhaven Institution in 1992.\n\nMr. Weavers experiences with imprisonment are the subject of Sector 5, chapter 5 of Justice behind the Walls.",
           "width": 365,
-          "height": 240
+          "height": 240,
+          "credit": "Photo provided to the author by Mr. Weaver"
         },
         {
           "filename": "gary_weaver_02.jpg",
-          "caption": "Gary Weaver and his “Bros” at Kent Institution in 1996. In the back row Kenny Makichuk is on the far left and Hughie McDonald is second from the right. In the front row Gary Weaver is second from the left and Neil Simpson is on the far right.",
+          "caption": "Gary Weaver and his “Bros” at Kent Institution in 1996. In the back row Kenny Makichuk is on the far left and Hughie MacDonald is second from the right. In the front row Gary Weaver is second from the left and Neil Simpson is on the far right.",
           "width": 365,
-          "height": 240
+          "height": 240,
+          "credit": "Photo provided to the author by Mr. Weaver"
         },
         {
           "filename": "gary_weaver_03.jpg",
           "caption": "Gary Weaver, with his friend Robin, at a visit in William Head Institution in 2001.",
           "width": 240,
-          "height": 365
+          "height": 365,
+          "credit": "Photo provided to the author by Mr. Weaver"
         },
         {
           "filename": "glen_rosenthal_01.jpg",
           "caption": "Glen Rosenthal at Matsqui Institution in 2001.\n\nMr. Rosenthal’s experience in segregation in Edmonton Institution and Kent Institution are described in Sector 4, Chapters 4 and 5 of Justice behind the Walls.",
           "width": 365,
-          "height": 240
+          "height": 240,
+          "credit": "Photo provided to the author by Mr. Rosenthal"
         },
         {
           "filename": "greg_hanson_01.jpg",
@@ -280,21 +286,23 @@
         },
         {
           "filename": "hughie_mcdonald_01.jpg",
-          "caption": "Hughie McDonald in Matsqui Institution in 2001.\n\nMr. McDonald’s experiences at Kent Institution in 1994-96 are descibed in Sector 2, Chapter 4 of Justice behind the Walls.",
+          "caption": "Hughie MacDonald in Matsqui Institution in 2001.\n\nMr. MacDonald’s experiences at Kent Institution in 1994-96 are descibed in Sector 2, Chapter 4 of Justice behind the Walls.",
           "width": 240,
           "height": 365
         },
         {
           "filename": "john_conroy_01.jpg",
-          "caption": "John Conroy, Q.C. one of the legal pioneers in the field of prisoners rights, who has argued some of the leading cases in this area.\n\nMr. Conroy’s efforts on behalf of prisoners appear thoughout Justice behind the Walls.",
+          "caption": "John Conroy, K.C. one of the legal pioneers in the field of prisoners rights, who has argued some of the leading cases in this area.\n\nMr. Conroy’s efforts on behalf of prisoners appear thoughout Justice behind the Walls.",
           "width": 365,
-          "height": 240
+          "height": 240,
+          "credit": "Photo: Michael Jackson"
         },
         {
           "filename": "john_conroy_02.jpg",
           "caption": "Michael Jackson and John Conroy, co-counsel in Winters v. Legal Services Society of B.C. in the Supreme Court of Canada.",
           "width": 365,
-          "height": 240
+          "height": 240,
+          "credit": "Photo: Michael Jackson"
         },
         {
           "filename": "keith_jago_01.jpg",
@@ -310,20 +318,29 @@
         },
         {
           "filename": "kevin_deroches_01.jpg",
-          "caption": "Kevin Derochie sent me this photograph in 2001 after he was sent back to the Special Handling Unit in Quebec. On the back of the photo Mr. Deroches wrote:\n\n“This is me a couple of months after I got out of prison after a 10 month seg trip. The psychological damage was so severe that the only time I felt good was after a blast. I’d never done a needle in my life, 33 years of it and suddenly I’m holing myself up in motel rooms doing an oz. a day and a gram of heroin.”\n\nMr. Derochie’s experieces in the SHU are described in Sector 5, Chapter 2 of Justice behind the Walls.",
+          "caption": "Kevin Derouchie sent me this photograph in 2001 after he was sent back to the Special Handling Unit in Quebec. On the back of the photo Mr. Derouchie wrote:\n\n“This is me a couple of months after I got out of prison after a 10 month seg trip. The psychological damage was so severe that the only time I felt good was after a blast. I’d never done a needle in my life, 33 years of it and suddenly I’m holing myself up in motel rooms doing an oz. a day and a gram of heroin.”\n\nMr. Derouchie’s experieces in the SHU are described in Sector 5, Chapter 2 of Justice behind the Walls.",
           "width": 240,
-          "height": 365
+          "height": 365,
+          "credit": "Photo provided to the author by Mr. Derouchie"
         },
         {
           "filename": "kevin_deroches_02.jpg",
-          "caption": "Kevin Derochie in the Special Handling Unit in 2001.",
+          "caption": "Kevin Derouchie in the Special Handling Unit in 2001.",
           "width": 365,
-          "height": 240
+          "height": 240,
+          "credit": "Photo provided to the author by Mr. Derouchie"
         },
         {
           "filename": "mark_noon-ward_01.jpg",
           "caption": "Mark Noon-Ward, photographed at Pacific Regional Headquarters in 2002.\n\nMr. Noon-Ward is a correctional officer at Kent Institution and leader of the Emergency Responce Team. His discharge of the multiple responsibilites of a modern correctional officer are described in Sector 4, Chapter 5 and Sector 5, Chapter 3 of Justice behind the Walls.",
           "width": 240,
+          "height": 365
+        },
+        {
+          "filename": "michael_jackson_gate_pass_01.jpg",
+          "caption": "",
+          "alt": "A laminated pass headed BCP/RRC, issued to Michael Jackson of Legal Aid Services, with his photograph and a scorched hole through the face.",
+          "width": 238,
           "height": 365
         },
         {
@@ -358,7 +375,7 @@
         },
         {
           "filename": "stan_beacon_02.jpg",
-          "caption": "Stan Beacon, a correctional officer at Kent Institution, pointing to the statistical information he compiles as part of his responsibilities for maintaining the paper work for segregated prisoners.\n\nHis work is described in Sector 5, Chapter 5. His evidence in Hughie McDonald’s trial is also described in Sector 2, Chapter 4 of Justice behind the Walls.",
+          "caption": "Stan Beacon, a correctional officer at Kent Institution, pointing to the statistical information he compiles as part of his responsibilities for maintaining the paper work for segregated prisoners.\n\nHis work is described in Sector 5, Chapter 5. His evidence in Hughie MacDonald’s trial is also described in Sector 2, Chapter 4 of Justice behind the Walls.",
           "width": 365,
           "height": 240
         },
@@ -379,139 +396,162 @@
           "filename": "red_road_01.jpg",
           "caption": "The travellers on the Red Road in 1993. From left to right: Cheam Nanaquetung, John Ironchild, Cory Bitternose, Rick Poirier, Jill Hummerstone, and Dennis Bigsky.",
           "width": 365,
-          "height": 240
+          "height": 240,
+          "credit": "Photo: Michael Jackson"
         },
         {
           "filename": "red_road_02.jpg",
           "caption": "Cheam overlooking the Thompson River in the Fraser Canyon.",
           "width": 240,
-          "height": 365
+          "height": 365,
+          "credit": "Photo: Michael Jackson"
         },
         {
           "filename": "red_road_03.jpg",
           "caption": "Cory at the confluence of the Thompson and Fraser rivers.",
           "width": 240,
-          "height": 365
+          "height": 365,
+          "credit": "Photo: Michael Jackson"
         },
         {
           "filename": "red_road_04.jpg",
           "caption": "Looking down on First Nations fishing camps on the Fraser River.",
           "width": 365,
-          "height": 240
+          "height": 240,
+          "credit": "Photo: Michael Jackson"
         },
         {
           "filename": "red_road_05.jpg",
           "caption": "Loading lava rock for use in the sweatlodge.",
           "width": 365,
-          "height": 240
+          "height": 240,
+          "credit": "Photo: Michael Jackson"
         },
         {
           "filename": "red_road_06.jpg",
           "caption": "Rick Poirier, Cheam and Cory – definitely not an Alabama chain gang.",
           "width": 240,
-          "height": 365
+          "height": 365,
+          "credit": "Photo: Michael Jackson"
         },
         {
           "filename": "red_road_07.jpg",
           "caption": "A law professor helps out. Legal training not required.",
           "width": 240,
-          "height": 365
+          "height": 365,
+          "credit": "Photo: Michael Jackson"
         },
         {
           "filename": "red_road_08.jpg",
           "caption": "The four Brothers.",
           "width": 240,
-          "height": 365
+          "height": 365,
+          "credit": "Photo: Michael Jackson"
         },
         {
           "filename": "red_road_09.jpg",
           "caption": "Preparing fire wood for lunch.",
           "width": 365,
-          "height": 240
+          "height": 240,
+          "credit": "Photo: Michael Jackson"
         },
         {
           "filename": "red_road_10.jpg",
           "caption": "Gathering yarrow for use in Aboriginal ceremonies.",
           "width": 240,
-          "height": 365
+          "height": 365,
+          "credit": "Photo: Michael Jackson"
         },
         {
           "filename": "red_road_11.jpg",
           "caption": "A field of sagebrush. Sage is an improtant part of Aboriginal ceremonies and the sage gathered on this occassion would be distributed to the guests at a powwow held at Matsqui Institution.",
           "width": 240,
-          "height": 365
+          "height": 365,
+          "credit": "Photo: Michael Jackson"
         },
         {
           "filename": "red_road_12.jpg",
           "caption": "A cooling off at the end of a long day.",
           "width": 240,
-          "height": 365
+          "height": 365,
+          "credit": "Photo: Michael Jackson"
         },
         {
           "filename": "red_road_13.jpg",
           "caption": "Along the Red Road the distinction between prisoner and guard dissolves in the fast flowing waters.",
           "width": 365,
-          "height": 240
+          "height": 240,
+          "credit": "Photo: Michael Jackson"
         },
         {
           "filename": "red_road_14.jpg",
           "caption": "John Ironchild making a drum at Matsqui Institution.",
           "width": 365,
-          "height": 240
+          "height": 240,
+          "credit": "Photo: Michael Jackson"
         },
         {
           "filename": "red_road_15.jpg",
           "caption": "Preparations for a sweatlodge ceremony at Matsqui Instution using the lava rock gathered the week before.",
           "width": 365,
-          "height": 240
+          "height": 240,
+          "credit": "Photo: Michael Jackson"
         },
         {
           "filename": "red_road_16.jpg",
           "caption": "The sweatlodge at Matsqui with the main cell block in the background.",
           "width": 365,
-          "height": 240
+          "height": 240,
+          "credit": "Photo: Michael Jackson"
         },
         {
           "filename": "red_road_17.jpg",
           "caption": "The powwow at Matsqui in August 1993.",
           "width": 365,
-          "height": 240
+          "height": 240,
+          "credit": "Photo: Michael Jackson"
         },
         {
           "filename": "red_road_18.jpg",
           "caption": "The drummers’ circle.",
           "width": 365,
-          "height": 240
+          "height": 240,
+          "credit": "Photo: Michael Jackson"
         },
         {
           "filename": "red_road_19.jpg",
           "caption": "Dennis Bigsky and Cheam Nanaquetung at the powwow.",
           "width": 365,
-          "height": 240
+          "height": 240,
+          "credit": "Photo: Michael Jackson"
         },
         {
           "filename": "red_road_20.jpg",
           "caption": "Dennis Bigsky, a respected and accomplished dancer.",
           "width": 240,
-          "height": 365
+          "height": 365,
+          "credit": "Photo: Michael Jackson"
         },
         {
           "filename": "red_road_21.jpg",
           "caption": "Cory Bitternose, dancing in the shadow of razor wire.",
           "width": 240,
-          "height": 365
+          "height": 365,
+          "credit": "Photo: Michael Jackson"
         },
         {
           "filename": "red_road_22.jpg",
           "caption": "Michael Jackson, with the drum given to him at the powwow by Cory Bitternose as a mark of mutual respect.",
           "width": 240,
-          "height": 365
+          "height": 365,
+          "credit": "Photo: Michael Jackson"
         },
         {
           "filename": "red_road_23.jpg",
           "caption": "Rick Poirier, a respected traveller on the Red Road, with the drum given to him by the four Brothers for bridging the divide between the keeper and the kept.",
           "width": 365,
-          "height": 240
+          "height": 240,
+          "credit": "Photo: Michael Jackson"
         }
       ]
     },
@@ -526,63 +566,72 @@
           "caption": "",
           "alt": "A mural of a women's sweat lodge: three women wrapped in red, orange and blue blankets stand beside a hide-covered lodge.",
           "width": 290,
-          "height": 200
+          "height": 200,
+          "credit": "Photo: Michael Jackson"
         },
         {
           "filename": "murals_02.jpg",
           "caption": "",
           "alt": "A mural of a medicine wheel in the colours of the four directions, with a buffalo skull at its centre and buffalo running across the top.",
           "width": 217,
-          "height": 200
+          "height": 200,
+          "credit": "Photo: Michael Jackson"
         },
         {
           "filename": "murals_03.jpg",
           "caption": "",
           "alt": "A mural of a Sundance: dancers stand either side of a tree of life while one man kneels in the foreground, exhausted.",
           "width": 208,
-          "height": 200
+          "height": 200,
+          "credit": "Photo: Michael Jackson"
         },
         {
           "filename": "murals_04.jpg",
           "caption": "",
           "alt": "A mural of a death lodge: a platform on tall posts, with a rider on a horse beneath it.",
           "width": 264,
-          "height": 200
+          "height": 200,
+          "credit": "Photo: Michael Jackson"
         },
         {
           "filename": "murals_05.jpg",
           "caption": "",
           "alt": "A mural landscape of a mountain, evergreen trees and a bald eagle circling in the sky.",
           "width": 267,
-          "height": 200
+          "height": 200,
+          "credit": "Photo: Michael Jackson"
         },
         {
           "filename": "murals_06.jpg",
           "caption": "",
           "alt": "A mural of a double-headed sea serpent in the black and red formline style of the West Coast.",
           "width": 257,
-          "height": 200
+          "height": 200,
+          "credit": "Photo: Michael Jackson"
         },
         {
           "filename": "murals_07.jpg",
           "caption": "",
           "alt": "A mural in the Ojibway style: an animal figure with a patterned body rising over a seated figure in a blue shape.",
           "width": 176,
-          "height": 200
+          "height": 200,
+          "credit": "Photo: Michael Jackson"
         },
         {
           "filename": "murals_08.jpg",
           "caption": "",
           "alt": "A mural of three buffalo walking along a ledge beneath a red sun.",
           "width": 341,
-          "height": 200
+          "height": 200,
+          "credit": "Photo: Michael Jackson"
         },
         {
           "filename": "murals_09.jpg",
           "caption": "",
           "alt": "A mural of a red and orange fire at the centre with faces rising in green wisps above it.",
           "width": 233,
-          "height": 200
+          "height": 200,
+          "credit": "Photo: Michael Jackson"
         }
       ]
     }

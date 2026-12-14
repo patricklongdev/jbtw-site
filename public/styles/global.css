@@ -772,7 +772,10 @@ body:has(.home-intro) > main { max-width: 60rem; padding-top: 3rem; padding-bott
   display: grid; grid-template-columns: var(--col) minmax(0, 30ch); column-gap: 2rem; align-items: start;
 }
 .gallery-entry img { display: block; width: auto; max-width: 100%; height: auto; }
-.gallery-entry figcaption { font-size: 0.833rem; line-height: 1.55; color: var(--text-2); white-space: pre-line; overflow-wrap: break-word; }
+.gallery-entry figcaption { font-size: 0.833rem; line-height: 1.55; color: var(--text-2); overflow-wrap: break-word; }
+.gallery-entry__text { white-space: pre-line; }
+.gallery-entry__credit { margin: 0.5rem 0 0; font-size: 0.75rem; line-height: 1.4; color: var(--bs-mute); white-space: normal; }
+.gallery-entry__text + .gallery-entry__credit { margin-top: 0.75rem; }
 @media (max-width: 640px) {
   .gallery-entry { grid-template-columns: minmax(0, 1fr); row-gap: 0.75rem; }
 }
@@ -1167,3 +1170,10 @@ main.page section:first-of-type > h2 { margin-top: 2rem; }
   .home-teaser--beside .home-teaser__cover { margin-bottom: 1rem; }
   .home-teaser--beside .home-teaser__body { padding-top: 1.1rem; }
 }
+
+/* About: portrait beside the author section (floats right from 760px; stacked above that) */
+.about-portrait { margin: 0 0 1.25rem; max-width: 320px; font: 400 0.833rem/1.5 system-ui, -apple-system, sans-serif; color: var(--text-2); }
+.about-portrait img { display: block; width: 100%; max-width: 320px; height: auto; }
+.about-portrait figcaption { margin-top: 0.5rem; }
+.about-portrait__credit { font-size: 0.75rem; color: var(--bs-mute); }
+@media (min-width: 760px) { .about-portrait { float: right; margin: 0.25rem 0 1rem 2rem; width: 220px; } }

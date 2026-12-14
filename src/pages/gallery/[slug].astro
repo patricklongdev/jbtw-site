@@ -4,6 +4,14 @@ import GalleryNav from '../../components/GalleryNav.astro';
 import GalleryPager from '../../components/GalleryPager.astro';
 import { sections, imageUrl } from '../../lib/gallery';
 import { emphasiseBookTitles } from '../../lib/titles';
+import { smartQuotes } from '../../lib/typography.mjs';
+
+// a credit may hold one link written [text](https://...); everything else is escaped (as in PhotoWidget)
+const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const creditHtml = (credit: string) => smartQuotes(credit).split(/(\[[^\[\]]+\]\(https?:\/\/[^\s()]+\))/).map((p: string) => {
+  const m = p.match(/^\[([^\[\]]+)\]\((https?:\/\/[^\s()]+)\)$/);
+  return m ? `<a href="${m[2]}" rel="external">${esc(m[1])}</a>` : esc(p);
+}).join('');
 
 export function getStaticPaths() {
   return sections.map((s) => ({ params: { slug: s.slug }, props: { section: s } }));
@@ -13,7 +21,7 @@ const { section } = Astro.props;
 const col = Math.min(365, Math.max(...section.images.map((i) => i.width)));
 ---
 
-<BaseLayout title={`${section.title} — Gallery — Justice Behind the Walls`} page search={{ source: 'Site pages', context: 'Gallery' }}>
+<BaseLayout title={`${section.title} — Gallery — Justice behind the Walls`} page search={{ source: 'Site pages', context: 'Gallery' }}>
   <h1>{section.title}</h1>
   <GalleryNav current={section.slug} />
   {section.intro && <p class="gallery-set-intro" set:html={emphasiseBookTitles(section.intro)} />}
@@ -30,7 +38,12 @@ const col = Math.min(365, Math.max(...section.images.map((i) => i.width)));
           decoding="async"
           data-pagefind-meta={i === 0 ? 'image[src], image_alt[alt]' : undefined}
         />
-        {img.caption && <figcaption set:html={emphasiseBookTitles(img.caption)} />}
+        {(img.caption || img.credit) && (
+          <figcaption>
+            {img.caption && <div class="gallery-entry__text" set:html={emphasiseBookTitles(img.caption)} />}
+            {img.credit && <p class="gallery-entry__credit" set:html={creditHtml(img.credit)} />}
+          </figcaption>
+        )}
       </figure>
     ))}
   </div>

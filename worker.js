@@ -369,6 +369,22 @@ const LEGACY_STATIC = {
   "/voices/art/aboriginal-murals": "/gallery/aboriginal-murals/",
   "/voices/art/": "/gallery/aboriginal-murals/",
   "/voices/art": "/gallery/aboriginal-murals/",
+  "/03_voices_00.html": "/gallery/voices/",
+  "/03_voices_01_01_00.html": "/gallery/voices/churchill/",
+  "/03_voices_01_01_01.html": "/gallery/voices/churchill/",
+  "/03_voices_01_01_02.html": "/gallery/voices/churchill/",
+  "/03_voices_01_02_00.html": "/gallery/voices/harpine/",
+  "/03_voices_01_03_00.html": "/gallery/voices/gallant/",
+  "/03_voices_01_03_01.html": "/gallery/voices/gallant/",
+  "/03_voices_01_03_02.html": "/gallery/voices/gallant/",
+  "/voices/": "/gallery/voices/",
+  "/voices": "/gallery/voices/",
+  "/voices/words/churchill/": "/gallery/voices/churchill/",
+  "/voices/words/churchill": "/gallery/voices/churchill/",
+  "/voices/words/harpine/": "/gallery/voices/harpine/",
+  "/voices/words/harpine": "/gallery/voices/harpine/",
+  "/voices/words/gallant/": "/gallery/voices/gallant/",
+  "/voices/words/gallant": "/gallery/voices/gallant/",
   "/04_gallery_video_01_01.html": "/gallery/video/",
   "/04_gallery_video_01_02.html": "/gallery/video/#part-1",
   "/04_gallery_video_01_03.html": "/gallery/video/#part-2",
@@ -391,19 +407,8 @@ const LEGACY_STATIC = {
   "/resources/arbour_report/arbour_rpt.htm": "/resources/arbour-report/"
 };
 // Switched-off sections (302, they will return): exact paths and path prefixes
-const TEMP_STATIC = {
-  "/03_voices_00.html": "/",
-  "/03_voices_01_01_00.html": "/",
-  "/03_voices_01_01_01.html": "/",
-  "/03_voices_01_01_02.html": "/",
-  "/03_voices_01_02_00.html": "/",
-  "/03_voices_01_03_00.html": "/",
-  "/03_voices_01_03_01.html": "/",
-  "/03_voices_01_03_02.html": "/"
-};
-const TEMP_PREFIXES = {
-  "/voices": "/"
-};
+const TEMP_STATIC = {};
+const TEMP_PREFIXES = {};
 // Previous chapter / sub-section URLs (before the book-nav restructure and slug change) → current URL
 const MERGED_PATHS = {
   "/publications/justice-behind-the-walls/sector-1/chapter-change-and-continuity-in-the-canadian-prison/": "/publications/justice-behind-the-walls/sector-1/change-and-continuity-in-the-canadian-prison/",

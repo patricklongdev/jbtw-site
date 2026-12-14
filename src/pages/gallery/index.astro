@@ -5,14 +5,15 @@ import { sections, video } from '../../lib/gallery';
 const items = [
   ...sections.map((s) => ({ title: s.title, url: s.url, count: s.countLabel, cover: s.cover })),
   { title: video.title, url: video.url, count: video.countLabel, cover: video.cover },
+  { title: 'Voices', url: '/gallery/voices/', count: '3 pages', cover: { src: '/gallery/voices/poetry/poem_gallant_03.jpg', width: 300, height: 300, alt: 'Typed poem “To My Love From Prison” by Jason Gallant' } },
 ];
 ---
 
 <!-- Index page: not indexed for search (the section pages are). Intro text is the project's draft; the archived 04_gallery_00.html has no intro. Credit line is quoted from the About page's "The Credits". -->
-<BaseLayout title="Gallery — Justice Behind the Walls" page>
+<BaseLayout title="Gallery — Justice behind the Walls" page>
   <h1>Gallery</h1>
   <div class="gallery-intro">
-    <p>These archival photographs show the places and people at the centre of <em><a href="/publications/justice-behind-the-walls/">Justice behind the Walls</a></em> and <em><a href="/publications/prisoners-of-isolation/">Prisoners of Isolation</a></em>: the British Columbia Penitentiary, Kent and Matsqui Institutions, and the people whose experiences the books record.</p>
+    <p>These archival photographs show many of the places and people at the centre of <em><a href="/publications/justice-behind-the-walls/">Justice behind the Walls</a></em> and <em><a href="/publications/prisoners-of-isolation/">Prisoners of Isolation</a></em>: the British Columbia Penitentiary, Kent and Matsqui Institutions, and the people whose experiences the books record.</p>
     <p class="gallery-intro__credit">Shane Jackson took many of the photographs, organised the galleries and shot and edited the video segments.</p>
   </div>
   <div class="gallery-index">

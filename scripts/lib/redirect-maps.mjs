@@ -26,22 +26,11 @@ export const PUBLIC_DIR = join(__dirname, '../../public');
 
 // Legacy static pages → new equivalents (keys lower-cased, path only).
 //
-// TEMPORARY (302) redirects: sections that are switched off for now and will return.
-// Voices (see CLAUDE.md "Restoring Voices"): the five old 03_voices_* pages, their continuation pages, and
-// everything under /voices/ go to the home page until the section is restored. The one exception is the Aboriginal
-// murals: they now live in the Gallery (/gallery/aboriginal-murals/), so their old URLs are permanent redirects in
-// LEGACY_STATIC (the worker tries LEGACY_STATIC first, so these win over the /voices prefix).
-export const TEMPORARY_STATIC = {
-  '/03_voices_00.html': '/',
-  '/03_voices_01_01_00.html': '/',
-  '/03_voices_01_01_01.html': '/',
-  '/03_voices_01_01_02.html': '/',
-  '/03_voices_01_02_00.html': '/',
-  '/03_voices_01_03_00.html': '/',
-  '/03_voices_01_03_01.html': '/',
-  '/03_voices_01_03_02.html': '/',
-};
-export const TEMPORARY_PREFIXES = { '/voices': '/' };
+// Voices is a section of the Gallery (/gallery/voices/): the old 03_voices_* pages (incl. continuation pages) and /voices/ URLs are
+// permanent redirects (LEGACY_STATIC, below). The Aboriginal murals are the Gallery's own section (/gallery/aboriginal-murals/).
+// TEMPORARY_* (302) is kept for a section that is switched off for a while; none is at the moment.
+export const TEMPORARY_STATIC = {};
+export const TEMPORARY_PREFIXES = {};
 
 export const LEGACY_STATIC = {
   '/01_about_00.html':          '/about/',
@@ -59,6 +48,22 @@ export const LEGACY_STATIC = {
   '/voices/art/aboriginal-murals':  '/gallery/aboriginal-murals/',
   '/voices/art/':               '/gallery/aboriginal-murals/', // the Art group held only the murals
   '/voices/art':                '/gallery/aboriginal-murals/',
+  '/03_voices_00.html':         '/gallery/voices/',            // Voices index
+  '/03_voices_01_01_00.html':   '/gallery/voices/churchill/',  // Words > Speech - Churchill (and its continuation pages)
+  '/03_voices_01_01_01.html':   '/gallery/voices/churchill/',
+  '/03_voices_01_01_02.html':   '/gallery/voices/churchill/',
+  '/03_voices_01_02_00.html':   '/gallery/voices/harpine/',    // Words > Poem - Harpine
+  '/03_voices_01_03_00.html':   '/gallery/voices/gallant/',    // Words > Poems - Gallant (and its continuation pages)
+  '/03_voices_01_03_01.html':   '/gallery/voices/gallant/',
+  '/03_voices_01_03_02.html':   '/gallery/voices/gallant/',
+  '/voices/':                   '/gallery/voices/',
+  '/voices':                    '/gallery/voices/',
+  '/voices/words/churchill/':   '/gallery/voices/churchill/',
+  '/voices/words/churchill':    '/gallery/voices/churchill/',
+  '/voices/words/harpine/':     '/gallery/voices/harpine/',
+  '/voices/words/harpine':      '/gallery/voices/harpine/',
+  '/voices/words/gallant/':     '/gallery/voices/gallant/',
+  '/voices/words/gallant':      '/gallery/voices/gallant/',
   '/04_gallery_video_01_01.html': '/gallery/video/',          // Hanson interview: index
   '/04_gallery_video_01_02.html': '/gallery/video/#part-1',   // Parts 01-04 were one page each
   '/04_gallery_video_01_03.html': '/gallery/video/#part-2',
