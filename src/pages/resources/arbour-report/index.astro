@@ -2,9 +2,10 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 
 // Labels are the report's own part titles; the lines under them are the chapter titles from the report's table of
-// contents, quoted exactly (as printed, in capitals). No description is written where the report has none.
+// contents, quoted exactly (as printed, in capitals). No description is written where the report has none. The five
+// Prefatory Material lines are the first entries of the contents list on the old page (arbour_rpt.htm); like the others they are plain text there.
 const sections = [
-  { slug: 'front-matter', label: 'Prefatory Material', desc: [] },
+  { slug: 'front-matter', label: 'Prefatory Material', desc: ['Terms of Reference', 'Preface', 'The Inquiry Process', 'Glossary', 'Abbreviations'] },
   { slug: 'part-1',       label: 'Part I: The Events at the Prison for Women', desc: ['1. INTRODUCTION', '2. FACTUAL FINDINGS AND CONCLUSIONS WITH RESPECT TO THE INCIDENTS UNDER INVESTIGATION'] },
   { slug: 'part-2',       label: 'Part II: Policy Issues', desc: ['3. GENERAL CORRECTIONAL ISSUES', '4. WOMEN\u2019S ISSUES'] },
   { slug: 'part-3',       label: 'Part III: The Roots of Change', desc: ['5. HISTORY OF THE FEDERAL WOMEN\u2019S PRISON'] },
