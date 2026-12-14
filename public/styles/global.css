@@ -680,6 +680,18 @@ body:has(.home-intro) > main { max-width: 60rem; padding-top: 3rem; padding-bott
   line-height: 1.5;
 }
 
+.arbour-download {
+  font-family: system-ui, sans-serif;
+  border: 1px solid var(--rule-3);
+  border-left: 3px solid var(--bs-navy);
+  padding: 1rem 1.25rem;
+  margin: 0 0 2rem;
+}
+.arbour-download p { margin: 0; }
+.arbour-download__main { font-size: 1.2rem; font-weight: 600; line-height: 1.35; }
+.arbour-download__alt { font-size: 0.944rem; margin-top: 0.6rem; line-height: 1.5; }
+.arbour-download__cat { font-size: 0.833rem; color: var(--mute-2); margin-top: 0.6rem; }
+
 .arbour-toc {
   margin-top: 1.5rem;
   padding-left: 0;
