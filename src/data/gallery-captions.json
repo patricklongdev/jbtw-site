@@ -282,13 +282,15 @@
           "filename": "greg_hanson_01.jpg",
           "caption": "Greg Hanson, photgraphed at Matsqui Institution in 2002.\n\nMr. Hanson’s experiences at Matsqui in Operation Big Scoop are described in Sector 2, Chapter 3, and his later experiences at Kent during an exceptional search are set out in Sector 5, Chapter 4 of Justice behind the Walls.",
           "width": 240,
-          "height": 365
+          "height": 365,
+          "credit": "Photo: Shane Jackson"
         },
         {
           "filename": "hughie_mcdonald_01.jpg",
           "caption": "Hughie MacDonald in Matsqui Institution in 2001.\n\nMr. MacDonald’s experiences at Kent Institution in 1994-96 are descibed in Sector 2, Chapter 4 of Justice behind the Walls.",
           "width": 240,
-          "height": 365
+          "height": 365,
+          "credit": "Photo: Shane Jackson"
         },
         {
           "filename": "john_conroy_01.jpg",
@@ -353,7 +355,8 @@
           "filename": "mike_miller_01.jpg",
           "caption": "Mike Miller at Kent Institution in 2001.\n\nMr. Miller’s experiences at Matsqui Institution in 1993 are described in Sector 2, Chapter 3 and Sector 3, Chapter 2 of Justice behind the Walls.",
           "width": 240,
-          "height": 365
+          "height": 365,
+          "credit": "Photo: Shane Jackson"
         },
         {
           "filename": "robert_lamirand_01.jpg",

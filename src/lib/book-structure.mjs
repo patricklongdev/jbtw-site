@@ -102,8 +102,11 @@ export function displayTitle(t) {
 export const BOOK_NAME_RX = /(Justice\s+behind\s+the\s+Walls|Prisoners\s+of\s+Isolation)/gi;
 export function titleHtml(t) {
   const esc = displayTitle(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  return esc.replace(BOOK_NAME_RX, '<em>$1</em>').replace(CASE_NAME_RX, '<em>$&</em>');
+  return esc.replace(BOOK_NAME_RX, '<em>$1</em>').replace(CASE_NAME_RX, '<em>$&</em>').replace(STATUTE_NAME_RX, '<em>$&</em>');
 }
+
+/** Statute names in a displayed title are italic (display only): "The Charter of Rights and Freedoms" (cid 13). */
+export const STATUTE_NAME_RX = /(?:Canadian )?(?:Charter of Rights and Freedoms|Charter of Rights|Bill of Rights|Federal Court Act)/g;
 
 /** Case names in a displayed title are italic (display only): the full name "McCann v. The Queen", the short forms the book's titles use
  *  ("Twenty Years after McCann", "McCann to Martineau", "The Clark Case", "The Fitzgerald Case"). The list is the case names that occur in titles. */
