@@ -1,5 +1,31 @@
 {
  "files": {
+  "barnwell-gallant-painting.jpg": {
+   "sha": "ed81620aa60782cbd4dae4ad6a7d1e6b3fde26acb1a287f11ed281fc718a569a",
+   "box": "320x240",
+   "original": {
+    "width": 550,
+    "height": 813
+   },
+   "image": {
+    "src": "/photos/barnwell-gallant-painting.jpg",
+    "width": 162,
+    "height": 239
+   }
+  },
+  "barnwell-martineau-painting.jpg": {
+   "sha": "c1bf2f943576261af8056a40e6bb97c55381b65db2f076fe2b1474a7ad79e04d",
+   "box": "320x240",
+   "original": {
+    "width": 560,
+    "height": 814
+   },
+   "image": {
+    "src": "/photos/barnwell-martineau-painting.jpg",
+    "width": 165,
+    "height": 240
+   }
+  },
   "bc-pen-closing-ceremony.jpg": {
    "sha": "f1c11d80939f644f9e50067ac91b940f74ac01d7f7d0f4305f7b95528d5dec0e",
    "box": "320x240",
@@ -11,6 +37,19 @@
     "src": "/photos/bc-pen-closing-ceremony.jpg",
     "width": 319,
     "height": 210
+   }
+  },
+  "charter-poster.jpg": {
+   "sha": "dd38d0a72f2d18542e4ecadf46fbd401a7d5da592321b222fdae4141eaa4b05a",
+   "box": "320x240",
+   "original": {
+    "width": 204,
+    "height": 192
+   },
+   "image": {
+    "src": "/photos/charter-poster.jpg",
+    "width": 204,
+    "height": 192
    }
   },
   "gallery-bill-fredrick-01.jpg": {
@@ -427,6 +466,19 @@
     "src": "/photos/gallery-stan-beacon-01.jpg",
     "width": 158,
     "height": 240
+   }
+  },
+  "governor-general-arbour-portrait.jpg": {
+   "sha": "852cd31ce325f7594f9a2dbf91c73a5864bfa96c56b8a15120c54e175915e025",
+   "box": "320x240",
+   "original": {
+    "width": 156,
+    "height": 220
+   },
+   "image": {
+    "src": "/photos/governor-general-arbour-portrait.jpg",
+    "width": 156,
+    "height": 220
    }
   },
   "jbtw-arbour-plate-1.gif": {
@@ -1027,6 +1079,19 @@
     "height": 210
    }
   },
+  "scc-dickson-portrait.jpg": {
+   "sha": "4e98c13e40618925196188e5081d86b3dd3f6faada4e66636528ae2b75a06d02",
+   "box": "320x240",
+   "original": {
+    "width": 260,
+    "height": 370
+   },
+   "image": {
+    "src": "/photos/scc-dickson-portrait.jpg",
+    "width": 169,
+    "height": 240
+   }
+  },
   "weaver-moon-mask.jpg": {
    "sha": "48ef84d60520b12a2502eda9b7de3ad389de914ae434e1609e67f50953bb661c",
    "box": "320x240",
@@ -1065,6 +1130,7 @@
   "jbtw-bc-pen-wall-1977-53": "poi-bc-pen-wall-1977.jpg",
   "jbtw-beacon-182": "gallery-stan-beacon-01.jpg",
   "jbtw-bill-frederick": "gallery-bill-fredrick-01.jpg",
+  "jbtw-charter-poster": "charter-poster.jpg",
   "jbtw-conroy-defence": "gallery-john-conroy-01.jpg",
   "jbtw-conroy-duty-to-act-fairly": "gallery-john-conroy-01.jpg",
   "jbtw-csoka-170": "gallery-mike-csoka-01.jpg",
@@ -1073,6 +1139,9 @@
   "jbtw-dancer-bigsky": "gallery-red-road-20.jpg",
   "jbtw-dancer-bitternose": "gallery-red-road-21.jpg",
   "jbtw-derouchie-203": "gallery-kevin-deroches-02.jpg",
+  "jbtw-dickson-portrait": "scc-dickson-portrait.jpg",
+  "jbtw-gallant-painting": "barnwell-gallant-painting.jpg",
+  "jbtw-governor-general-arbour": "governor-general-arbour-portrait.jpg",
   "jbtw-hanson-217": "gallery-greg-hanson-01.jpg",
   "jbtw-hughie-macdonald": "gallery-hughie-mcdonald-01.jpg",
   "jbtw-jackson-conroy-103": "gallery-john-conroy-02.jpg",
@@ -1085,6 +1154,8 @@
   "jbtw-kent-yard-127": "poi-kent-exercise-yard.jpg",
   "jbtw-kent-yard-133": "poi-kent-exercise-yard.jpg",
   "jbtw-kingston-penitentiary": "poi-kingston-penitentiary-1901.jpg",
+  "jbtw-martineau-painting": "barnwell-martineau-painting.jpg",
+  "jbtw-martineau-painting-131": "barnwell-martineau-painting.jpg",
   "jbtw-matsqui-cell-125": "gallery-matsqui-06.jpg",
   "jbtw-matsqui-cell-detail-53": "gallery-matsqui-10.jpg",
   "jbtw-matsqui-fence-53": "gallery-matsqui-12.jpg",

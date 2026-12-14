@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { caseNameHtml } from '../../../lib/book-structure.mjs';
 
 const cases = await getCollection('case-law');
 const sorted = cases.sort((a, b) =>
@@ -8,7 +9,7 @@ const sorted = cases.sort((a, b) =>
 );
 ---
 
-<BaseLayout title="Case Law — Justice Behind the Walls">
+<BaseLayout title="Case Law — Justice behind the Walls">
   <nav aria-label="Breadcrumb">
     <ol>
       <li><a href="/">Home</a> <span aria-hidden="true"> › </span></li>
@@ -21,7 +22,7 @@ const sorted = cases.sort((a, b) =>
   <ul>
     {sorted.map((entry) => (
       <li>
-        <a href={`/resources/case-law/${entry.data.slug}/`}>{entry.data.case_name}</a>
+        <a href={`/resources/case-law/${entry.data.slug}/`} set:html={caseNameHtml(entry.data.case_name)} />
         {entry.data.citation && <span class="citation"> — {entry.data.citation}</span>}
       </li>
     ))}

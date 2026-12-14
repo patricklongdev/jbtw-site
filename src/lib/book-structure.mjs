@@ -19,7 +19,7 @@
 export const BOOKS = {
   'justice-behind-the-walls': {
     slug: 'justice-behind-the-walls',
-    title: 'Justice Behind the Walls',
+    title: 'Justice behind the Walls',
     url: '/publications/justice-behind-the-walls/',
     hasSectors: true,
   },
@@ -93,7 +93,8 @@ export function smartQuotes(t) {
 export function displayTitle(t) {
   // Display only (stored titles and slugs are untouched): ' -- ' → em dash, ' - ' → en dash, and a hyphen between digits
   // (a range: 1972-92, April 22-26) → en dash.
-  return smartQuotes(String(t ?? '').replace(/\s*--\s*/g, ' \u2014 ').replace(/ - /g, ' \u2013 ').replace(/(\d)-(?=\d)/g, '$1\u2013'));
+  // "v" between two party names is always "v." ("McCann v The Queen" → "McCann v. The Queen")
+  return smartQuotes(String(t ?? '').replace(/\s*--\s*/g, ' \u2014 ').replace(/ - /g, ' \u2013 ').replace(/(\d)-(?=\d)/g, '$1\u2013').replace(/(\S) v (?=[A-Z])/g, '$1 v. '));
 }
 
 /** Title as HTML for `set:html` (display only): displayTitle plus the book's own name in italics where it occurs inside a title
@@ -101,7 +102,23 @@ export function displayTitle(t) {
 export const BOOK_NAME_RX = /(Justice\s+behind\s+the\s+Walls|Prisoners\s+of\s+Isolation)/gi;
 export function titleHtml(t) {
   const esc = displayTitle(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  return esc.replace(BOOK_NAME_RX, '<em>$1</em>');
+  return esc.replace(BOOK_NAME_RX, '<em>$1</em>').replace(CASE_NAME_RX, '<em>$&</em>').replace(STATUTE_NAME_RX, '<em>$&</em>');
+}
+
+/** Statute names in a displayed title are italic (display only): "The Charter of Rights and Freedoms" (cid 13). */
+export const STATUTE_NAME_RX = /(?:Canadian )?(?:Charter of Rights and Freedoms|Charter of Rights|Bill of Rights|Federal Court Act)/g;
+
+/** Case names in a displayed title are italic (display only): the full name "McCann v. The Queen", the short forms the book's titles use
+ *  ("Twenty Years after McCann", "McCann to Martineau", "The Clark Case", "The Fitzgerald Case"). The list is the case names that occur in titles. */
+export const CASE_NAME_RX = /(McCann v\. The Queen)|\b(McCann|Martineau)\b|\b(Clark|Fitzgerald)(?= Case\b)/g;
+
+/** A case-law page's name as HTML: the case name italic, a trailing court or date in parentheses ("(T.D.)", "(C.A.)", "(04/17/1986)") not. */
+export function caseNameHtml(name) {
+  const s = String(name ?? '').replace(/(\S) v (?=[A-Z])/g, '$1 v. ');
+  const m = s.match(/^(.*?)(,?\s+\((?:T\.D\.|C\.A\.|B\.C\.C\.A\.|S\.C\.C\.|\d[^)]*)\))$/);
+  const [core, tail] = m ? [m[1], m[2]] : [s, ''];
+  const esc = x => x.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return `<em>${esc(core)}</em>${esc(tail)}`;
 }
 
 /** Short form for the sidebar: the part before the first colon (same rule as chapter slugs). */
