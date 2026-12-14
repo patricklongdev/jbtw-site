@@ -21,7 +21,12 @@ const { v } = Astro.props;
   <h1>{v.heading}</h1>
   <p class="voice-caption">{v.caption}</p>
   <div class="voice-pages">
-    {v.images.map(img => <img src={img.src} alt={img.alt} loading="lazy" />)}
+    {v.images.map(img => (
+      <figure class="voice-page">
+        <img src={img.src} alt={img.alt} loading="lazy" />
+        <div class="voice-transcript">{img.transcript}</div>
+      </figure>
+    ))}
   </div>
   <p class="video-back" data-pagefind-ignore><a href="/gallery/voices/">← Back to Voices</a></p>
 </BaseLayout>

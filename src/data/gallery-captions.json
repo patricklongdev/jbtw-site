@@ -59,6 +59,13 @@
           "width": 365,
           "height": 240,
           "credit": "Photo: Michael Jackson"
+        },
+        {
+          "filename": "bc_pen_10.jpg",
+          "caption": "",
+          "alt": "A laminated pass headed BCP/RRC, issued to Michael Jackson of Legal Aid Services, with his photograph and a scorched hole through the face.",
+          "width": 238,
+          "height": 365
         }
       ]
     },
@@ -336,13 +343,6 @@
           "filename": "mark_noon-ward_01.jpg",
           "caption": "Mark Noon-Ward, photographed at Pacific Regional Headquarters in 2002.\n\nMr. Noon-Ward is a correctional officer at Kent Institution and leader of the Emergency Responce Team. His discharge of the multiple responsibilites of a modern correctional officer are described in Sector 4, Chapter 5 and Sector 5, Chapter 3 of Justice behind the Walls.",
           "width": 240,
-          "height": 365
-        },
-        {
-          "filename": "michael_jackson_gate_pass_01.jpg",
-          "caption": "",
-          "alt": "A laminated pass headed BCP/RRC, issued to Michael Jackson of Legal Aid Services, with his photograph and a scorched hole through the face.",
-          "width": 238,
           "height": 365
         },
         {
