@@ -1092,6 +1092,19 @@
     "height": 240
    }
   },
+  "task-force-1997-title-page.jpg": {
+   "sha": "f814ba3ba6d54c49599e6fcde78ce4942e3879d659c50f384b77c68c37d740ad",
+   "box": "320x240",
+   "original": {
+    "width": 935,
+    "height": 1210
+   },
+   "image": {
+    "src": "/photos/task-force-1997-title-page.jpg",
+    "width": 185,
+    "height": 240
+   }
+  },
   "weaver-moon-mask.jpg": {
    "sha": "48ef84d60520b12a2502eda9b7de3ad389de914ae434e1609e67f50953bb661c",
    "box": "320x240",
@@ -1229,6 +1242,7 @@
   "poi-pentonville-plan": "poi-pentonville-plan.jpg",
   "poi-report-cover-1977": "poi-report-cover-1977.jpg",
   "poi-walnut-street-jail": "poi-walnut-street-jail.jpg",
-  "poi-window-of-contempt": "poi-window-of-contempt.jpg"
+  "poi-window-of-contempt": "poi-window-of-contempt.jpg",
+  "task-force-title-page": "task-force-1997-title-page.jpg"
  }
 }
