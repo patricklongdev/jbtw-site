@@ -54,7 +54,8 @@ export const PAGES = [
   ['poi-ch1-photos', '/publications/prisoners-of-isolation/solitary-confinement-and-the-rise-of-the-penitentiary/'],   // cid 765: the Mont Saint-Michel group (links in the credit lines), the Walnut Street and Jebb photos
   ['jbtw-murals', '/publications/justice-behind-the-walls/sector-2/life-inside-a-kaleidoscope/the-spaces-of-punishment-and-healing/'],   // cid 22: a mural sequence (one caption-less photo beside each describing paragraph, two groups) and the Matsqui segregation pair
   ['jbtw-red-road', '/publications/justice-behind-the-walls/sector-2/along-the-red-road/'],   // cid 23: Red Road photos, single widgets with captions
-  ['jbtw-kent-group', '/publications/justice-behind-the-walls/sector-4/administrative-segregation-at-matsqui-and-kent/segregation-review-at-kent-the-law-and-operational-reality/'],   // cid 127: a group of four after a heading
+  ['jbtw-table', '/publications/justice-behind-the-walls/sector-5/the-special-handling-units/measuring-progress-1-the-official-paper-trail/'],   // cid 200: the programme table (the site's only table style) inside a blockquote
+  ['jbtw-kent-group','/publications/justice-behind-the-walls/sector-4/administrative-segregation-at-matsqui-and-kent/segregation-review-at-kent-the-law-and-operational-reality/'],   // cid 127: a group of four after a heading
   ['gallery-murals', '/gallery/aboriginal-murals/'],   // the Gallery section built from the Voices murals: intro line, caption-less entries
   ['gallery-video', '/gallery/video/'],
   ['about', '/about/'],
