@@ -65,17 +65,17 @@
     "height": 240
    }
   },
-  "gallery-gary-weaver-01.jpg": {
-   "sha": "c54c0ff81811c318e7f6eb8e757472e3d162f3a74230519028a33cdc07b790ee",
+  "gallery-gary-weaver-01-crop.jpg": {
+   "sha": "9b7fdf2b722a383d2a69027477e003ce3f54a564d7d858494086b5dfc3a0099a",
    "box": "320x240",
    "original": {
-    "width": 365,
+    "width": 193,
     "height": 240
    },
    "image": {
-    "src": "/photos/gallery-gary-weaver-01.jpg",
-    "width": 319,
-    "height": 210
+    "src": "/photos/gallery-gary-weaver-01-crop.jpg",
+    "width": 193,
+    "height": 240
    }
   },
   "gallery-glen-rosenthal-01.jpg": {
@@ -1193,7 +1193,7 @@
   "jbtw-roger-brock-keepers": "gallery-roger-brock-01.jpg",
   "jbtw-rosenthal": "gallery-glen-rosenthal-01.jpg",
   "jbtw-routley": "gallery-keith-routley-01.jpg",
-  "jbtw-weaver-224": "gallery-gary-weaver-01.jpg",
+  "jbtw-weaver-224": "gallery-gary-weaver-01-crop.jpg",
   "jbtw-weaver-moon-mask": "weaver-moon-mask.jpg",
   "jbtw-weaver-wolves": "weaver-wolves-soap-sculpture.jpg",
   "jbtw-window-contempt-114": "poi-window-of-contempt.jpg",

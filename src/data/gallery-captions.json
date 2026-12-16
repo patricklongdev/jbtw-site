@@ -62,10 +62,11 @@
         },
         {
           "filename": "bc_pen_10.jpg",
-          "caption": "Michael Jackson's gate pass, BC Penitentiary",
+          "caption": "Michael Jackson's gate pass, BC Penitentiary, mid-1970s. The pass was required to be left at the front gate and was disfigured with cigarette burns by unknown persons.",
           "alt": "A laminated pass headed BCP/RRC, issued to Michael Jackson of Legal Aid Services, with his photograph and a scorched hole through the face.",
           "width": 238,
-          "height": 365
+          "height": 365,
+          "credit": "Photo: Michael Jackson"
         }
       ]
     },
@@ -169,13 +170,15 @@
           "filename": "matsqui_02.jpg",
           "caption": "A personal note in Hughie MacDonald’s cell.",
           "width": 365,
-          "height": 240
+          "height": 240,
+          "credit": "Photo: Shane Jackson"
         },
         {
           "filename": "matsqui_03.jpg",
           "caption": "Hughie MacDonald’s view of inside out.",
           "width": 240,
-          "height": 365
+          "height": 365,
+          "credit": "Photo: Shane Jackson"
         },
         {
           "filename": "matsqui_04.jpg",
@@ -199,7 +202,8 @@
           "filename": "matsqui_07.jpg",
           "caption": "Jeff Blackburn looking out through the food slot in a segregation cell at Matsqui Institution. At the time this picture was taken in July 2001, Mr. Blackburn had spent 30 days in segregation. Ultimately he spent 74 days in the “hole”.",
           "width": 240,
-          "height": 365
+          "height": 365,
+          "credit": "Photo: Shane Jackson"
         },
         {
           "filename": "matsqui_08.jpg",
@@ -317,7 +321,8 @@
           "filename": "keith_jago_01.jpg",
           "caption": "Keith Jago at Kent Institution in 2001.\n\nMr. Jago’s experieces at Kent in 1994 are described in Sector 3, Chapter 2 of Justice behind the Walls.",
           "width": 240,
-          "height": 365
+          "height": 365,
+          "credit": "Photo: Shane Jackson"
         },
         {
           "filename": "keith_routley_01.jpg",
@@ -362,7 +367,8 @@
           "filename": "robert_lamirand_01.jpg",
           "caption": "Robert Lamirand at Kent Institution in 2001.\n\nMr. Lamirand, like many federal prisoners has been state raised and has spent most of his teenage and adult life behind bars.",
           "width": 240,
-          "height": 365
+          "height": 365,
+          "credit": "Photo: Shane Jackson"
         },
         {
           "filename": "roger_brock_01.jpg",
