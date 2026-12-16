@@ -289,6 +289,14 @@ blockquote {
 /* A quotation inside a quotation: indented further (and its own bar). */
 blockquote blockquote { margin: 1rem 0 1rem 1rem; }
 
+/* Tables in book text (a table inside a quotation, e.g. cid 200): hairline rules, header cells bold, numbers centred; the wrapper scrolls sideways on its own when the table is wider than the column (390px), never the page. */
+.table-scroll { overflow-x: auto; max-width: 100%; margin: 0 0 1rem; }
+.table-scroll table { border-collapse: collapse; width: 100%; font-size: 0.95em; line-height: 1.4; }
+.table-scroll th, .table-scroll td { padding: 0.35rem 0.75rem 0.35rem 0; border-bottom: 1px solid var(--rule-2); vertical-align: top; text-align: left; }
+.table-scroll thead th { font-weight: 600; color: var(--ink); border-bottom-color: var(--rule-4); }
+.table-scroll th[colspan], .table-scroll td + td, .table-scroll th + th { text-align: center; }
+.table-scroll tbody tr:last-child td { border-bottom-color: var(--rule-4); }
+
 /* Verse (poetry): lines break where the author broke them, left-aligned, a little extra space between stanzas. */
 blockquote.verse { text-align: left; line-height: 1.5; }
 blockquote.verse p { margin-bottom: 1.25rem; }
