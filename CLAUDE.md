@@ -72,6 +72,15 @@ Canonical production host is **https://www.justicebehindthewalls.net** (matches 
 - [ ] **Apex → www redirect:** `justicebehindthewalls.net` → `https://www.justicebehindthewalls.net` (301, keep
       path + query so old `book.asp?cid=` links work through both hops-free: apex redirect, then the Worker's own 301).
       Until that exists the bare domain is "non-canonical" and gets noindex.
+- [ ] **http:// old links in one hop:** old links are plain `http://justicebehindthewalls.net/book.asp?cid=…` (apex, http). Today
+      that would be two or three hops: Cloudflare's "Always Use HTTPS" (or the apex → www rule) first, then this Worker's 301. The
+      Worker also builds `Location` from the request's own scheme and host (`new URL(dest, url)`), so an `http://` request is
+      redirected to an `http://` target (checked on workers.dev: `http://…/book.asp?cid=788` answers 301 to an `http://` URL).
+      To make it one hop: attach the apex (and `www`) to the Worker as custom domains, turn off "Always Use HTTPS" for the zone
+      (it runs before the Worker) and do the HTTPS upgrade in the Worker, resolving every redirect against
+      `https://www.justicebehindthewalls.net` on the canonical and apex hosts (keep the request host on workers.dev and previews).
+      Not built yet; decide at launch. Verify with `curl -sI -o /dev/null -w '%{num_redirects}' -L http://justicebehindthewalls.net/book.asp?cid=788&pid=914`
+      (the plain form, then the `&amp;` form): expect 1 redirect.
 - [ ] **DNS control:** confirm who controls the registrar (Network Solutions) and DNS (NetNation) for justicebehindthewalls.net;
       get access, lower TTLs ahead of the move, decide whether DNS moves to Cloudflare. **Email lives on this domain; see the DNS inventory below.**
 - [ ] **Domain move:** attach `www.justicebehindthewalls.net` as a custom domain on the `jbtw-site` Worker, point DNS,
