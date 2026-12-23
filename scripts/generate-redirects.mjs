@@ -49,6 +49,19 @@ function redirect(url, dest) {
   return new Response(null, { status: 301, headers: { Location: new URL(dest, url).toString() } });
 }
 
+// Old links reach us HTML-escaped ("&amp;"), double-escaped ("&amp;amp;") or percent-encoded
+// ("%26", "%26amp%3B"), and sometimes with upper-case parameter names ("CID", "PID"). Read the query
+// through this so all of them resolve like the plain form.
+function legacyParams(url) {
+  const query = url.search.slice(1).replace(/%26/gi, '&').replace(/%3B/gi, ';').replace(/&(?:amp;)+/gi, '&');
+  const params = new URLSearchParams();
+  for (const [key, value] of new URLSearchParams(query)) {
+    const name = key.toLowerCase();
+    if (!params.has(name)) params.set(name, value);
+  }
+  return params;
+}
+
 function redirectTemp(url, dest) {
   return new Response(null, { status: 302, headers: { Location: new URL(dest, url).toString() } });
 }
@@ -64,10 +77,10 @@ async function route(request, env) {
   }
 
   if (path === '/book.asp') {
-    const dest = CID_MAP[url.searchParams.get('cid')];
+    const dest = CID_MAP[legacyParams(url).get('cid')];
     if (dest) return redirect(url, dest);
   } else if (path === '/05_resources_pop.asp') {
-    const name = (url.searchParams.get('filename') || '').split('/').pop().replace(/\\.txt$/i, '').toLowerCase();
+    const name = (legacyParams(url).get('filename') || '').split('/').pop().replace(/\\.txt$/i, '').toLowerCase();
     if (FILE_MAP[name]) return redirect(url, FILE_MAP[name]);
   } else if (LEGACY_STATIC[path]) {
     return redirect(url, LEGACY_STATIC[path]);
